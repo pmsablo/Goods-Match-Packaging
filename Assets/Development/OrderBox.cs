@@ -11,18 +11,20 @@ using Random = UnityEngine.Random;
 public class OrderBox : MonoBehaviour
 {
     public List<ItemTypes> order ;
-   
     public float throwForce = 10f;  
     public float angle = 45f;  
     public List<SelectableItem> items;
     public float yOffset;
     public float force;
     public Transform dropTarget;
-    Tween _tween;
+    public ParticleSystem particle;
+    public float itemJump=12;
     public Transform _Transform => transform;
     public List<Transform> targets;
     public static OrderBox Instance;
     public Transform target;
+    public float dropDelay;
+    Tween _tween;
     void Awake()
     {
         Instance = this;
@@ -30,22 +32,21 @@ public class OrderBox : MonoBehaviour
 
     public void AddItem(SelectableItem item)
     {
-        PunchBox();
         item.gameObject.SetActive(false);
+        PunchBox(0);
         if (!items.Contains(item))
         {
             if (order.Contains(item.Types))
             {
                 item.collideable = false;
-               
+                
                 var index = order.IndexOf(item.Types);
                 order.RemoveAt(index );
                 items.Insert(0,item);
             }
             else
             { 
-                //ThrowItemsPhysics(item);   
-               // ThrowItems(item);   
+                StartCoroutine(ThrowItems(item));   
             }
         }
     }
@@ -74,24 +75,22 @@ public class OrderBox : MonoBehaviour
         yield return new WaitForSeconds(delay);
         go.layer = 1;
     }
-    public async void ThrowItems(SelectableItem item)
+    private  IEnumerator ThrowItems(SelectableItem item)
     {
-        await Task.Delay(TimeSpan.FromSeconds(.5f));
-        var rb = item._rigidbody;
-        //Vector3 direction = item.transform.position;
-        //direction.y =+ 1;
-        //items.RemoveAt(index);
-       // rb.transform.position = direction;
-           rb.transform.DOScale(1f, .01f).SetEase(Ease.Linear);
-        rb.gameObject.SetActive(true);
-        var desireTarget = targets[Random.Range(0, targets.Count)].position;
-        rb.transform.DOJump(desireTarget, force, 1, 1).OnComplete((() =>
-        {
-            rb.isKinematic = false;
-        }));
-        // 
-        //direction.y += yOffset;
-        // rb.AddForce(direction*force, ForceMode.VelocityChange);
+        yield return new WaitForSeconds(dropDelay);
+        item.transform.DOScale(1f, .01f).SetEase(Ease.Linear).OnComplete((() =>
+           {
+               item.gameObject.SetActive(true);
+               var desireTarget = targets[Random.Range(0, targets.Count)].position;
+               item.transform
+                   .DORotate(new Vector3(Random.Range(90, -90), Random.Range(90, -90), Random.Range(90, -90)), .3f)
+                   .SetEase(Ease.Linear).SetLoops(2,LoopType.Incremental);
+               item.transform.DOJump(desireTarget, force, 1, .6f).OnComplete((() =>
+               {
+                   item._rigidbody.isKinematic = false;
+                   item.collideable = false;
+               })).SetEase(Ease.Linear);
+           }));
     }
     
 
@@ -125,12 +124,13 @@ public class OrderBox : MonoBehaviour
 
 
 
-    public void PunchBox()
+    public void PunchBox(float delay)
     {
+        particle.Play();
         _tween.Kill();
-        _tween = transform.DOScale(new Vector3(1f, .8f, 1f), .05f).SetEase(Ease.Flash).OnComplete((() =>
+        _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear).OnComplete((() =>
         {
-            transform.DOScale(Vector3.one, .1f).SetEase(Ease.Linear);
+            transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic);
         }));
     }
 }
