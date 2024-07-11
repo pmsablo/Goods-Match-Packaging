@@ -1,0 +1,97 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+public class OrderSystem : MonoBehaviour,IOrderHandler
+{
+   [SerializeField] OrderData           _orderData;
+  [SerializeField] List<OrderItem>     _orderCards;
+   [SerializeField] OrderBox            _orderBox;
+   [SerializeField] Order _currentOrder;
+   [SerializeField] OrderInfo _currentSubOrder;
+   
+   void Start()
+   {
+      _orderBox.orderController = this;
+     LoadLevel();
+   }
+
+   public void CallOrder()
+   {
+      _orderBox.InitBox();
+     
+   }
+
+   public void HideOrder()
+   {
+      foreach (var order in _orderCards)order.RestOrderItem();
+   }
+
+   private void LoadLevel()
+   {
+      _currentOrder = _orderData.OrdersPacket[LevelNumber];
+     SetSublevel();
+     _orderBox.InitBox();
+   }
+
+   private void SetSublevel()
+   {
+      _currentSubOrder = _orderData.OrdersPacket[LevelNumber].Orders[SubLevelNumber];
+      ReadyBox();
+   }
+
+   private void ReadyBox()
+   {
+      HideOrder();
+      for (int i = 0; i < _currentOrder.Orders.Count; i++)
+      {
+         _orderCards[i].Init(_currentSubOrder.orderInfo[i]);
+         _orderBox.order.Add( _orderCards[i]);
+      }
+     
+   }
+
+   public void VerifyOrder()
+   {
+      if (SubLevelNumber>=_currentOrder.Orders.Count-1)
+      {
+         SubLevelNumber = 0;
+         LevelComplete();
+      }
+      else
+      {
+         SubLevelNumber++;
+        
+         
+      }
+   }
+
+   private void LevelComplete()
+   {
+      LevelNumber++;
+      foreach (var order in _orderCards)order.RestOrderItem();
+      //mov mox
+   }
+   private IEnumerator ShowItems()
+   {
+
+      for (int i = 0; i < _currentOrder.Orders.Count; i++)
+      {
+         _orderCards[i].gameObject.SetActive(true);
+         yield return new WaitForSeconds(.05f);
+      }
+   }
+
+   public void RevelOrder()
+   {
+      StartCoroutine(ShowItems());
+   }
+   public int LevelNumber { get=>PlayerPrefs.GetInt("Level");
+      set => PlayerPrefs.SetInt("Level", value);
+   } 
+   public int SubLevelNumber { get=>PlayerPrefs.GetInt("SubLevel");
+      set => PlayerPrefs.SetInt("SubLevel", value);
+   }
+}

@@ -3,18 +3,17 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Development.Scripts;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class OrderBox : MonoBehaviour
 {
-    public List<ItemTypes> order ;
+    public List<OrderItem> order ;
     public float throwForce = 10f;  
-    public float angle = 45f;  
-    public List<SelectableItem> items;
-    public float yOffset;
+    public float angle = 45f;
+    public Transform leftSide, rightSide;
     public float force;
     public Transform dropTarget;
     public ParticleSystem particle;
@@ -25,36 +24,75 @@ public class OrderBox : MonoBehaviour
     public Transform target;
     public float dropDelay;
     Tween _tween;
+    public IOrderHandler orderController;
     void Awake()
     {
         Instance = this;
     }
 
+    public void InitBox()
+    {
+       orderController.RevelOrder();
+    }
     public void AddItem(SelectableItem item)
     {
         item.gameObject.SetActive(false);
         PunchBox(0);
-        if (!items.Contains(item))
+        var foundItem = order.Find(type => type.ItemType == item.Types);
+        if (foundItem)
         {
-            if (order.Contains(item.Types))
-            {
-                item.collideable = false;
-                
-                var index = order.IndexOf(item.Types);
-                order.RemoveAt(index );
-                items.Insert(0,item);
-            }
-            else
-            { 
-                StartCoroutine(ThrowItems(item));   
-            }
+            foundItem.MarkOrderComplete();
+            order.Remove(foundItem);
+        }
+        else
+        {
+            StartCoroutine(ThrowItems(item));   
+        }
+        // if (!order.Contains(item.Types))
+        // {
+        //     if (order.Contains(item.Types))
+        //     {
+        //         var index = order.IndexOf(item.Types);
+        //         order.RemoveAt(index );
+        //     }
+        //     else
+        //     { 
+        //         StartCoroutine(ThrowItems(item));   
+        //     }
+        // }
+
+        if (order.Count is 0)
+        {
+            orderController.VerifyOrder();
+            OrderComplete();
         }
     }
-   
+    private void OrderComplete()
+    {
+        orderController.HideOrder();
+        var leftRot = leftSide.localRotation;
+        var rightRot = rightSide.localRotation;
+        leftSide.DOLocalRotate(new Vector3(0, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
+        rightSide.DOLocalRotate(new Vector3(-180, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+        StartCoroutine(MoveLeft());
+    }
+
+    private IEnumerator MoveLeft()
+    {
+        var _target = transform.localPosition;
+        float speed = 0;
+        DOTween.To(x => speed = x , 0, 3f, 2f).SetEase(Ease.InCubic);
+        _target.z += 30;
+        while (transform.localPosition!=_target)
+        {
+           
+            transform.localPosition=  Vector3.MoveTowards(transform.localPosition, _target, speed);
+            yield return null;
+        }
+    }
     private async void ThrowItemsPhysics(SelectableItem item)
     {
         var selectableItem = item;
-        selectableItem.collideable = false;
         var transform1 = selectableItem.transform;
         var pos = transform1.localPosition;
         pos.y = -5;
@@ -88,7 +126,6 @@ public class OrderBox : MonoBehaviour
                item.transform.DOJump(desireTarget, force, 1, .6f).OnComplete((() =>
                {
                    item._rigidbody.isKinematic = false;
-                   item.collideable = false;
                })).SetEase(Ease.Linear);
            }));
     }
@@ -132,5 +169,13 @@ public class OrderBox : MonoBehaviour
         {
             transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic);
         }));
+    }
+
+    public void ResetBox()
+    {
+        var leftRot = leftSide.localRotation;
+        var rightRot = rightSide.localRotation;
+        leftSide.DOLocalRotate(new Vector3(-30, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
+        rightSide.DOLocalRotate(new Vector3(-140, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
     }
 }
