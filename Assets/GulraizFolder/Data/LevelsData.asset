@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae3e69006a0c546399ac46c355a283c0, type: 3}
+  m_Name: LevelsData
+  m_EditorClassIdentifier: 
+  data:
+  - duration: 0
+    difficulty: 0
+    goals:
+    - item: {fileID: 569123306960487656, guid: 5254607051b0a472887f0615405d7940, type: 3}
+      count: 2
+      goal: 1
+      layers: 00000000
+    - item: {fileID: 4472315026768985477, guid: 83e223a69ab9c4794ba10064fe0a0dee, type: 3}
+      count: 4
+      goal: 1
+      layers: 01000000
+    optionals:
+    - item: {fileID: 4472315026768985477, guid: 83e223a69ab9c4794ba10064fe0a0dee, type: 3}
+      count: 2
+      goal: 0
+      layers: 02000000
+    - item: {fileID: 6696159920204110523, guid: 71e21bbf57b0245f69f5eac8decd3515, type: 3}
+      count: 3
+      goal: 0
+      layers: 03000000
+  - duration: 0
+    difficulty: 0
+    goals: []
+    optionals: []

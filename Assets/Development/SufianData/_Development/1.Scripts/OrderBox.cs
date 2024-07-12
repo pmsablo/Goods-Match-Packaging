@@ -11,7 +11,6 @@ using Random = UnityEngine.Random;
 public class OrderBox : MonoBehaviour
 {
     public List<ItemTypes> order ;
-   
     public float throwForce = 10f;  
     public float angle = 45f;  
     public List<SelectableItem> items;
