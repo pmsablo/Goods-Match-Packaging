@@ -53,7 +53,7 @@ public class OrderSystem : MonoBehaviour,IOrderHandler
    private void ReadyBox()
    {
       HideOrder();
-      for (int i = 0; i < _currentOrder.Orders.Count; i++)
+      for (int i = 0; i < _currentSubOrder.orderInfo.Count; i++)
       {
          _orderCards[i].Init(_currentSubOrder.orderInfo[i]);
          _orderBox.order.Add( _orderCards[i]);
@@ -83,7 +83,7 @@ public class OrderSystem : MonoBehaviour,IOrderHandler
    private IEnumerator ShowItems()
    {
 
-      for (int i = 0; i < _currentOrder.Orders.Count; i++)
+      for (int i = 0; i < _currentSubOrder.orderInfo.Count; i++)
       {
          _orderCards[i].gameObject.SetActive(true);
          yield return new WaitForSeconds(.05f);
