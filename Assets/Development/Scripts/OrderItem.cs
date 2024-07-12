@@ -26,5 +26,6 @@ public class OrderItem : MonoBehaviour
     {
         _orderName.text = "";
         gameObject.SetActive(false);
+        _orderName.color=Color.white;
     }
 }

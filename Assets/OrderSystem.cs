@@ -20,8 +20,16 @@ public class OrderSystem : MonoBehaviour,IOrderHandler
 
    public void CallOrder()
    {
-      _orderBox.InitBox();
-     
+      if (SubLevelNumber>=_currentOrder.Orders.Count)
+      {
+         LevelComplete();
+      }
+      else
+      {
+         SetSublevel();
+         _orderBox.InitBox();
+      }
+    
    }
 
    public void HideOrder()
@@ -63,8 +71,6 @@ public class OrderSystem : MonoBehaviour,IOrderHandler
       else
       {
          SubLevelNumber++;
-        
-         
       }
    }
 
@@ -72,7 +78,7 @@ public class OrderSystem : MonoBehaviour,IOrderHandler
    {
       LevelNumber++;
       foreach (var order in _orderCards)order.RestOrderItem();
-      //mov mox
+     Debug.LogError("Order Finish");
    }
    private IEnumerator ShowItems()
    {

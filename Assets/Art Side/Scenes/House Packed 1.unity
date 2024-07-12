@@ -260,6 +260,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8353400991840490006, guid: 0002d07f4f086514c9ded366def56531, type: 3}
   m_PrefabInstance: {fileID: 9084263586689343600}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &134267347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 134267348}
+  m_Layer: 0
+  m_Name: BoxTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &134267348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134267347}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.0021996992, y: 0.0017260347, z: -0.0004111953, w: 0.999996}
+  m_LocalPosition: {x: -20.107327, y: 1.0533065, z: 180.75594}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &165378695
 GameObject:
   m_ObjectHideFlags: 0
@@ -3226,7 +3257,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 127
 --- !u!223 &1841964064
 Canvas:
   m_ObjectHideFlags: 0
@@ -9928,15 +9959,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.107327
+      value: -62.5
       objectReference: {fileID: 0}
     - target: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.0533065
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 180.75594
+      value: 180.9
       objectReference: {fileID: 0}
     - target: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10053,6 +10084,7 @@ MonoBehaviour:
   force: 18
   dropTarget: {fileID: 2041338618}
   particle: {fileID: 1538082084}
+  boxTarget: {fileID: 134267348}
   itemJump: 12
   targets:
   - {fileID: 1387572383}
@@ -10180,6 +10212,7 @@ SceneRoots:
   - {fileID: 516639171}
   - {fileID: 891045374}
   - {fileID: 1538082082}
+  - {fileID: 134267348}
   - {fileID: 9084263586689343600}
   - {fileID: 2041338618}
   - {fileID: 537423682}

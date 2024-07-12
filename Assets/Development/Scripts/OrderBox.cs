@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class OrderBox : MonoBehaviour
@@ -17,12 +16,14 @@ public class OrderBox : MonoBehaviour
     public float force;
     public Transform dropTarget;
     public ParticleSystem particle;
+   public Transform boxTarget;
     public float itemJump=12;
     public Transform _Transform => transform;
     public List<Transform> targets;
     public static OrderBox Instance;
     public Transform target;
     public float dropDelay;
+    Vector3 startPos;
     Tween _tween;
     public IOrderHandler orderController;
     void Awake()
@@ -30,9 +31,20 @@ public class OrderBox : MonoBehaviour
         Instance = this;
     }
 
+    void Start()
+    {
+        startPos = transform.localPosition;
+    }
+
     public void InitBox()
     {
-       orderController.RevelOrder();
+        transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear).OnComplete((() =>
+        {
+            orderController.RevelOrder();
+            
+            
+        }));
+      
     }
     public void AddItem(SelectableItem item)
     {
@@ -48,23 +60,10 @@ public class OrderBox : MonoBehaviour
         {
             StartCoroutine(ThrowItems(item));   
         }
-        // if (!order.Contains(item.Types))
-        // {
-        //     if (order.Contains(item.Types))
-        //     {
-        //         var index = order.IndexOf(item.Types);
-        //         order.RemoveAt(index );
-        //     }
-        //     else
-        //     { 
-        //         StartCoroutine(ThrowItems(item));   
-        //     }
-        // }
-
         if (order.Count is 0)
         {
             orderController.VerifyOrder();
-            OrderComplete();
+            Invoke(nameof(OrderComplete),.5f);
         }
     }
     private void OrderComplete()
@@ -89,6 +88,7 @@ public class OrderBox : MonoBehaviour
             transform.localPosition=  Vector3.MoveTowards(transform.localPosition, _target, speed);
             yield return null;
         }
+        ResetBox();
     }
     private async void ThrowItemsPhysics(SelectableItem item)
     {
@@ -177,5 +177,7 @@ public class OrderBox : MonoBehaviour
         var rightRot = rightSide.localRotation;
         leftSide.DOLocalRotate(new Vector3(-30, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
         rightSide.DOLocalRotate(new Vector3(-140, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+        transform.position = startPos;
+        orderController.CallOrder();
     }
 }
