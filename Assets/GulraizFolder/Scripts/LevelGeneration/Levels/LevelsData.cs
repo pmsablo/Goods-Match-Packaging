@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Packing.LevelGeneration
 {
-    [CreateAssetMenu(fileName = "LevelsData", menuName = "ScriptableObjects/LevelsData", order = 1)]
+    [CreateAssetMenu(fileName = "LevelsData", menuName = "LevelsData/Levels", order = 1)]
     public class LevelsData : ScriptableObject
     {
         [TableList(ShowIndexLabels = true)]

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
+using Packing.LevelGeneration;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -49,7 +50,7 @@ public class OrderBox : MonoBehaviour
     {
         item.gameObject.SetActive(false);
         PunchBox(0);
-        var foundItem = order.Find(type => type.ItemType == item.Types);
+        var foundItem = order.Find(type => type.ItemType == item.Type);
         if (foundItem)
         {
             foundItem.MarkOrderComplete();
@@ -72,10 +73,10 @@ public class OrderBox : MonoBehaviour
         orderController.HideOrder();
         var leftRot = leftSide.localRotation;
         var rightRot = rightSide.localRotation;
-        leftSide.DOLocalRotate(new Vector3(0, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-        rightSide.DOLocalRotate(new Vector3(-180, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+        leftSide.DOLocalRotate(new Vector3(-180, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
+        rightSide.DOLocalRotate(new Vector3(0, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
         StartCoroutine(MoveLeft());
-    }
+    } 
 
     private IEnumerator MoveLeft()
     {
@@ -101,7 +102,7 @@ public class OrderBox : MonoBehaviour
         transform1.localPosition = pos;
         selectableItem.gameObject.layer = 6;
         var direction = CalculateThrowDirection();
-        var rb = selectableItem._rigidbody;
+        var rb = selectableItem.rigidbody;
         rb.transform.DOScale(1f, .01f).SetEase(Ease.Linear);
         await Task.Delay(TimeSpan.FromSeconds(.5));
         rb.gameObject.SetActive(true);
@@ -128,7 +129,7 @@ public class OrderBox : MonoBehaviour
                 .SetEase(Ease.Linear).SetLoops(2, LoopType.Incremental);
             item.transform.DOJump(desireTarget, force, 1, .6f).OnComplete((() =>
             {
-                item._rigidbody.isKinematic = false;
+                item.rigidbody.isKinematic = false;
             })).SetEase(Ease.Linear);
         }));
     }
@@ -161,7 +162,6 @@ public class OrderBox : MonoBehaviour
 
         return velocityVector;
     }
-
 
     public void PunchBox(float delay)
     {

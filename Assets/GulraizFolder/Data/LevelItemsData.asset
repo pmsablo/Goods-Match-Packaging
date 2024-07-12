@@ -10,29 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae3e69006a0c546399ac46c355a283c0, type: 3}
-  m_Name: LevelsData
+  m_Name: LevelItemsData
   m_EditorClassIdentifier: 
   data:
   - duration: 0
     difficulty: 0
     goals:
-    - item: {fileID: 569123306960487656, guid: 5254607051b0a472887f0615405d7940, type: 3}
+    - item: {fileID: 2526758738157426219, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
       count: 2
       goal: 1
-      layers: 00000000
-    - item: {fileID: 4472315026768985477, guid: 83e223a69ab9c4794ba10064fe0a0dee, type: 3}
+      layers: 01000000
+    - item: {fileID: 8383799310822224135, guid: 0de8ccef9f3f3b9449158be0b19b7bff, type: 3}
       count: 4
       goal: 1
       layers: 01000000
     optionals:
-    - item: {fileID: 4472315026768985477, guid: 83e223a69ab9c4794ba10064fe0a0dee, type: 3}
+    - item: {fileID: -1178849889580475151, guid: f60c4d24e43994f46bc4d3d6387a2e9f, type: 3}
       count: 2
       goal: 0
       layers: 02000000
-    - item: {fileID: 6696159920204110523, guid: 71e21bbf57b0245f69f5eac8decd3515, type: 3}
+    - item: {fileID: 2526758738157426219, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
       count: 3
       goal: 0
-      layers: 03000000
+      layers: 01000000
   - duration: 0
     difficulty: 0
     goals: []
