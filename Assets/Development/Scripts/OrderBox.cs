@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,15 +8,15 @@ using Random = UnityEngine.Random;
 
 public class OrderBox : MonoBehaviour
 {
-    public List<OrderItem> order ;
-    public float throwForce = 10f;  
+    public List<OrderItem> order;
+    public float throwForce = 10f;
     public float angle = 45f;
     public Transform leftSide, rightSide;
     public float force;
     public Transform dropTarget;
     public ParticleSystem particle;
-   public Transform boxTarget;
-    public float itemJump=12;
+    public Transform boxTarget;
+    public float itemJump = 12;
     public Transform _Transform => transform;
     public List<Transform> targets;
     public static OrderBox Instance;
@@ -26,6 +25,7 @@ public class OrderBox : MonoBehaviour
     Vector3 startPos;
     Tween _tween;
     public IOrderHandler orderController;
+
     void Awake()
     {
         Instance = this;
@@ -38,14 +38,13 @@ public class OrderBox : MonoBehaviour
 
     public void InitBox()
     {
-        transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear).OnComplete((() =>
-        {
-            orderController.RevelOrder();
-            
-            
-        }));
-      
+        transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear)
+            .OnComplete((() =>
+            {
+                orderController.RevelOrder();
+            }));
     }
+
     public void AddItem(SelectableItem item)
     {
         item.gameObject.SetActive(false);
@@ -58,14 +57,16 @@ public class OrderBox : MonoBehaviour
         }
         else
         {
-            StartCoroutine(ThrowItems(item));   
+            StartCoroutine(ThrowItems(item));
         }
+
         if (order.Count is 0)
         {
             orderController.VerifyOrder();
-            Invoke(nameof(OrderComplete),.5f);
+            Invoke(nameof(OrderComplete), .5f);
         }
     }
+
     private void OrderComplete()
     {
         orderController.HideOrder();
@@ -80,16 +81,17 @@ public class OrderBox : MonoBehaviour
     {
         var _target = transform.localPosition;
         float speed = 0;
-        DOTween.To(x => speed = x , 0, 3f, 2f).SetEase(Ease.InCubic);
+        DOTween.To(x => speed = x, 0, 3f, 2f).SetEase(Ease.InCubic);
         _target.z += 30;
-        while (transform.localPosition!=_target)
+        while (transform.localPosition != _target)
         {
-           
-            transform.localPosition=  Vector3.MoveTowards(transform.localPosition, _target, speed);
+            transform.localPosition = Vector3.MoveTowards(transform.localPosition, _target, speed);
             yield return null;
         }
+
         ResetBox();
     }
+
     private async void ThrowItemsPhysics(SelectableItem item)
     {
         var selectableItem = item;
@@ -98,38 +100,39 @@ public class OrderBox : MonoBehaviour
         pos.y = -5;
         transform1.localPosition = pos;
         selectableItem.gameObject.layer = 6;
-        var direction =  CalculateThrowDirection();
+        var direction = CalculateThrowDirection();
         var rb = selectableItem._rigidbody;
         rb.transform.DOScale(1f, .01f).SetEase(Ease.Linear);
         await Task.Delay(TimeSpan.FromSeconds(.5));
         rb.gameObject.SetActive(true);
-        rb.isKinematic = false; 
+        rb.isKinematic = false;
         rb.AddForce(direction, ForceMode.VelocityChange);
         StartCoroutine(ChangeLayer(1, selectableItem.gameObject));
     }
 
-    private IEnumerator ChangeLayer(float delay,GameObject go)
+    private IEnumerator ChangeLayer(float delay, GameObject go)
     {
         yield return new WaitForSeconds(delay);
         go.layer = 1;
     }
-    private  IEnumerator ThrowItems(SelectableItem item)
+
+    private IEnumerator ThrowItems(SelectableItem item)
     {
         yield return new WaitForSeconds(dropDelay);
         item.transform.DOScale(1f, .01f).SetEase(Ease.Linear).OnComplete((() =>
-           {
-               item.gameObject.SetActive(true);
-               var desireTarget = targets[Random.Range(0, targets.Count)].position;
-               item.transform
-                   .DORotate(new Vector3(Random.Range(90, -90), Random.Range(90, -90), Random.Range(90, -90)), .3f)
-                   .SetEase(Ease.Linear).SetLoops(2,LoopType.Incremental);
-               item.transform.DOJump(desireTarget, force, 1, .6f).OnComplete((() =>
-               {
-                   item._rigidbody.isKinematic = false;
-               })).SetEase(Ease.Linear);
-           }));
+        {
+            item.gameObject.SetActive(true);
+            var desireTarget = targets[Random.Range(0, targets.Count)].position;
+            item.transform
+                .DORotate(new Vector3(Random.Range(90, -90), Random.Range(90, -90), Random.Range(90, -90)), .3f)
+                .SetEase(Ease.Linear).SetLoops(2, LoopType.Incremental);
+            item.transform.DOJump(desireTarget, force, 1, .6f).OnComplete((() =>
+            {
+                item._rigidbody.isKinematic = false;
+            })).SetEase(Ease.Linear);
+        }));
     }
-    
+
 
     Vector3 CalculateThrowDirection()
     {
@@ -153,22 +156,19 @@ public class OrderBox : MonoBehaviour
 
         // Create the velocity vector
         Vector3 velocityVector = direction.normalized;
-        velocityVector *= vx;  // Scale by the horizontal velocity
-        velocityVector.y = vy;  // Set the vertical velocity
+        velocityVector *= vx; // Scale by the horizontal velocity
+        velocityVector.y = vy; // Set the vertical velocity
 
         return velocityVector;
     }
-
 
 
     public void PunchBox(float delay)
     {
         particle.Play();
         _tween.Kill();
-        _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear).OnComplete((() =>
-        {
-            transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic);
-        }));
+        _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear)
+            .OnComplete((() => { transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic); }));
     }
 
     public void ResetBox()

@@ -1,7 +1,7 @@
 public enum ItemTypes
 {
     VegCuttingDesk,
-    AvacadoHalf,
+    AvocadoHalf,
     Bowl1,
     Bowl2,
     BreadBowl,
@@ -14,7 +14,7 @@ public enum ItemTypes
     Cup1,
     Cup2,
     Cup3,
-    CuttedBurger,
+    HalfBurger,
     EggBox,
     Egg,
     FlourJar,
@@ -35,12 +35,12 @@ public enum ItemTypes
     Plate2,
     Plate3,
     Pot1,
-    ResberryJar,
+    RaspberryJar,
     RoundBun,
     Spoon,
     StrawberryJar,
     SugarJar,
     TeaPot,
-    ToastwithPlate,
-    ToasterwithBread
+    ToastWithPlate,
+    ToasterWithBread
 }

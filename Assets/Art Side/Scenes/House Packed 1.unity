@@ -3377,7 +3377,7 @@ MonoBehaviour:
   - {fileID: 435030386}
   - {fileID: 638371356}
   - {fileID: 907619752}
-  _orderBox: {fileID: 9084263586689343604}
+  _orderBox: {fileID: 9084263586689343606}
   _currentOrder:
     Orders: []
   _currentSubOrder:
@@ -9962,7 +9962,7 @@ PrefabInstance:
       addedObject: {fileID: 9084263586689343603}
     - targetCorrespondingSourceObject: {fileID: 8273288762506262914, guid: 0002d07f4f086514c9ded366def56531, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9084263586689343604}
+      addedObject: {fileID: 9084263586689343606}
   m_SourcePrefab: {fileID: 100100000, guid: 0002d07f4f086514c9ded366def56531, type: 3}
 --- !u!1 &9084263586689343601 stripped
 GameObject:
@@ -10013,7 +10013,12 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.262718, y: 4.982603, z: 6.928711}
   m_Center: {x: 0.04175186, y: 1.9913015, z: 0.041748047}
---- !u!114 &9084263586689343604
+--- !u!4 &9084263586689343605 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
+  m_PrefabInstance: {fileID: 9084263586689343600}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9084263586689343606
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10022,14 +10027,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 9084263586689343601}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7dfbc4c624a6c4526bded47d990670ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 40dd80c884d7e485eb949cc684dde916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   order: []
   throwForce: 40
   angle: 64
-  leftSide: {fileID: 115245231}
-  rightSide: {fileID: 1074336154}
+  leftSide: {fileID: 1074336154}
+  rightSide: {fileID: 115245231}
   force: 18
   dropTarget: {fileID: 2041338618}
   particle: {fileID: 1538082084}
@@ -10044,11 +10049,6 @@ MonoBehaviour:
   - {fileID: 106997086}
   target: {fileID: 537423682}
   dropDelay: 0.6
---- !u!4 &9084263586689343605 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8762721638222062392, guid: 0002d07f4f086514c9ded366def56531, type: 3}
-  m_PrefabInstance: {fileID: 9084263586689343600}
-  m_PrefabAsset: {fileID: 0}
 --- !u!54 &9092767970923951241
 Rigidbody:
   m_ObjectHideFlags: 0
