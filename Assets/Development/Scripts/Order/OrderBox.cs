@@ -70,10 +70,9 @@ namespace Packing.Gameplay
         private void OrderComplete()
         {
             orderController.HideOrder();
-            var leftRot = leftSide.localRotation;
-            var rightRot = rightSide.localRotation;
-            leftSide.DOLocalRotate(new Vector3(-180, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-            rightSide.DOLocalRotate(new Vector3(0, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+           
+            leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
+            rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
         }
 
@@ -171,8 +170,8 @@ namespace Packing.Gameplay
         {
             var leftRot = leftSide.localRotation;
             var rightRot = rightSide.localRotation;
-            leftSide.DOLocalRotate(new Vector3(-30, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-            rightSide.DOLocalRotate(new Vector3(-140, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+            leftSide.DOLocalRotate(new Vector3(-140, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
+            rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
             transform.position = startPos;
             orderController.CallOrder();
         }

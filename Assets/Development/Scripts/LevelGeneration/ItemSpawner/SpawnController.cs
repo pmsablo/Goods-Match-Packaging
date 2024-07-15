@@ -11,7 +11,7 @@ namespace Packing.LevelGeneration
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
         private LevelPrefsHandler _levelPrefsHandler;
         private List<Item> _itemsList;
-
+        public UserLevelData currentUserdata;
         private void Start()
         {
             _levelPrefsHandler = new LevelPrefsHandler();
@@ -28,12 +28,12 @@ namespace Packing.LevelGeneration
                 return;
             }
 
-            var levelData = _levelsData.data[levelIndex];
-            foreach (var itemData in levelData.goals)
+            currentUserdata = _levelsData.data[levelIndex];
+            foreach (var itemData in currentUserdata.goals)
             {
                 SpawnItem(itemData, true);
             }
-            foreach (var itemData in levelData.optionals)
+            foreach (var itemData in currentUserdata.optionals)
             {
                 SpawnItem(itemData, false);
             }
@@ -41,9 +41,9 @@ namespace Packing.LevelGeneration
 
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
-            foreach (var layer in itemData.layers)
+           // foreach (var layer in itemData.layers)
             {
-                var spawnPoints = GetSpawnPoints(layer);
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
                 for (int index = 0; index < itemData.count; index++)
                 {
                     var itemObject = Instantiate(itemData.item, spawnPoints._GetRandomPosition(), Quaternion.identity);

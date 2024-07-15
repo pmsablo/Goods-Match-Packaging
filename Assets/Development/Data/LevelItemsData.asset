@@ -14,25 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
   - duration: 0
-    difficulty: 0
+    difficulty: 1
     goals:
     - item: {fileID: 2526758738157426219, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
-      count: 2
-      goal: 1
-      layers: 01000000
-    - item: {fileID: 8383799310822224135, guid: 0de8ccef9f3f3b9449158be0b19b7bff, type: 3}
       count: 4
       goal: 1
-      layers: 01000000
-    optionals:
-    - item: {fileID: -1178849889580475151, guid: f60c4d24e43994f46bc4d3d6387a2e9f, type: 3}
-      count: 2
-      goal: 0
-      layers: 02000000
-    - item: {fileID: 2526758738157426219, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
+    - item: {fileID: 8383799310822224135, guid: 0de8ccef9f3f3b9449158be0b19b7bff, type: 3}
       count: 3
-      goal: 0
-      layers: 01000000
+      goal: 1
+    - item: {fileID: -6640449983583432095, guid: 98b427f1b6198744eaa3291d984b4eb9, type: 3}
+      count: 2
+      goal: 1
+    optionals: []
   - duration: 0
     difficulty: 0
     goals: []

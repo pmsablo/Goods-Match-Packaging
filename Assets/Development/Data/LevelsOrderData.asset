@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OrdersPacket:
   - Orders:
-    - orderInfo: 100000000d0000001b000000
-    - orderInfo: 160000001b000000
+    - orderInfo: 1c0000001b0000001b000000
+    - orderInfo: 1d0000001c0000001d000000
