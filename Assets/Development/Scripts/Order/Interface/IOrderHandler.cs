@@ -2,10 +2,11 @@ namespace Packing.Gameplay
 {
     public interface IOrderHandler
     {
-        void VerifyOrder();
+        bool VerifyOrder();
         void RevelOrder();
         void HideOrder();
         void CallOrder();
+       
     }
 } 
 

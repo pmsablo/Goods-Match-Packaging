@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Packing.Gameplay;
 using Packing.Utils;
 
 namespace Packing.LevelGeneration
@@ -9,6 +10,7 @@ namespace Packing.LevelGeneration
         [SerializeField] private LevelsData _levelsData;
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
+        [SerializeField] OrderSystem _orderSystem;
         private LevelPrefsHandler _levelPrefsHandler;
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
@@ -38,7 +40,7 @@ namespace Packing.LevelGeneration
                 SpawnItem(itemData, false);
             }
 
-           
+           _orderSystem.LoadLevel(currentUserdata.orderData);
         }
 
         private void SpawnItem(ItemData itemData, bool isGoal)

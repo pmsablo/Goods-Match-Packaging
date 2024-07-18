@@ -148,9 +148,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 336f58770a484462583edc0090b068f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigidbody: {fileID: 0}
+  rigidbody: {fileID: -8214065800173138734}
   durationFactor: 0.5
-  Type: 45
+  type: 45
 --- !u!114 &6212596233349386357
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,9 +1,12 @@
 
 using System;
 using System.Collections.Generic;
+using Packing.Gameplay;
+using Packing.Utils;
 using Save_System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ProgressionManager : MonoBehaviour
 {
@@ -14,10 +17,25 @@ public class ProgressionManager : MonoBehaviour
     [BoxGroup("References"),SerializeField] 
     List<LevelProgression> _levelProgressionData;
 
+    [SerializeField]
+    private List<ItemType> allCollectedData;
+    [BoxGroup("References"), SerializeField]
+    Button tapToHoldButton;
     void Start()
     {
         _currentLevelProgression = Instantiate(_levelProgressionData[SaveData.Instance.currentProgressionLevel]);
         _currentLevelProgression.transform.localPosition = _levelPlaceHolder.localPosition;
         _currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
+        _currentLevelProgression.Init(tapToHoldButton);
+        _currentLevelProgression.collectedItems = allCollectedData;
     }
+
+    public void AddCollectedItems(OrderInfo order)
+    {
+        foreach (var item in order.orderInfo)
+        {
+            allCollectedData.Add(item);
+        }
+    }
+    public void Active()=>gameObject.SetActive(true);
 }

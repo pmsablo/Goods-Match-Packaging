@@ -28,6 +28,7 @@ namespace Packing.Gameplay
         public float dropDelay;
         Vector3 startPos;
         Tween _tween;
+        public bool LevelComplete;
         public IOrderHandler orderController;
        
         private void Awake()
@@ -64,15 +65,14 @@ namespace Packing.Gameplay
             if (order.Count is 0)
             {
                 GameStates.gameStates = State.Pause;
-                orderController.VerifyOrder();
                 Invoke(nameof(OrderComplete), .5f);
+               LevelComplete= orderController.VerifyOrder();
             }
         }
 
         private void OrderComplete()
         {
             orderController.HideOrder();
-            
             leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
@@ -84,6 +84,10 @@ namespace Packing.Gameplay
             float speed = 0;
             DOTween.To(x => speed = x, 0, 3f, 2f).SetEase(Ease.InCubic);
             _target.z += 30;
+            if (LevelComplete)
+            {
+                Debug.LogError("Done with Level");
+            }
             while (transform.localPosition != _target)
             {
                 transform.localPosition = Vector3.MoveTowards(transform.localPosition, _target, speed);

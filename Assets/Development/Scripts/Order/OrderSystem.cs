@@ -8,30 +8,28 @@ namespace Packing.Gameplay
 {
     public class OrderSystem : MonoBehaviour, IOrderHandler
     {
-        [SerializeField] private OrderData _orderData;
+        
         [SerializeField] private List<OrderItem> _orderCards;
         [SerializeField] private OrderBox _orderBox;
         [SerializeField] private Order _currentOrder;
         [SerializeField] private OrderInfo _currentSubOrder;
         [SerializeField] ProgressionManager _progression;
+      
+        public int SubLevelNumber;
         private void Start()
         {
             _orderBox.orderController = this;
-            LoadLevel();
         }
 
         public void CallOrder()
         {
-            
-            if (LevelNumber >= _orderData.OrdersPacket.Count )
-            {
-                Debug.LogError("LevelFinish");
-                GameStates.gameStates = State.LevelComplete;
-                return;
-            }
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
+                print("No OrderLeft");
                 LevelComplete();
+              //  _progression.gameObject.SetActive(true);
+               
+              return;
             }
             else
             {
@@ -48,9 +46,9 @@ namespace Packing.Gameplay
             }
         }
 
-        private void LoadLevel()
+        public void LoadLevel(Order _order)
         {
-            _currentOrder = _orderData.OrdersPacket[LevelNumber];
+            _currentOrder = _order;
             SetSublevel();
             _orderBox.InitBox();
         }
@@ -58,13 +56,14 @@ namespace Packing.Gameplay
         private void SetSublevel()
         {
             
-            if ( LevelNumber>=_orderData.OrdersPacket.Count|| SubLevelNumber>=_orderData.OrdersPacket[LevelNumber].Orders.Count)
+            if (  SubLevelNumber>=_currentOrder.Orders.Count)
             {
                 Debug.LogError("complete");
             }
             else
             {
-                _currentSubOrder = _orderData.OrdersPacket[LevelNumber].Orders[SubLevelNumber];
+                _currentSubOrder = _currentOrder.Orders[SubLevelNumber];
+              
                 ReadyBox();
             }
             
@@ -78,24 +77,28 @@ namespace Packing.Gameplay
                 _orderCards[i].Init(_currentSubOrder.orderInfo[i]);
                 _orderBox.order.Add(_orderCards[i]);
             }
+            
+            _progression.AddCollectedItems(_currentSubOrder);
         }
 
-        public void VerifyOrder()
+        public bool VerifyOrder()
         {
-            if (SubLevelNumber >= _currentOrder.Orders.Count - 1)
+            bool levelDone = false;
+            SubLevelNumber++;
+            if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
-                SubLevelNumber = 0;
-                LevelComplete();
+                levelDone = true;
+              
             }
-            else
-            {
-                SubLevelNumber++;
-            }
+
+            return levelDone;
         }
 
-        private void LevelComplete()
+       
+        public void LevelComplete()
         {
-            LevelNumber++;
+            GameStates.gameStates = State.LevelComplete;
+            _progression.Active();
             foreach (var order in _orderCards)
             {
                 order.RestOrderItem();
@@ -118,24 +121,7 @@ namespace Packing.Gameplay
         {
             StartCoroutine(ShowItems());
         }
-
-        void OnDisable()
-        {
-            LevelNumber = 0;
-            SubLevelNumber = 0;
-        }
-
-        public int LevelNumber
-        {
-            get => PlayerPrefs.GetInt("Level");
-            set => PlayerPrefs.SetInt("Level", value);
-        }
-
-        public int SubLevelNumber
-        {
-            get => PlayerPrefs.GetInt("SubLevel");
-            set => PlayerPrefs.SetInt("SubLevel", value);
-        }
+        
     }
     
 }

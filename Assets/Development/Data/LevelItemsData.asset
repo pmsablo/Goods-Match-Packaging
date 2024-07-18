@@ -16,17 +16,22 @@ MonoBehaviour:
   - duration: 0
     difficulty: 1
     goals:
-    - item: {fileID: 2526758738157426219, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
-      count: 4
+    - item: {fileID: 8925423566954085072, guid: 9690bc74c326e23409648cde0adeb714, type: 3}
+      count: 2
       goal: 1
-    - item: {fileID: 8383799310822224135, guid: 0de8ccef9f3f3b9449158be0b19b7bff, type: 3}
-      count: 3
+    - item: {fileID: -3428683101683820390, guid: 466c65b1284580e45884060c8594f9ae, type: 3}
+      count: 1
       goal: 1
-    - item: {fileID: -6640449983583432095, guid: 98b427f1b6198744eaa3291d984b4eb9, type: 3}
+    - item: {fileID: 7247575167930616226, guid: 76d70fde20e544a41bc065e8e26b2285, type: 3}
       count: 2
       goal: 1
     optionals: []
+    orderData:
+      Orders:
+      - orderInfo: 460000004b00000029000000
   - duration: 0
     difficulty: 0
     goals: []
     optionals: []
+    orderData:
+      Orders: []

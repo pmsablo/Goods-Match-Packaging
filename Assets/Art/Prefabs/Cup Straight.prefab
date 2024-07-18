@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 23
+  type: 23
 --- !u!114 &2639195892533662965
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -546,9 +546,7 @@ MonoBehaviour:
   - renderer: {fileID: 7149507993740151837}
     orignalMat: {fileID: 2100000, guid: 1ef4f92114608904c934b9e14b63976c, type: 2}
     type: 81
-  collectedItems: 510000004b0000004a000000090000002d000000250000002800000029000000
-  button: {fileID: 0}
-  camera: {fileID: 0}
+  collectedItems: 
   spwanPoint: {fileID: 0}
 --- !u!1 &1460526859737091939
 GameObject:
