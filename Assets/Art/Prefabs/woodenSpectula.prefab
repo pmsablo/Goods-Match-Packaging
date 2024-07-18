@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2097263832827144525}
   - component: {fileID: -4211397324672349406}
   m_Layer: 0
-  m_Name: Cookware 2
+  m_Name: woodenSpectula
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
