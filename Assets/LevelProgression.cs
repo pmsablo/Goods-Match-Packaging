@@ -10,15 +10,16 @@ public class LevelProgression : MonoBehaviour
 {
     public List<Progress> roomItems;
     public List<ItemType> collectedItems;
-    public Button button;
-    public Camera camera;
+   
+  
     Vector3 pos;
     public Transform spwanPoint;
-    void Start()
-    {
-        pos=camera.ViewportToScreenPoint(button.transform.localPosition);
-    }
 
+
+    public void Init(Button _button)
+    {
+        _button.onClick.AddListener(ThrowObject);
+    }
     public void ThrowObject()
     {
 

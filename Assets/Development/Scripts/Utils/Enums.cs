@@ -99,6 +99,7 @@ namespace Packing.Utils
     {
         Loading,
         Play,
-        Pause
+        Pause,
+        LevelComplete
     }
 }

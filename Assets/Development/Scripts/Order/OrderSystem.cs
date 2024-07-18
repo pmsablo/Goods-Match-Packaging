@@ -13,7 +13,7 @@ namespace Packing.Gameplay
         [SerializeField] private OrderBox _orderBox;
         [SerializeField] private Order _currentOrder;
         [SerializeField] private OrderInfo _currentSubOrder;
-
+        [SerializeField] ProgressionManager _progression;
         private void Start()
         {
             _orderBox.orderController = this;
@@ -26,6 +26,7 @@ namespace Packing.Gameplay
             if (LevelNumber >= _orderData.OrdersPacket.Count )
             {
                 Debug.LogError("LevelFinish");
+                GameStates.gameStates = State.LevelComplete;
                 return;
             }
             if (SubLevelNumber >= _currentOrder.Orders.Count)
