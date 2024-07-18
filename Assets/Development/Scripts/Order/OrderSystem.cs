@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Packing.Utils;
 using UnityEngine;
 
 namespace Packing.Gameplay
@@ -109,6 +110,7 @@ namespace Packing.Gameplay
                 _orderCards[i].gameObject.SetActive(true);
                 yield return new WaitForSeconds(.05f);
             }
+            GameStates.gameStates = State.Play;
         }
 
         public void RevelOrder()

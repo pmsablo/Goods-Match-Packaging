@@ -19,6 +19,8 @@ namespace Packing.Gameplay
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (GameStates.gameStates != State.Play)return;
+           
             var instance = OrderBox.Instance;
             transform.localRotation = Quaternion.identity;
             rigidbody.velocity = Vector3.zero;

@@ -37,6 +37,8 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
+
+           
         }
 
         private void SpawnItem(ItemData itemData, bool isGoal)

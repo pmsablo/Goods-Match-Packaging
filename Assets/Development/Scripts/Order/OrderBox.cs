@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
+using Packing.Utils;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -62,6 +63,7 @@ namespace Packing.Gameplay
 
             if (order.Count is 0)
             {
+                GameStates.gameStates = State.Pause;
                 orderController.VerifyOrder();
                 Invoke(nameof(OrderComplete), .5f);
             }
@@ -70,7 +72,7 @@ namespace Packing.Gameplay
         private void OrderComplete()
         {
             orderController.HideOrder();
-           
+            
             leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());

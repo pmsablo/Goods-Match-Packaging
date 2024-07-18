@@ -94,4 +94,11 @@ namespace Packing.Utils
         Bottom = 3,
         None = 4
     }
+
+    public enum State
+    {
+        Loading,
+        Play,
+        Pause
+    }
 }
