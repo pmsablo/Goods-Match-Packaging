@@ -14,6 +14,9 @@ public class ProgressionManager : MonoBehaviour
     Transform _levelPlaceHolder;
     [BoxGroup("References"),SerializeField] 
     LevelProgression _currentLevelProgression;
+
+    [BoxGroup("References"), SerializeField]
+    Transform _spwanPoint;
     [BoxGroup("References"),SerializeField] 
     List<LevelProgression> _levelProgressionData;
 
@@ -24,6 +27,7 @@ public class ProgressionManager : MonoBehaviour
     void Start()
     {
         _currentLevelProgression = Instantiate(_levelProgressionData[SaveData.Instance.currentProgressionLevel]);
+        _currentLevelProgression.spwanPoint = _spwanPoint;
         _currentLevelProgression.transform.localPosition = _levelPlaceHolder.localPosition;
         _currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
         _currentLevelProgression.Init(tapToHoldButton);

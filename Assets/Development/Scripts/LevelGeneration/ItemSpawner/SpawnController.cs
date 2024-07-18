@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Packing.Gameplay;
 using Packing.Utils;
+using Save_System;
 
 namespace Packing.LevelGeneration
 {
@@ -11,14 +12,14 @@ namespace Packing.LevelGeneration
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
         [SerializeField] OrderSystem _orderSystem;
-        private LevelPrefsHandler _levelPrefsHandler;
+       
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
         private void Start()
         {
-            _levelPrefsHandler = new LevelPrefsHandler();
+           
             _itemsList = new List<Item>();
-            var levelNumber = _levelPrefsHandler.GetCurrentLevelNumber();
+            var levelNumber = SaveData.Instance.currentLevel;
             SpawnItemsForLevel(levelNumber);
         }
 

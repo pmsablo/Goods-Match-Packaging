@@ -1,4 +1,6 @@
 
+using System.Collections.Generic;
+using Packing.Utils;
 using UnityEngine;
 
 namespace Save_System
@@ -10,6 +12,7 @@ namespace Save_System
         //===================================================
         public int currentLevel;
         public int currentProgressionLevel;
+        public List<ItemType> currentRoomData=new();
         private static SaveData _instance = null;
        
 //private 
@@ -43,6 +46,7 @@ namespace Save_System
         {
             currentLevel = data.currentLevel;
             currentProgressionLevel = data.currentProgressionLevel;
+            currentRoomData = data.currentRoomData;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

@@ -31,7 +31,24 @@ MonoBehaviour:
       - orderInfo: 460000004b00000029000000
   - duration: 0
     difficulty: 0
-    goals: []
+    goals:
+    - item: {fileID: -8474221025131671508, guid: bbde004d04c9afa45aeaf9be1befa89f, type: 3}
+      count: 1
+      goal: 0
+    - item: {fileID: -2504993354058400132, guid: 06e965a32b4f09c4e880904ecf9e72ce, type: 3}
+      count: 1
+      goal: 0
+    - item: {fileID: 4777894342513882371, guid: c3d3515f8b600d0488663118e7dbbb82, type: 3}
+      count: 1
+      goal: 0
+    - item: {fileID: 2591438872920738284, guid: 2db850cd2720b44419f155f814ee5de8, type: 3}
+      count: 1
+      goal: 0
+    - item: {fileID: 3924098316191855775, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
+      count: 1
+      goal: 0
     optionals: []
     orderData:
-      Orders: []
+      Orders:
+      - orderInfo: 0f00000018000000
+      - orderInfo: 1e0000002b00000031000000

@@ -2544,8 +2544,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _levelPlaceHolder: {fileID: 1499421628}
   _currentLevelProgression: {fileID: 0}
+  _spwanPoint: {fileID: 1790287626}
   _levelProgressionData:
   - {fileID: 5915926602991856389, guid: f58ace5536dd4466e983502be458f06f, type: 3}
+  allCollectedData: 
   tapToHoldButton: {fileID: 935990784}
 --- !u!1 &516639167
 GameObject:
