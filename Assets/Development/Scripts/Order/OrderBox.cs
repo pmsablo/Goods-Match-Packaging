@@ -66,13 +66,14 @@ namespace Packing.Gameplay
             {
                 GameStates.gameStates = State.Pause;
                 Invoke(nameof(OrderComplete), .5f);
-               LevelComplete= orderController.VerifyOrder();
+              
             }
         }
 
         private void OrderComplete()
         {
             orderController.HideOrder();
+            LevelComplete= orderController.VerifyOrder();
             leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
