@@ -83,6 +83,7 @@ namespace Packing.Utils
         WitchCap,
         Woofer,
         YellowBall,
+        Cup
     }
     
     public enum LayerOrders

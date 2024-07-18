@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +21,12 @@ namespace Packing.Gameplay
 
         public void CallOrder()
         {
+            
+            if (LevelNumber >= _orderData.OrdersPacket.Count )
+            {
+                Debug.LogError("LevelFinish");
+                return;
+            }
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 LevelComplete();
@@ -48,8 +55,17 @@ namespace Packing.Gameplay
 
         private void SetSublevel()
         {
-            _currentSubOrder = _orderData.OrdersPacket[LevelNumber].Orders[SubLevelNumber];
-            ReadyBox();
+            
+            if ( LevelNumber>=_orderData.OrdersPacket.Count|| SubLevelNumber>=_orderData.OrdersPacket[LevelNumber].Orders.Count)
+            {
+                Debug.LogError("complete");
+            }
+            else
+            {
+                _currentSubOrder = _orderData.OrdersPacket[LevelNumber].Orders[SubLevelNumber];
+                ReadyBox();
+            }
+            
         }
 
         private void ReadyBox()
@@ -100,6 +116,12 @@ namespace Packing.Gameplay
             StartCoroutine(ShowItems());
         }
 
+        void OnDisable()
+        {
+            LevelNumber = 0;
+            SubLevelNumber = 0;
+        }
+
         public int LevelNumber
         {
             get => PlayerPrefs.GetInt("Level");
@@ -112,4 +134,5 @@ namespace Packing.Gameplay
             set => PlayerPrefs.SetInt("SubLevel", value);
         }
     }
+    
 }

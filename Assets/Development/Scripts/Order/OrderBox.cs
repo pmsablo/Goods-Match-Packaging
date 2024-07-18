@@ -28,7 +28,7 @@ namespace Packing.Gameplay
         Vector3 startPos;
         Tween _tween;
         public IOrderHandler orderController;
-
+       
         private void Awake()
         {
             Instance = this;
@@ -90,6 +90,8 @@ namespace Packing.Gameplay
 
             ResetBox();
         }
+
+       
 
         private async void ThrowItemsPhysics(SelectableItem item)
         {
@@ -174,6 +176,7 @@ namespace Packing.Gameplay
             rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
             transform.position = startPos;
             orderController.CallOrder();
+       
         }
     }
 }

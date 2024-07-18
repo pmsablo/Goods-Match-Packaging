@@ -46,7 +46,7 @@ namespace Packing.LevelGeneration
                 var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
                 for (int index = 0; index < itemData.count; index++)
                 {
-                    var itemObject = Instantiate(itemData.item, spawnPoints._GetRandomPosition(), Quaternion.identity);
+                    var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
                     itemObject.transform.SetParent(_itemsParent);
                     itemData.goal = isGoal;
                     _itemsList.Add(itemObject);
