@@ -21,7 +21,7 @@ namespace Packing.Utils
         Cookware1,
         Cookware2,
         Cookware3,
-        Cup1,
+        BlueCup,
         Cup2,
         Cup3,
         CupRound,
@@ -43,7 +43,7 @@ namespace Packing.Utils
         KeyboardPiano,
         LegoBlock,
         LongBun1,
-        LongBun2,
+        Bread,
         Magnet,
         MetalKnife,
         Microwave,
@@ -76,7 +76,7 @@ namespace Packing.Utils
         TeddyBear1,
         TeddyBear2,
         TeddyOctopus,
-        ToastWithPlate,
+        AvacadoToast,
         ToasterWithBread,
         TurtleTeddy,
         VegCuttingDesk,
@@ -84,6 +84,7 @@ namespace Packing.Utils
         Woofer,
         YellowBall,
         Cup,
+        Stove
        
     }
     
