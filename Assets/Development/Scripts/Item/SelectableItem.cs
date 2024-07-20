@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using Packing.Utils;
 using UnityEngine;
@@ -18,6 +19,13 @@ namespace Packing.Gameplay
             rigidbody = GetComponent<Rigidbody>();
             collider = GetComponent<Collider>();
         }
+
+        // void FixedUpdate()
+        // {
+        //    
+        //     Vector3 customGravity = Physics.gravity * gravityMultiplier;
+        //     rigidbody.AddForce(customGravity, ForceMode.Acceleration);
+        // }
 
         public void SetCollider(bool isCollider) => collider.enabled = isCollider;
         public void OnPointerDown(PointerEventData eventData)
@@ -45,11 +53,11 @@ namespace Packing.Gameplay
             rigidbody.isKinematic = true;
            // transform.DOScale(.35f, .1f).SetEase(Ease.Linear).SetDelay(.2f);
            SetCollider(false);
-            transform.DOMove(box.transform.position, .15f).SetEase(Ease.Linear).OnComplete((() =>
+            transform.DOMove(box.transform.position, .15f).SetEase(Ease.Flash).OnComplete((() =>
             {
                 box.AddItem(this);
             }));
-            transform.DOScale(.2f, .15f).SetEase(Ease.Linear);
+            transform.DOScale(.2f, .15f).SetEase(Ease.Flash);
         }
 
         public void ResetSelectable()

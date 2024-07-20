@@ -191,16 +191,16 @@ namespace Packing.Gameplay
        
         }
 
-        void OnTriggerStay(Collider other)
-        {
-            if (other.TryGetComponent(out SelectableItem item))
-            {
-                if (!item.isSelected)
-                {
-                    item.Selection(this);
-                }
-               
-            }
-        }
+        // void OnTriggerStay(Collider other)
+        // {
+        //     if (other.TryGetComponent(out SelectableItem item))
+        //     {
+        //         if (!item.isSelected)
+        //         {
+        //             item.Selection(this);
+        //         }
+        //        
+        //     }
+        // }
     }
 }
