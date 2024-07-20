@@ -132,7 +132,7 @@ public class ItemController : MonoBehaviour
     private Vector3 _curScreenPoint;
     private Vector3 _curPosition;
     private float _yOffset;
-    private float _offsetZ;
+    public float _offsetZ;
     public TextMeshProUGUI Text;
     void Start()
     {
@@ -156,7 +156,7 @@ public class ItemController : MonoBehaviour
                     _screenPoint = mainCamera.WorldToScreenPoint(pickedItemRb.position);
                     _curScreenPoint = new Vector3(Input.mousePosition.x, Input.mousePosition.y, _screenPoint.z);
                     _curPosition = mainCamera.ScreenToWorldPoint(_curScreenPoint);
-                    _curPosition = new Vector3(_curPosition.x, yPos, _curPosition.z + zOffset);
+                    _curPosition = new Vector3(_curPosition.x+ zOffset, yPos, _curPosition.z );
                     pickedItemRb.position = Vector3.Lerp(pickedItemRb.position, _curPosition, Time.fixedDeltaTime * Slider.value);
                     lastPosition = _curPosition;
                 }

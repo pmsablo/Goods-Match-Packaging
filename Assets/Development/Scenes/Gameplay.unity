@@ -1021,7 +1021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 516639170}
   yPos: 11
-  zOffset: 2
+  zOffset: -2.5
   offset: {x: 0, y: 0, z: 0}
   groundLayer:
     serializedVersion: 2
@@ -1034,6 +1034,7 @@ MonoBehaviour:
   Item: {fileID: 0}
   Slider: {fileID: 1467535340}
   moveSpeed: 30
+  _offsetZ: 0
   Text: {fileID: 504866607}
 --- !u!4 &197433783
 Transform:
