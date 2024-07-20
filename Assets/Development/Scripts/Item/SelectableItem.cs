@@ -2,7 +2,6 @@ using DG.Tweening;
 using Packing.Utils;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Serialization;
 
 namespace Packing.Gameplay
 {
