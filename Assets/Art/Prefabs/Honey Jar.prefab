@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8346585818821320919}
   - component: {fileID: -3284692879333243824}
   - component: {fileID: -1178849889580475151}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Honey Jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

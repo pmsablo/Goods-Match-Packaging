@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6181397987833320943}
   - component: {fileID: 8503228841233238970}
   - component: {fileID: 2509099342877478328}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Painting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 48
+  type: 0
 --- !u!114 &2509099342877478328
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8434747237361260056}
   - component: {fileID: 1711363449094135057}
   - component: {fileID: 7983534925445682308}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Lego Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 39
+  type: 0
 --- !u!114 &7983534925445682308
 MonoBehaviour:
   m_ObjectHideFlags: 0

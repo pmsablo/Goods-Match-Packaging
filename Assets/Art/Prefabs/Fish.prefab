@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1324564917195445449}
   - component: {fileID: 7794376823464590416}
   - component: {fileID: 8383799310822224135}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fish
   m_TagString: Untagged
   m_Icon: {fileID: 0}

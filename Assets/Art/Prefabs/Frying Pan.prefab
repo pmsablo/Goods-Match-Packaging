@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -7220733765789093577}
   - component: {fileID: 8084479809157693977}
   - component: {fileID: 4777894342513882371}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Frying Pan
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -1085233937788760405}
   - component: {fileID: 4161911005703248465}
   - component: {fileID: -1730356295489774046}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Base Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 6
+  type: 0
 --- !u!114 &-1730356295489774046
 MonoBehaviour:
   m_ObjectHideFlags: 0

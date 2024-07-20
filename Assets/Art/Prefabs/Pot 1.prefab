@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8543773371248879906}
   - component: {fileID: -1244601763768333868}
   - component: {fileID: 2877027179037954434}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pot 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 56
+  type: 0
 --- !u!114 &2877027179037954434
 MonoBehaviour:
   m_ObjectHideFlags: 0

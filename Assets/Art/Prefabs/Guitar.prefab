@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3780924265606820228}
   - component: {fileID: 6216551151662389820}
   - component: {fileID: -1150948638460006158}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guitar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 33
+  type: 0
 --- !u!114 &-1150948638460006158
 MonoBehaviour:
   m_ObjectHideFlags: 0

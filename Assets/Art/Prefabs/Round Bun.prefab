@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7016318934747447961}
   - component: {fileID: -2620949148695117666}
   - component: {fileID: -246858197421227541}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Round Bun
   m_TagString: Untagged
   m_Icon: {fileID: 0}

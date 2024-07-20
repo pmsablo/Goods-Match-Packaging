@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -1194604487243663950}
   - component: {fileID: -7101109544909493680}
   - component: {fileID: -987680201394252815}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Red Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 58
+  type: 0
 --- !u!114 &-987680201394252815
 MonoBehaviour:
   m_ObjectHideFlags: 0

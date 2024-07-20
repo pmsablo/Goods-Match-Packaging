@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3107934054244529154}
   - component: {fileID: 3217378119585620287}
   - component: {fileID: -3753241980918842806}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sugar Jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

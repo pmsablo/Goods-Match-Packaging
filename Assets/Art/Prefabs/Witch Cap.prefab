@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6216247123402250941}
   - component: {fileID: 2703309039536103215}
   - component: {fileID: -3182611436059519072}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Witch Cap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 78
+  type: 0
 --- !u!114 &-3182611436059519072
 MonoBehaviour:
   m_ObjectHideFlags: 0

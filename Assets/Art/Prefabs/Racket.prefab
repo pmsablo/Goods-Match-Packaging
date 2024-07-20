@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3791945987415498243}
   - component: {fileID: -8995855218833890621}
   - component: {fileID: -870517738707088034}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Racket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 57
+  type: 0
 --- !u!114 &-870517738707088034
 MonoBehaviour:
   m_ObjectHideFlags: 0

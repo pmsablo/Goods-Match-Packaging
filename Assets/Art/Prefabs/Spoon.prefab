@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8821464119985701512}
   - component: {fileID: -1998272769165087698}
   - component: {fileID: -1557036042875390617}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Spoon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

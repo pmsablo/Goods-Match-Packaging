@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3667930946425909732}
   - component: {fileID: 1816478491918975965}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Toys shop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,6 +191,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Racket
       objectReference: {fileID: 0}
+    - target: {fileID: 4549384390180200148, guid: 3900cc8a684f54249894cfb0a152d3e7, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -212,6 +216,10 @@ PrefabInstance:
     - target: {fileID: 3488626699878199054, guid: 31061f9128eb00640accfd43fbd7a5f1, type: 3}
       propertyPath: m_Name
       value: Sheep Teddy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3488626699878199054, guid: 31061f9128eb00640accfd43fbd7a5f1, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4260905716855780788, guid: 31061f9128eb00640accfd43fbd7a5f1, type: 3}
       propertyPath: m_RootOrder
@@ -323,6 +331,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Red Ball
       objectReference: {fileID: 0}
+    - target: {fileID: 3243484358461643560, guid: eed90ce3f5e8ea64990da9b5e14248bc, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -388,6 +400,10 @@ PrefabInstance:
     - target: {fileID: 3077846493707087793, guid: 78fd26ccc2859554d90c6c8fba6aa1fc, type: 3}
       propertyPath: m_Name
       value: Teddy Bear
+      objectReference: {fileID: 0}
+    - target: {fileID: 3077846493707087793, guid: 78fd26ccc2859554d90c6c8fba6aa1fc, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -608,6 +624,10 @@ PrefabInstance:
     - target: {fileID: 2476447456217189069, guid: 6771a6d39c540bd43a14dafe78e44fa2, type: 3}
       propertyPath: m_Name
       value: Old Speaker
+      objectReference: {fileID: 0}
+    - target: {fileID: 2476447456217189069, guid: 6771a6d39c540bd43a14dafe78e44fa2, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2960496062127575159, guid: 6771a6d39c540bd43a14dafe78e44fa2, type: 3}
       propertyPath: m_RootOrder
@@ -851,6 +871,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Panda Face
       objectReference: {fileID: 0}
+    - target: {fileID: 2181148476542358592, guid: 39bf76dbaa915da4c93cba5fe5ce7b4d, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -917,6 +941,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Number Counting
       objectReference: {fileID: 0}
+    - target: {fileID: 2081714940854854238, guid: 3e2d7c3ee997e854899f5668a01387d5, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -982,6 +1010,10 @@ PrefabInstance:
     - target: {fileID: 1965933944994574408, guid: 36d0468f2df46fc4c9c1c06bd9cba6d6, type: 3}
       propertyPath: m_Name
       value: Rugby Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 1965933944994574408, guid: 36d0468f2df46fc4c9c1c06bd9cba6d6, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1071,6 +1103,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Turtle teddy
       objectReference: {fileID: 0}
+    - target: {fileID: 1193659673681739921, guid: 80e5308e3d4998347a5309b375731987, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2007316302497192491, guid: 80e5308e3d4998347a5309b375731987, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -1136,6 +1172,10 @@ PrefabInstance:
     - target: {fileID: 1216037511734810288, guid: 4886f6d493ee0f3418ef7e9cfeec2b0c, type: 3}
       propertyPath: m_Name
       value: Shuttle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216037511734810288, guid: 4886f6d493ee0f3418ef7e9cfeec2b0c, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1993945645445057546, guid: 4886f6d493ee0f3418ef7e9cfeec2b0c, type: 3}
       propertyPath: m_RootOrder
@@ -2097,6 +2137,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Magnet
       objectReference: {fileID: 0}
+    - target: {fileID: 859140107262224476, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2184,6 +2228,10 @@ PrefabInstance:
     - target: {fileID: 335185430151425178, guid: 61c965775f2ddf04cb113d22d0957273, type: 3}
       propertyPath: m_Name
       value: Teddy Octopus
+      objectReference: {fileID: 0}
+    - target: {fileID: 335185430151425178, guid: 61c965775f2ddf04cb113d22d0957273, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1147575627142903328, guid: 61c965775f2ddf04cb113d22d0957273, type: 3}
       propertyPath: m_RootOrder
@@ -2317,6 +2365,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: School Bag
       objectReference: {fileID: 0}
+    - target: {fileID: 391059443899596993, guid: c1071023909828445a4a603fa32a0371, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1019646206734948987, guid: c1071023909828445a4a603fa32a0371, type: 3}
       propertyPath: m_RootOrder
       value: 11
@@ -2448,6 +2500,10 @@ PrefabInstance:
     - target: {fileID: 160580867924131336, guid: 5d94fe4e0e578d6458b57101509dcea6, type: 3}
       propertyPath: m_Name
       value: Yellow Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 160580867924131336, guid: 5d94fe4e0e578d6458b57101509dcea6, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 680518388017472690, guid: 5d94fe4e0e578d6458b57101509dcea6, type: 3}
       propertyPath: m_RootOrder
@@ -2625,6 +2681,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Woofer
       objectReference: {fileID: 0}
+    - target: {fileID: 9127913928113962612, guid: ee1495265dae68844bbb91b9119d997b, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2646,6 +2706,10 @@ PrefabInstance:
     - target: {fileID: 8282327227327708043, guid: 74a5f6c82213e7342920c69e84374c65, type: 3}
       propertyPath: m_Name
       value: Teddy Bear 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8282327227327708043, guid: 74a5f6c82213e7342920c69e84374c65, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8771723548778144049, guid: 74a5f6c82213e7342920c69e84374c65, type: 3}
       propertyPath: m_RootOrder
@@ -2844,6 +2908,10 @@ PrefabInstance:
     - target: {fileID: 7293898869587046487, guid: 0d447ffd406295d4ea65b1273e85a898, type: 3}
       propertyPath: m_Name
       value: Witch Cap
+      objectReference: {fileID: 0}
+    - target: {fileID: 7293898869587046487, guid: 0d447ffd406295d4ea65b1273e85a898, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7958690449905658605, guid: 0d447ffd406295d4ea65b1273e85a898, type: 3}
       propertyPath: m_RootOrder
@@ -3373,6 +3441,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Suitcase
       objectReference: {fileID: 0}
+    - target: {fileID: 4990937433166222206, guid: e68c98da9788b8b479328bbb2f35eb3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5622901964529650116, guid: e68c98da9788b8b479328bbb2f35eb3f, type: 3}
       propertyPath: m_RootOrder
       value: 7
@@ -3504,6 +3576,10 @@ PrefabInstance:
     - target: {fileID: 4882646065481201279, guid: 1b45510f83d441540a046c4bd26c26d1, type: 3}
       propertyPath: m_Name
       value: Sofa
+      objectReference: {fileID: 0}
+    - target: {fileID: 4882646065481201279, guid: 1b45510f83d441540a046c4bd26c26d1, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5226836483369299141, guid: 1b45510f83d441540a046c4bd26c26d1, type: 3}
       propertyPath: m_RootOrder

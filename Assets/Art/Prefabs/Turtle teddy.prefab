@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4685057919092131348}
   - component: {fileID: 5738598102349589900}
   - component: {fileID: 6077218549000826059}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Turtle teddy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 76
+  type: 0
 --- !u!114 &6077218549000826059
 MonoBehaviour:
   m_ObjectHideFlags: 0

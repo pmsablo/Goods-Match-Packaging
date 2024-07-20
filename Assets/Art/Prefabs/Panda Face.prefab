@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -101720920967495216}
   - component: {fileID: -5886165062896704702}
   - component: {fileID: 8855343319328026542}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Panda Face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 50
+  type: 0
 --- !u!114 &8855343319328026542
 MonoBehaviour:
   m_ObjectHideFlags: 0

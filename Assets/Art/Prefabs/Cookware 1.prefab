@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -6444442371282849103}
   - component: {fileID: 2819767006205454463}
   - component: {fileID: -220521829079665531}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cookware 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

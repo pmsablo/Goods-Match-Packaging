@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -2507630807169846145}
   - component: {fileID: -6477572914371796239}
   - component: {fileID: 991371720734362072}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Raspberry Jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 59
+  type: 0
 --- !u!114 &991371720734362072
 MonoBehaviour:
   m_ObjectHideFlags: 0

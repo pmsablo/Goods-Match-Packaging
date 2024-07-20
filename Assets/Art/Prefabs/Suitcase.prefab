@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -3482507736408833486}
   - component: {fileID: -6084935335929797724}
   - component: {fileID: -126233361843420928}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Suitcase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 69
+  type: 0
 --- !u!114 &-126233361843420928
 MonoBehaviour:
   m_ObjectHideFlags: 0

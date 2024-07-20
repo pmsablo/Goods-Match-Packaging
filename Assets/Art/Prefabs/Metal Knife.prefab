@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4022772222260250689}
   - component: {fileID: 6082854263448214748}
   - component: {fileID: 3924098316191855775}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Metal Knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}

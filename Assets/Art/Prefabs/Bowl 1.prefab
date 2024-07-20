@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8144296450125900968}
   - component: {fileID: -7491185398061845335}
   - component: {fileID: 2720691128633139345}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bowl 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

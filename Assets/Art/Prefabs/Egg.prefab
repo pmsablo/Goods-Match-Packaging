@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -418323566293375519}
   - component: {fileID: 6850583864704560478}
   - component: {fileID: 2526758738157426219}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Egg
   m_TagString: Untagged
   m_Icon: {fileID: 0}

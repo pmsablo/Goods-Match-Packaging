@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4397284361478259977}
   - component: {fileID: 8428565689134234763}
   - component: {fileID: -5567507096708483265}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plant Pot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 52
+  type: 0
 --- !u!114 &-5567507096708483265
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -135,7 +135,12 @@ namespace Packing.Gameplay
                     .DORotate(new Vector3(Random.Range(90, -90), Random.Range(90, -90), Random.Range(90, -90)), .3f)
                     .SetEase(Ease.Linear).SetLoops(2, LoopType.Incremental);
                 item.transform.DOJump(desireTarget, force, 1, .6f)
-                    .OnComplete((() => { item.rigidbody.isKinematic = false; })).SetEase(Ease.Linear);
+                    .OnComplete((() =>
+                    {
+                        item.SetCollider(true);
+                        item.rigidbody.isKinematic = false;
+                        
+                    })).SetEase(Ease.Linear);
             }));
         }
 
@@ -184,6 +189,18 @@ namespace Packing.Gameplay
             transform.position = startPos;
             orderController.CallOrder();
        
+        }
+
+        void OnTriggerStay(Collider other)
+        {
+            if (other.TryGetComponent(out SelectableItem item))
+            {
+                if (!item.isSelected)
+                {
+                    item.Selection(this);
+                }
+               
+            }
         }
     }
 }

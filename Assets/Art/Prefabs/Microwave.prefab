@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -2661320529145234991}
   - component: {fileID: -8948601346578718065}
   - component: {fileID: -1316960378701293199}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Microwave
   m_TagString: Untagged
   m_Icon: {fileID: 0}

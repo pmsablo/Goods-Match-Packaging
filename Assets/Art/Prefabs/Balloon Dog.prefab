@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -5776733572180303402}
   - component: {fileID: -3262956119559054184}
   - component: {fileID: -2276221113367207666}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Balloon Dog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 5
+  type: 0
 --- !u!114 &-2276221113367207666
 MonoBehaviour:
   m_ObjectHideFlags: 0

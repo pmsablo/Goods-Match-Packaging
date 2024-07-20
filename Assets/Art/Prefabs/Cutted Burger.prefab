@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 811551871018953815}
   - component: {fileID: -6055097801931143041}
   - component: {fileID: -2504993354058400132}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cutted Burger
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2150462557312857463}
   - component: {fileID: -3556263489969292929}
   - component: {fileID: -8879503563505250442}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Baby Shark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 4
+  type: 0
 --- !u!114 &-8879503563505250442
 MonoBehaviour:
   m_ObjectHideFlags: 0

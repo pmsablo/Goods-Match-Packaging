@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -2512640224214958176}
   - component: {fileID: -1745703104955463705}
   - component: {fileID: 3088128018582823293}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Long Bun 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

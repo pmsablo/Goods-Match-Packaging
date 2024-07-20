@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4529877948715615028}
   - component: {fileID: -3990259052005554070}
   - component: {fileID: 2684454468341634476}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Blue Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 10
+  type: 0
 --- !u!114 &2684454468341634476
 MonoBehaviour:
   m_ObjectHideFlags: 0

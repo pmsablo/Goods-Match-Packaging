@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3455824486561391656}
   - component: {fileID: -5594596408954498580}
   - component: {fileID: -8781566814094843701}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Magnet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 42
+  type: 0
 --- !u!114 &-8781566814094843701
 MonoBehaviour:
   m_ObjectHideFlags: 0

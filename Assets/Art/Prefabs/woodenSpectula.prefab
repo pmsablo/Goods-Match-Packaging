@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 934302947514161141}
   - component: {fileID: 2097263832827144525}
   - component: {fileID: -4211397324672349406}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: woodenSpectula
   m_TagString: Untagged
   m_Icon: {fileID: 0}

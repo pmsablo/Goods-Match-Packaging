@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4541198239136296338}
   - component: {fileID: 7701941153099168242}
   - component: {fileID: 8932941026674387257}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Keyboard Piano
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 38
+  type: 0
 --- !u!114 &8932941026674387257
 MonoBehaviour:
   m_ObjectHideFlags: 0

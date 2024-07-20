@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3135572036607526970}
   - component: {fileID: 5954007627904212388}
   - component: {fileID: -6640449983583432095}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Flour Jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

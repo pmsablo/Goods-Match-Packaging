@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2612744381209166985}
   - component: {fileID: -6841870026815718338}
   - component: {fileID: -8825785415796197881}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Avocado Half
   m_TagString: Untagged
   m_Icon: {fileID: 0}

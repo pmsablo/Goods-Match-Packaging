@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -3278615768109828057}
   - component: {fileID: 2981984224006447373}
   - component: {fileID: 8687285801179126983}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Teddy Octopus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 73
+  type: 0
 --- !u!114 &8687285801179126983
 MonoBehaviour:
   m_ObjectHideFlags: 0

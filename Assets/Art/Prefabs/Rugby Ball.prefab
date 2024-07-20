@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3071309837984123641}
   - component: {fileID: 7164619224458114272}
   - component: {fileID: 5811328076837634452}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rugby Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 61
+  type: 0
 --- !u!114 &5811328076837634452
 MonoBehaviour:
   m_ObjectHideFlags: 0

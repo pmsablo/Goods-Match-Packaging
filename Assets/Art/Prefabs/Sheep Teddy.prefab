@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4371433971496672233}
   - component: {fileID: 6675119274451546423}
   - component: {fileID: -6953174033074042226}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sheep Teddy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 63
+  type: 0
 --- !u!114 &-6953174033074042226
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -7488754612962815728}
   - component: {fileID: -3830617477463665559}
   - component: {fileID: 8796479860246755406}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Game Controller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 32
+  type: 0
 --- !u!114 &8796479860246755406
 MonoBehaviour:
   m_ObjectHideFlags: 0

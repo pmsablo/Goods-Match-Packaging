@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -451396482997657346}
   - component: {fileID: 3339635072918863664}
   - component: {fileID: 4223835372106360458}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Teddy Bear 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 71
+  type: 0
 --- !u!114 &4223835372106360458
 MonoBehaviour:
   m_ObjectHideFlags: 0

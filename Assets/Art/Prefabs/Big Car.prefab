@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7215092928456052929}
   - component: {fileID: -8146187294444328772}
   - component: {fileID: -3673597120291576346}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Big Car
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 7
+  type: 0
 --- !u!114 &-3673597120291576346
 MonoBehaviour:
   m_ObjectHideFlags: 0

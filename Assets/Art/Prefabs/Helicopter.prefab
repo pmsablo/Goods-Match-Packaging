@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -6482649733706648420}
   - component: {fileID: 2738174654733201795}
   - component: {fileID: 5170789843568250094}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Helicopter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 35
+  type: 0
 --- !u!114 &5170789843568250094
 MonoBehaviour:
   m_ObjectHideFlags: 0

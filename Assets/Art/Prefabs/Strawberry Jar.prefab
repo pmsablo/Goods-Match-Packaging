@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8801587923562896740}
   - component: {fileID: 4357096750344252107}
   - component: {fileID: 5440262665768640891}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Strawberry Jar
   m_TagString: Untagged
   m_Icon: {fileID: 0}

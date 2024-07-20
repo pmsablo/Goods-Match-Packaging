@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4213408844679747981}
   - component: {fileID: 997215883672622632}
   - component: {fileID: 3040534316204417762}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kitchen
   m_TagString: Untagged
   m_Icon: {fileID: 0}

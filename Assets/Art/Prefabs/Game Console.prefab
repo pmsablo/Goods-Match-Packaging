@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3526967204353463035}
   - component: {fileID: 1193503321316674813}
   - component: {fileID: 8906304713056665299}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Game Console
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 31
+  type: 0
 --- !u!114 &8906304713056665299
 MonoBehaviour:
   m_ObjectHideFlags: 0

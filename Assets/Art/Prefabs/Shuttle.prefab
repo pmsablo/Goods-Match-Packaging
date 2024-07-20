@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -2723895287411695380}
   - component: {fileID: 7568624077803458490}
   - component: {fileID: -7089096863719562116}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Shuttle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 64
+  type: 0
 --- !u!114 &-7089096863719562116
 MonoBehaviour:
   m_ObjectHideFlags: 0

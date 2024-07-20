@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9103766111548610299}
   - component: {fileID: -6273197672768789627}
   - component: {fileID: 6167449714687674454}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Headphones
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 34
+  type: 0
 --- !u!114 &6167449714687674454
 MonoBehaviour:
   m_ObjectHideFlags: 0

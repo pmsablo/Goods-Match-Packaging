@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3363901093415952818}
   - component: {fileID: -7289973143837493327}
   - component: {fileID: 8925423566954085072}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: TeaPot
   m_TagString: Untagged
   m_Icon: {fileID: 0}

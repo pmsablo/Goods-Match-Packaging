@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8214065800173138734}
   - component: {fileID: -3924660532254546537}
   - component: {fileID: 6212596233349386357}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Mustard Bottle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

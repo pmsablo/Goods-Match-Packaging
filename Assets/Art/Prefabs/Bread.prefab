@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3368113061949686781}
   - component: {fileID: 3653659422115070814}
   - component: {fileID: 7247575167930616226}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bread
   m_TagString: Untagged
   m_Icon: {fileID: 0}

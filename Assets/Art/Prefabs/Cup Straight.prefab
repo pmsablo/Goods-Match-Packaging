@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2998304612822995873}
   - component: {fileID: 6960910252162525555}
   - component: {fileID: 2639195892533662965}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cup Straight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

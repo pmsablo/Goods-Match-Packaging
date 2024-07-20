@@ -5,12 +5,13 @@ using System.Threading.Tasks;
 using DG.Tweening;
 using Packing.Utils;
 using Save_System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelProgression : MonoBehaviour
 {
-    public List<Progress> roomItems;
+    public List<ProgressionElement> roomItems;
     public List<ItemType> collectedItems;
     public float scaleDelay=.1f;
     public float moveSpeed=.3f;
@@ -18,7 +19,7 @@ public class LevelProgression : MonoBehaviour
     Vector3 pos;
     public Transform spwanPoint;
     Button button;
-
+    public Material whiteMaterial;
     public void Init(Button _button)
     {
         button = _button;
@@ -28,7 +29,7 @@ public class LevelProgression : MonoBehaviour
             foreach (var data in SaveData.Instance.currentRoomData)
             {
                 var item = roomItems.Find(item => item.type == data);
-                item.renderer.material = item.orignalMat;
+                item.renderer.material = item.orignalMaterial;
             }
         }
     }
@@ -48,7 +49,7 @@ public class LevelProgression : MonoBehaviour
         var spwanItem = Instantiate(item.renderer,null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
         spwanItem.transform.localScale = Vector3.zero;
-        spwanItem.material = item.orignalMat;
+        spwanItem.material = item.orignalMaterial;
         spwanItem.transform.DOScale(1, scaleDelay).SetEase(Ease.Linear);
         SaveData.Instance.currentRoomData.Add(item.type);
         SaveSystem.SaveProgress();
@@ -61,7 +62,7 @@ public class LevelProgression : MonoBehaviour
         }
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete((() =>
         {
-            item.renderer.material = item.orignalMat;
+            item.renderer.material = item.orignalMaterial;
             spwanItem.gameObject.SetActive(false);
             if (dataFinish)
             {
@@ -72,12 +73,15 @@ public class LevelProgression : MonoBehaviour
         }));
 
     }
-}
-
-[Serializable]
-public class Progress
-{
-    public Renderer renderer;
-    public Material orignalMat;
-    public ItemType type;
+[Button]
+    public void GetItems()
+    {
+        var data = GetComponentsInChildren<ProgressionElement>();
+        foreach (var item in data)
+        {
+            item.GetMaterial();
+            item.renderer.material = whiteMaterial;
+            roomItems.Add(item);
+        }
+    }
 }

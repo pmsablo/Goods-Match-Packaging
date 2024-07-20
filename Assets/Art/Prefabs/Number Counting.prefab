@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 566354002508132015}
   - component: {fileID: 8715605754653443830}
   - component: {fileID: 3789194262616385190}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Number Counting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 46
+  type: 0
 --- !u!114 &3789194262616385190
 MonoBehaviour:
   m_ObjectHideFlags: 0

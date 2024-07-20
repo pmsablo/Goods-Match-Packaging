@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 322302486705546669}
   - component: {fileID: -3113577467471489446}
   - component: {fileID: -3428683101683820390}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Toaster with Bread
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2719676943816552681}
   - component: {fileID: 9040831030050434405}
   - component: {fileID: -2638649280684745222}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pillow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 51
+  type: 0
 --- !u!114 &-2638649280684745222
 MonoBehaviour:
   m_ObjectHideFlags: 0

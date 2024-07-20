@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4250104681181858909}
   - component: {fileID: 4596693049068297221}
   - component: {fileID: 2559392830051023552}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: School Bag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 62
+  type: 0
 --- !u!114 &2559392830051023552
 MonoBehaviour:
   m_ObjectHideFlags: 0

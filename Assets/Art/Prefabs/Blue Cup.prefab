@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8374781627849174727}
   - component: {fileID: -9111097285735753980}
   - component: {fileID: -1800713555218946173}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Blue Cup
   m_TagString: Untagged
   m_Icon: {fileID: 0}

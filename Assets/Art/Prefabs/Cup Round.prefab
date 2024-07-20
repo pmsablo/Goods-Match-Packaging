@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -6555140840613967723}
   - component: {fileID: -2868222365578957693}
   - component: {fileID: -5012255106824782504}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cup Round
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -1671773039350743154}
   - component: {fileID: 5074068793789873326}
   - component: {fileID: -575745139098835995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Airplane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 0
+  type: 0
 --- !u!114 &-575745139098835995
 MonoBehaviour:
   m_ObjectHideFlags: 0

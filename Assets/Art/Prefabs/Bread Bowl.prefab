@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3415324535756530857}
   - component: {fileID: -3119884759650103294}
   - component: {fileID: -4436020886730271610}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bread Bowl
   m_TagString: Untagged
   m_Icon: {fileID: 0}

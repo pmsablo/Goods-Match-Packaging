@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8239954691742005549}
   - component: {fileID: 1885908692590673992}
   - component: {fileID: 1868050464780944249}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sofa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 65
+  type: 0
 --- !u!114 &1868050464780944249
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4081707837842162362}
   - component: {fileID: 6844503869818703311}
   - component: {fileID: -6473760676635899938}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Yellow Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 80
+  type: 0
 --- !u!114 &-6473760676635899938
 MonoBehaviour:
   m_ObjectHideFlags: 0

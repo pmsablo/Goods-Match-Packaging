@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8507692585438702849}
   - component: {fileID: 7599822300393285282}
   - component: {fileID: -2892635716034974571}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Book
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   durationFactor: 0.5
-  Type: 11
+  type: 0
 --- !u!114 &-2892635716034974571
 MonoBehaviour:
   m_ObjectHideFlags: 0

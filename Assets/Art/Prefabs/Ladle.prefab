@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3781594343650458617}
   - component: {fileID: -7148870608986453969}
   - component: {fileID: -4339223020289380555}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ladle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
