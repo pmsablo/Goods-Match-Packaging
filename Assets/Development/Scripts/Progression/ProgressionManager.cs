@@ -24,6 +24,9 @@ public class ProgressionManager : MonoBehaviour
     private List<ItemType> allCollectedData;
     [BoxGroup("References"), SerializeField]
     Button tapToHoldButton;
+
+    [BoxGroup("References"), SerializeField]
+    ProgressionButton _button;
     void Start()
     {
         _currentLevelProgression = Instantiate(_levelProgressionData[SaveData.Instance.currentProgressionLevel]);
@@ -32,6 +35,7 @@ public class ProgressionManager : MonoBehaviour
         _currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
         _currentLevelProgression.Init(tapToHoldButton);
         _currentLevelProgression.collectedItems = allCollectedData;
+        _button.progression = _currentLevelProgression;
     }
 
     public void AddCollectedItems(OrderInfo order)

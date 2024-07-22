@@ -60,7 +60,7 @@ public class SaveSystem
 #if UNITY_EDITOR
 
     //For Opening SaveData file => Shortcut key (Ctrl or Cmd) + Shift + j
-    [UnityEditor.MenuItem("Save System/Open Save File %#j")]
+    [UnityEditor.MenuItem("Shady/Save System/Open Save File %#j")]
     private static void OpenSaveFile()
     {
         if(File.Exists(GetSavePath()))
@@ -70,7 +70,7 @@ public class SaveSystem
     }//OpenSaveFile() end
 
     //For Reseting Save Data File => Shortcut key (Ctrl or Cmd) + Shift + r
-    [UnityEditor.MenuItem("Save System/Reset Save Data %#r")]
+    [UnityEditor.MenuItem("Shady/Save System/Reset Save Data %#r")]
     private static void ResetSaveData()
     {
         if(UnityEditor.EditorUtility.DisplayDialog("Save Data", "Do you want to Reset all Save Data ?", "Yes", "No"))
