@@ -70,7 +70,7 @@ public class SaveSystem
     }//OpenSaveFile() end
 
     //For Reseting Save Data File => Shortcut key (Ctrl or Cmd) + Shift + r
-    [UnityEditor.MenuItem("Shady/Save System/Reset Save Data %#r")]
+    [UnityEditor.MenuItem("Save System/Reset Save Data %#r")]
     private static void ResetSaveData()
     {
         if(UnityEditor.EditorUtility.DisplayDialog("Save Data", "Do you want to Reset all Save Data ?", "Yes", "No"))

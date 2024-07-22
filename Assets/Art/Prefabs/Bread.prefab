@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 7178403341165281601}
   - component: {fileID: 6066652554432696036}
   - component: {fileID: 8346827155023182382}
-  - component: {fileID: -4434408513365923673}
   - component: {fileID: 3368113061949686781}
   - component: {fileID: 3653659422115070814}
   - component: {fileID: 7247575167930616226}
+  - component: {fileID: 6342809151900892482}
   m_Layer: 3
   m_Name: Bread
   m_TagString: Untagged
@@ -87,28 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-4434408513365923673
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7553978459208424443}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3316496447186430078, guid: 91a2d4b054ac43d47bf15820037e660b, type: 3}
 --- !u!54 &3368113061949686781
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -149,8 +127,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
-  durationFactor: 0.5
+  collider: {fileID: 0}
   type: 41
+  isSelected: 0
 --- !u!114 &7247575167930616226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,3 +142,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!64 &6342809151900892482
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7553978459208424443}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3316496447186430078, guid: 91a2d4b054ac43d47bf15820037e660b, type: 3}

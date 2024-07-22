@@ -1,30 +1,31 @@
 
 using DG.Tweening;
 using Packing.Utils;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Packing.Gameplay
 {
+    [RequireComponent(typeof(Rigidbody))]
     public class SelectableItem : MonoBehaviour
     {
         public Rigidbody rigidbody;
         public Collider collider;
-       // public float durationFactor = .5f;
+        public Vector3 customRotation;
         public ItemType type;
         public bool isSelected;
      
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();
+            rigidbody.mass = 100;
             collider = GetComponent<Collider>();
         }
 
-        // void FixedUpdate()
-        // {
-        //    
-        //     Vector3 customGravity = Physics.gravity * gravityMultiplier;
-        //     rigidbody.AddForce(customGravity, ForceMode.Acceleration);
-        // }
+        public void OnSelection()
+        {
+            transform.rotation=Quaternion.Euler(customRotation);
+        }
 
         public void SetCollider(bool isCollider) => collider.enabled = isCollider;
    

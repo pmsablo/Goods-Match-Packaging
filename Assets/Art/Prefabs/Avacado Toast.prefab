@@ -148,9 +148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 336f58770a484462583edc0090b068f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigidbody: {fileID: 0}
-  durationFactor: 0.5
+  rigidbody: {fileID: -5580904129954225256}
+  collider: {fileID: -4660490959502619372}
   type: 74
+  isSelected: 0
 --- !u!114 &-818984208740817030
 MonoBehaviour:
   m_ObjectHideFlags: 0

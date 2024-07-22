@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2736175718046633122}
   - component: {fileID: 1321528060036973319}
   - component: {fileID: 3869706491739502541}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: wooden floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,6 +25,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3365044329067861528}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.49999917, z: -0, w: 0.8660259}
   m_LocalPosition: {x: -22.1, y: 0, z: 192}
   m_LocalScale: {x: 2.580196, y: 1, z: 1}
@@ -36,7 +37,6 @@ Transform:
   - {fileID: 2736175719789378327}
   - {fileID: 2736175718062220763}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -60, z: 0}
 --- !u!33 &1321528060036973319
 MeshFilter:
@@ -93,6 +93,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 2736175718046633122}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
@@ -148,6 +149,9 @@ PrefabInstance:
       value: wooden floor (4)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
 --- !u!4 &2736175719789378327 stripped
 Transform:
@@ -159,6 +163,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 2736175718046633122}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
@@ -214,6 +219,9 @@ PrefabInstance:
       value: wooden floor (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
 --- !u!4 &2736175719289894621 stripped
 Transform:
@@ -225,6 +233,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 2736175718046633122}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
@@ -280,6 +289,9 @@ PrefabInstance:
       value: wooden floor (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
 --- !u!4 &2736175718890635357 stripped
 Transform:
@@ -291,6 +303,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 2736175718046633122}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
@@ -346,6 +359,9 @@ PrefabInstance:
       value: wooden floor (5)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
 --- !u!4 &2736175718062220763 stripped
 Transform:
@@ -357,6 +373,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 2736175718046633122}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
@@ -412,6 +429,9 @@ PrefabInstance:
       value: wooden floor (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5393c6568b51cea4c9887b2a1d2ee5a2, type: 3}
 --- !u!4 &2736175717975221054 stripped
 Transform:

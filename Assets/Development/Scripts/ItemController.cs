@@ -23,6 +23,7 @@ public class ItemController : MonoBehaviour
     public float force;
     public float maxX, minX;
     public float maxZ, minZ;
+    public float t;
     void Start()
     {
         LeanTouch.OnFingerDown += OnFingerDown;
@@ -34,20 +35,24 @@ public class ItemController : MonoBehaviour
     {
         Text.SetText(Slider.value.ToString());
 
-        if (isDragging && LeanTouch.Fingers.Count > 0)
+        if (isDragging)
         {
-            LeanFinger finger = LeanTouch.Fingers[0];
-            Ray ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
+            //LeanFinger finger = LeanTouch.Fingers[0];
+           // Ray ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
+            //if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
             {
-                Vector3 screenPoint = mainCamera.WorldToScreenPoint(pickedItemRb.position);
+                var pos = pickedItemRb.position;
+                pos.x += zOffset;
+                Item.OnSelection();
+                Vector3 screenPoint = mainCamera.WorldToScreenPoint(pos);
                 Vector3 curScreenPoint = new Vector3(Input.mousePosition.x, Input.mousePosition.y, screenPoint.z);
                 Vector3 curPosition = mainCamera.ScreenToWorldPoint(curScreenPoint);
-                curPosition = new Vector3(curPosition.x + zOffset, yPos, curPosition.z);
+                curPosition = new Vector3(curPosition.x , yPos, curPosition.z);
                 curPosition.z = Mathf.Clamp(curPosition.z, minZ, maxZ);
                 curPosition.x = Mathf.Clamp(curPosition.x, minX, maxX);
-                pickedItemRb.position = Vector3.Lerp(pickedItemRb.position, curPosition, Time.fixedDeltaTime * 30);
+                curPosition.x += t;
+                pickedItemRb.position = Vector3.Lerp(pickedItemRb.position, curPosition, Time.deltaTime * 45);
                 currentVelocity = (curPosition - lastPosition) / Time.deltaTime;
                 lastPosition = curPosition;
             }
@@ -67,13 +72,14 @@ public class ItemController : MonoBehaviour
 
                 if (pickedItemRb != null)
                 {
-                    item.transform.rotation = quaternion.identity;
-                    isDragging = true;
+                  
+                   isDragging = true;
                     pickedItemRb.isKinematic = true;
                     lastPosition = hit.point;
                     lastPosition.y = yPos;
-                    pickedItemRb.position = lastPosition; // Set initial position to avoid jump
+                    pickedItemRb.position = lastPosition; 
                     Item = item;
+                   
                     Item.isSelected = true;
                     dragStartTime = Time.time;
                 }
@@ -95,8 +101,11 @@ public class ItemController : MonoBehaviour
                 Vector3 throwDirection = currentVelocity.normalized;
                 float throwSpeed = currentVelocity.magnitude;
                 Vector3 throwForce = throwDirection * (throwSpeed * (force * Time.deltaTime));
+                if (throwSpeed>=.1f)
+                {
+                    pickedItemRb.AddForce(throwForce, ForceMode.VelocityChange);
+                }
                 
-                pickedItemRb.AddForce(throwForce, ForceMode.VelocityChange);
                 pickedItemRb = null;
                 Item = null;
             }
