@@ -1338,7 +1338,7 @@ MonoBehaviour:
   Text: {fileID: 504866607}
   force: 20
   maxX: 35
-  minX: -22
+  minX: -17
   maxZ: 193
   minZ: 168
   t: -7
@@ -5336,7 +5336,7 @@ Transform:
   m_GameObject: {fileID: 891045373}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.1007, y: -62, z: 4.2650146}
+  m_LocalPosition: {x: 21.1007, y: -61.5, z: 4.2650146}
   m_LocalScale: {x: 150.59416, y: 93.606514, z: 93.606514}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8211,11 +8211,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe394d041df1a0547990f49cf653249f, type: 3}
---- !u!198 &1538082084 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 19855650, guid: fe394d041df1a0547990f49cf653249f, type: 3}
-  m_PrefabInstance: {fileID: 1538082082}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1538082086 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 443696, guid: fe394d041df1a0547990f49cf653249f, type: 3}
@@ -10960,7 +10955,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1908754627397795267}
   serializedVersion: 8
-  lengthInSec: 6
+  lengthInSec: 3
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 1
@@ -10969,7 +10964,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 0
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -11936,8 +11931,8 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 1
-          value: 0
+          time: 0.9345093
+          value: 0.32000732
           inSlope: -2
           outSlope: -2
           tangentMode: 0
@@ -16473,7 +16468,7 @@ MonoBehaviour:
   rightSide: {fileID: 115245231}
   force: 20
   dropTarget: {fileID: 2041338618}
-  particle: {fileID: 1538082084}
+  particle: {fileID: 1781924954533400997}
   boxTarget: {fileID: 134267348}
   itemJump: 12
   targets:
