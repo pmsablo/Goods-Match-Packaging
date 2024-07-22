@@ -1,12 +1,13 @@
 
 using DG.Tweening;
 using Packing.Utils;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Packing.Gameplay
 {
     [RequireComponent(typeof(Rigidbody))]
+    [RequireComponent(typeof(ItemType))]
+    [RequireComponent(typeof(MeshCollider))]
     public class SelectableItem : MonoBehaviour
     {
         public Rigidbody rigidbody;
