@@ -44,7 +44,11 @@ namespace Packing.Gameplay
         public void InitBox()
         {
             transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear)
-                .OnComplete((() => { orderController.RevelOrder(); }));
+                .OnComplete((() =>
+                {
+                    orderController.RevelOrder();
+                    particle.gameObject.SetActive(true);
+                }));
         }
 
         public void AddItem(SelectableItem item)
@@ -81,6 +85,9 @@ namespace Packing.Gameplay
 
         private IEnumerator MoveLeft()
         {
+            
+            particle.gameObject.SetActive(false);
+            particle.Stop();
             var _target = transform.localPosition;
             float speed = 0;
             DOTween.To(x => speed = x, 0, 3f, 2f).SetEase(Ease.InCubic);
