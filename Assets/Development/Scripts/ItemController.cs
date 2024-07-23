@@ -1,6 +1,7 @@
 using UnityEngine;
 using Lean.Touch;
 using Packing.Gameplay;
+using Packing.Utils;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine.UI;
@@ -61,6 +62,11 @@ public class ItemController : MonoBehaviour
 
     private void OnFingerDown(LeanFinger finger)
     {
+        if (GameStates.gameStates != State.Play)return;
+        {
+            isDragging = false;
+           
+        }
         if (Item != null || pickedItemRb != null) return;
 
         Ray ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);

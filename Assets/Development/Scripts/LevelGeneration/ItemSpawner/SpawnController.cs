@@ -12,7 +12,7 @@ namespace Packing.LevelGeneration
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
         [SerializeField] OrderSystem _orderSystem;
-       
+        [SerializeField] GameObject colliders;
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
         private void Start()
@@ -42,8 +42,13 @@ namespace Packing.LevelGeneration
             }
 
            _orderSystem.LoadLevel(currentUserdata.orderData);
+          Invoke(nameof(OffCollider),1);
         }
 
+        public void OffCollider()
+        {
+            colliders.SetActive(false);
+        }
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
            // foreach (var layer in itemData.layers)
