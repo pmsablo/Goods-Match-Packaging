@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class UIController : MonoBehaviour
 {
     [BoxGroup("Reference"),SerializeField] GameObject _progressionPanel;
-    [BoxGroup("Reference"),SerializeField] GameObject _mainPanel;
+    [BoxGroup("Reference"),SerializeField] GameObject playBuutton;
+   [BoxGroup("Reference"),SerializeField] GameObject progressionButton;
     [BoxGroup("Reference"),SerializeField] GameObject _mainHud;
 
     public static UIController Instance;
@@ -26,8 +28,8 @@ public class UIController : MonoBehaviour
 
     public void LoadMainPanel()
     {
-        _progressionPanel.SetActive(false);
-        _mainPanel.SetActive(true);
+        progressionButton.SetActive(false);
+        playBuutton.SetActive(true);
     }
 
     public void ReloadScene()
