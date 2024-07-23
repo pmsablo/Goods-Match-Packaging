@@ -29,7 +29,8 @@ public class ItemController : MonoBehaviour
     {
         LeanTouch.OnFingerDown += OnFingerDown;
         LeanTouch.OnFingerUp += OnFingerUp;
-        Application.targetFrameRate = 120;
+        Application.targetFrameRate = 60;
+        Input.multiTouchEnabled = false;
     }
 
     void Update()
