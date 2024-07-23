@@ -36,6 +36,7 @@ public class LevelProgression : MonoBehaviour
         collectedItems = collected;
         _fill = fill;
         _mainfill = mainFill;
+        maintarget = roomItems.Count;
         if (room.Count > 0)
         {
             foreach (var data in room)
@@ -48,7 +49,7 @@ public class LevelProgression : MonoBehaviour
 
         counter = 0;
         target = collectedItems.Count;
-        maintarget = roomItems.Count;
+        
         _fill.Progression(counter,target);
         _mainfill.Progression(room.Count,maintarget);
     }
@@ -88,6 +89,12 @@ public class LevelProgression : MonoBehaviour
         }
 
         var item = roomItems.Find(item => item.type == collectedItems[0]);
+        if (!item)
+        {
+            Debug.LogError($"NotFound {collectedItems[0]}");
+            return;
+        }
+           
         var spwanItem = Instantiate(item.renderer, null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
         spwanItem.transform.localScale = Vector3.zero;

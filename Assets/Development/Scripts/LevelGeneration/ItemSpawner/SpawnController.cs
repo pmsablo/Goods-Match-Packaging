@@ -45,7 +45,7 @@ namespace Packing.LevelGeneration
             }
 
            _orderSystem.LoadLevel(currentUserdata.orderData);
-          Invoke(nameof(OffCollider),1);
+          Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()

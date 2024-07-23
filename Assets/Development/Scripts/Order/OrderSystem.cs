@@ -54,7 +54,7 @@ namespace Packing.Gameplay
         {
             _currentOrder = _order;
             SetSublevel();
-            _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
+          //  _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
             _orderBox.InitBox();
         }
 
@@ -92,7 +92,7 @@ namespace Packing.Gameplay
         {
             bool levelDone = false;
             SubLevelNumber++;
-           
+            _goalUI.DOAnchorPosY(170, .4f).SetEase(Ease.OutQuint);
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 levelDone = true;
@@ -113,7 +113,7 @@ namespace Packing.Gameplay
             {
                 order.RestOrderItem();
             }
-
+           
             Debug.LogError("Order Finish");
         }
 
@@ -130,6 +130,7 @@ namespace Packing.Gameplay
         public void RevelOrder()
         {
             StartCoroutine(ShowItems());
+            _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
         }
         
     }
