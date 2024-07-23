@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Packing.Gameplay;
 using Packing.Utils;
 using Save_System;
+using TMPro;
 
 namespace Packing.LevelGeneration
 {
@@ -13,6 +14,7 @@ namespace Packing.LevelGeneration
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
         [SerializeField] OrderSystem _orderSystem;
         [SerializeField] GameObject colliders;
+        [SerializeField] TextMeshProUGUI _levelText;
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
         private void Start()
@@ -20,6 +22,7 @@ namespace Packing.LevelGeneration
            
             _itemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
+            _levelText.SetText($"{levelNumber+1}");
             SpawnItemsForLevel(levelNumber);
         }
 

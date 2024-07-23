@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Packing.Utils;
+using TMPro;
 using UnityEngine;
 
 namespace Packing.Gameplay
@@ -14,7 +15,8 @@ namespace Packing.Gameplay
         [SerializeField] private Order _currentOrder;
         [SerializeField] private OrderInfo _currentSubOrder;
         [SerializeField] ProgressionManager _progression;
-      
+        [SerializeField] TextMeshProUGUI currentSubLevelText;
+        [SerializeField] TextMeshProUGUI totalSubLevelText;
         public int SubLevelNumber;
         private void Start()
         {
@@ -66,6 +68,8 @@ namespace Packing.Gameplay
               
                 ReadyBox();
             }
+            currentSubLevelText.SetText($"{SubLevelNumber+1}");
+            totalSubLevelText.SetText($"{_currentOrder.Orders.Count}");
             
         }
 
@@ -85,11 +89,13 @@ namespace Packing.Gameplay
         {
             bool levelDone = false;
             SubLevelNumber++;
+           
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 levelDone = true;
               
             }
+           
 
             return levelDone;
         }

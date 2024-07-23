@@ -8,6 +8,7 @@ public class UIController : MonoBehaviour
 {
     [BoxGroup("Reference"),SerializeField] GameObject _progressionPanel;
     [BoxGroup("Reference"),SerializeField] GameObject _mainPanel;
+    [BoxGroup("Reference"),SerializeField] GameObject _mainHud;
 
     public static UIController Instance;
 
@@ -19,6 +20,7 @@ public class UIController : MonoBehaviour
     // Start is called before the first frame update
     public void LoadProgressionPanel()
     {
+        _mainHud.SetActive(false);
         _progressionPanel.SetActive(true);
     }
 

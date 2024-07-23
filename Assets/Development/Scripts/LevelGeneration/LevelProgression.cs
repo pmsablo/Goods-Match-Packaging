@@ -4,10 +4,8 @@ using DG.Tweening;
 using Packing.Utils;
 using Save_System;
 using Sirenix.OdinInspector;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.UI;
-using Task = System.Threading.Tasks.Task;
 
 public class LevelProgression : MonoBehaviour
 {
@@ -43,6 +41,7 @@ public class LevelProgression : MonoBehaviour
             foreach (var data in room)
             {
                 var item = roomItems.Find(item => item.type == data);
+                roomItems.Remove(item);
                 item.renderer.material = item.orignalMaterial;
             }
         }
