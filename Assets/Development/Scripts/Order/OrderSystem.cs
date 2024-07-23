@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Packing.Utils;
 using TMPro;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace Packing.Gameplay
         [SerializeField] ProgressionManager _progression;
         [SerializeField] TextMeshProUGUI currentSubLevelText;
         [SerializeField] TextMeshProUGUI totalSubLevelText;
+        [SerializeField] RectTransform _goalUI;
         public int SubLevelNumber;
         private void Start()
         {
@@ -52,6 +54,7 @@ namespace Packing.Gameplay
         {
             _currentOrder = _order;
             SetSublevel();
+            _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
             _orderBox.InitBox();
         }
 
