@@ -11,6 +11,6 @@ public class ProgressionElement : MonoBehaviour
    public void GetMaterial()
    {
       renderer = GetComponent<Renderer>();
-      orignalMaterial = renderer.material;
+      orignalMaterial = renderer.sharedMaterial;
    }
 }

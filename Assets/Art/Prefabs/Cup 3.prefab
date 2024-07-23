@@ -15,8 +15,6 @@ GameObject:
   - component: {fileID: 4797125106817714565}
   - component: {fileID: -3174132381626576172}
   - component: {fileID: -3842112554770113858}
-  - component: {fileID: 7748496063908463754}
-  - component: {fileID: 4885814923713586756}
   m_Layer: 3
   m_Name: Cup 3
   m_TagString: Untagged
@@ -152,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 21
   isSelected: 0
 --- !u!114 &-3842112554770113858
@@ -166,41 +165,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7748496063908463754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 745090776227540960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336f58770a484462583edc0090b068f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rigidbody: {fileID: 0}
-  collider: {fileID: 0}
-  type: 0
-  isSelected: 0
---- !u!64 &4885814923713586756
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 745090776227540960}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 9194638948695328998, guid: 915b0d0fc810ce1438487bc3abf151b7, type: 3}
