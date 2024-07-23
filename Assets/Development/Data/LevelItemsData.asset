@@ -67,22 +67,22 @@ MonoBehaviour:
   - duration: 0
     difficulty: 0
     goals:
-    - item: {fileID: 3924098316191855775, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
+    - item: {fileID: 7565225216957806225, guid: c3d3515f8b600d0488663118e7dbbb82, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: 8664336909716351749, guid: a32e4ca25c126c94693a40876af26683, type: 3}
+    - item: {fileID: -4603827900959326300, guid: 06e965a32b4f09c4e880904ecf9e72ce, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -2504993354058400132, guid: 06e965a32b4f09c4e880904ecf9e72ce, type: 3}
+    - item: {fileID: 284461084671318721, guid: 5a479de4e832f1946b1a9f55f192f707, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: 4777894342513882371, guid: c3d3515f8b600d0488663118e7dbbb82, type: 3}
+    - item: {fileID: 794172949099342139, guid: 98b427f1b6198744eaa3291d984b4eb9, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -6640449983583432095, guid: 98b427f1b6198744eaa3291d984b4eb9, type: 3}
+    - item: {fileID: -7308396455637655270, guid: a32e4ca25c126c94693a40876af26683, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -4339223020289380555, guid: 5a479de4e832f1946b1a9f55f192f707, type: 3}
+    - item: {fileID: -4629385716582253528, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
       count: 1
       goal: 1
     - item: {fileID: -4211397324672349406, guid: 9a42ec03b3481cf4c9e9216f28f6f86f, type: 3}

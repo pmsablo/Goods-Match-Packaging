@@ -12,6 +12,8 @@ using Task = System.Threading.Tasks.Task;
 public class LevelProgression : MonoBehaviour
 {
     public List<ProgressionElement> roomItems;
+   
+    
     public List<ItemType> collectedItems;
     public float scaleDelay = .1f;
     public float moveSpeed = .3f;
@@ -21,24 +23,37 @@ public class LevelProgression : MonoBehaviour
     Button button;
     public Material whiteMaterial;
     public float _buttonExecutionDelay = 0.25f;
-
+    ProgressionFill _fill;
+    ProgressionFill _mainfill;
     public bool isButtonHeld = false;
     public float timer = 0f;
-
-    public void Init(Button _button)
+    public int counter;
+    public int target;
+    public int maintarget;
+    public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
     {
-      //  button = _button;
-        // _button.onClick.AddListener(ThrowObject);
-        if (SaveData.Instance.currentRoomData.Count > 0)
+        button = _button;
+
+        var room = SaveData.Instance.currentRoomData;
+        collectedItems = collected;
+        _fill = fill;
+        _mainfill = mainFill;
+        if (room.Count > 0)
         {
-            foreach (var data in SaveData.Instance.currentRoomData)
+            foreach (var data in room)
             {
                 var item = roomItems.Find(item => item.type == data);
                 item.renderer.material = item.orignalMaterial;
             }
         }
-    }
 
+        counter = 0;
+        target = collectedItems.Count;
+        maintarget = roomItems.Count;
+        _fill.Progression(counter,target);
+        _mainfill.Progression(room.Count,maintarget);
+    }
+   
     void Update()
     {
         if (isButtonHeld)
@@ -65,7 +80,7 @@ public class LevelProgression : MonoBehaviour
         Debug.Log("Stop throwing");
         isButtonHeld = false;
     }
-
+   
     public  void ThrowObject()
     {
         if (collectedItems.Count == 0)
@@ -83,12 +98,15 @@ public class LevelProgression : MonoBehaviour
         SaveSystem.SaveProgress();
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
+        counter++;
+        _fill.Progression(counter,target);
+        _mainfill.Progression( SaveData.Instance.currentRoomData.Count,maintarget);
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
-            // button.interactable = false;
+             button.interactable = false;
         }
-
+        
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
             item.renderer.material = item.orignalMaterial;
@@ -100,14 +118,15 @@ public class LevelProgression : MonoBehaviour
                 StopThrowing();
                 SaveData.Instance.currentLevel++;
                 SaveSystem.SaveProgress();
-                DOVirtual.DelayedCall(2, (() =>
-                {
-                    UnityEngine.SceneManagement.SceneManager.LoadScene(0);
-                }));
+                UIController.Instance.LoadMainPanel();
             }
         });
     }
 
+    public void LoadScene()
+    {
+       
+    }
     [Button]
     public void GetItems()
     {
@@ -119,4 +138,11 @@ public class LevelProgression : MonoBehaviour
             roomItems.Add(item);
         }
     }
+}
+
+[Serializable]
+public class ProgressionData
+{
+    public List<ProgressionElement> roomItems;
+    public List<ProgressionElement> supportingItems;
 }

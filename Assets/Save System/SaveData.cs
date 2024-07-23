@@ -13,6 +13,7 @@ namespace Save_System
         public int currentLevel;
         public int currentProgressionLevel;
         public List<ItemType> currentRoomData=new();
+        public List<ItemType> collectedData=new();
         private static SaveData _instance = null;
        
 //private 

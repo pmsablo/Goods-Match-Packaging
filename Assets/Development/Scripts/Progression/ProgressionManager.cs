@@ -26,6 +26,10 @@ public class ProgressionManager : MonoBehaviour
     Button tapToHoldButton;
 
     [BoxGroup("References"), SerializeField]
+    ProgressionFill _fill;
+    [BoxGroup("References"), SerializeField]
+    ProgressionFill _mainFill;
+    [BoxGroup("References"), SerializeField]
     ProgressionButton _button;
     void Start()
     {
@@ -33,8 +37,7 @@ public class ProgressionManager : MonoBehaviour
         _currentLevelProgression.spwanPoint = _spwanPoint;
         _currentLevelProgression.transform.localPosition = _levelPlaceHolder.localPosition;
         _currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
-        _currentLevelProgression.Init(tapToHoldButton);
-        _currentLevelProgression.collectedItems = allCollectedData;
+        _currentLevelProgression.Init(tapToHoldButton,_fill,_mainFill,allCollectedData);
         _button.progression = _currentLevelProgression;
     }
 
@@ -45,5 +48,8 @@ public class ProgressionManager : MonoBehaviour
             allCollectedData.Add(item);
         }
     }
+   
+
+   
     public void Active()=>gameObject.SetActive(true);
 }
