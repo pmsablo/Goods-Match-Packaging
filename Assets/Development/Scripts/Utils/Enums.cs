@@ -42,7 +42,7 @@ namespace Packing.Utils
         KetchupBottle,
         KeyboardPiano,
         LegoBlock,
-        LongBun,
+        LongBread,
         Bread,
         Magnet,
         MetalKnife,

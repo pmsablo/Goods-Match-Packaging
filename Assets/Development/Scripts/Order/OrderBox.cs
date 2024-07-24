@@ -20,6 +20,7 @@ namespace Packing.Gameplay
         public Transform dropTarget;
         public ParticleSystem particle;
         public Transform boxTarget;
+        public GameObject smogParticle;
         public float itemJump = 12;
         public Transform _Transform => transform;
         public List<Transform> targets;
@@ -43,9 +44,11 @@ namespace Packing.Gameplay
 
         public void InitBox()
         {
+            smogParticle.SetActive(true);
             transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear)
                 .OnComplete((() =>
                 {
+                    smogParticle.SetActive(false);
                     orderController.RevelOrder();
                     particle.gameObject.SetActive(true);
                 }));
@@ -98,12 +101,13 @@ namespace Packing.Gameplay
             {
                 Debug.LogError("Done with Level");
             }
+            smogParticle.SetActive(true);
             while (transform.localPosition != _target)
             {
                 transform.localPosition = Vector3.MoveTowards(transform.localPosition, _target, speed);
                 yield return null;
             }
-
+            smogParticle.SetActive(false);
             ResetBox();
         }
 
@@ -186,7 +190,11 @@ namespace Packing.Gameplay
             
             _tween.Kill();
             _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear)
-                .OnComplete((() => { transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic); }));
+                .OnComplete((() =>
+                {
+                    AudioManager.instance.AddSound();
+                    transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic);
+                }));
         }
 
         private void ResetBox()

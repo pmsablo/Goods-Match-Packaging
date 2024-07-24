@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 3156003858914607523}
   - component: {fileID: 876116704379204969}
   - component: {fileID: -8371290337586210420}
-  - component: {fileID: -5261198236421801987}
   - component: {fileID: 1664258824841967104}
   - component: {fileID: -7848052929605720506}
+  - component: {fileID: 3056455031337799840}
   m_Layer: 3
   m_Name: Microwave
   m_TagString: Untagged
@@ -104,28 +104,6 @@ MonoBehaviour:
   customRotation: {x: 0, y: 180, z: 0}
   type: 44
   isSelected: 0
---- !u!64 &-5261198236421801987
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1668702340558967996}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -360868850106796888, guid: ba03a636ca740164b8cd2a50c704ddf5, type: 3}
 --- !u!114 &1664258824841967104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,3 +143,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &3056455031337799840
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668702340558967996}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.893949, y: 3.6850572, z: 5.0101786}
+  m_Center: {x: -0.30213743, y: 0, z: 0.00023949146}

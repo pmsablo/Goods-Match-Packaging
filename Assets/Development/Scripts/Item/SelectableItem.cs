@@ -7,7 +7,7 @@ namespace Packing.Gameplay
 {
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(ItemType))]
-    [RequireComponent(typeof(MeshCollider))]
+    //[RequireComponent(typeof(MeshCollider))]
     public class SelectableItem : MonoBehaviour
     {
         public Rigidbody rigidbody;

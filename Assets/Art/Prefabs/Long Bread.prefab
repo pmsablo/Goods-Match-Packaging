@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7247575167930616226}
   - component: {fileID: 6342809151900892482}
   m_Layer: 3
-  m_Name: Bread
+  m_Name: Long Bread
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

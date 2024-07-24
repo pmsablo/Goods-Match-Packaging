@@ -108,10 +108,7 @@ public class ItemController : MonoBehaviour
                 Vector3 throwDirection = currentVelocity.normalized;
                 float throwSpeed = currentVelocity.magnitude;
                 Vector3 throwForce = throwDirection * (throwSpeed * (force * Time.deltaTime));
-                if (throwSpeed>=.1f)
-                {
-                    pickedItemRb.AddForce(throwForce, ForceMode.VelocityChange);
-                }
+                pickedItemRb.AddForce(throwForce, ForceMode.Impulse);
                 
                 pickedItemRb = null;
                 Item = null;
