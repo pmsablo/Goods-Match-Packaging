@@ -21,6 +21,8 @@ namespace Packing.Gameplay
             rigidbody = GetComponent<Rigidbody>();
             rigidbody.mass = 100;
             collider = GetComponent<Collider>();
+            rigidbody.angularDrag = 4;
+          
         }
 
         public void OnSelection()

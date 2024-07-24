@@ -55,6 +55,8 @@ namespace Packing.Gameplay
         {
             item.gameObject.SetActive(false);
             PunchBox(0);
+            particle.Stop();
+            particle.Play();
             var foundItem = order.Find(type => type.ItemType == item.type);
             if (foundItem)
             {
@@ -181,7 +183,7 @@ namespace Packing.Gameplay
 
         private void PunchBox(float delay)
         {
-            particle.Play();
+            
             _tween.Kill();
             _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear)
                 .OnComplete((() => { transform.DOScale(Vector3.one, .1f).SetEase(Ease.OutCubic); }));
