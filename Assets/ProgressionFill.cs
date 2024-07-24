@@ -12,6 +12,17 @@ public class ProgressionFill : MonoBehaviour
         _fill.fillAmount = MapValue(currentValue, 0, target, 0, 1);
         _currentText.text = currentValue.ToString();
         _targetText.text = target.ToString();
+    } 
+    public void Progression_WithoutText(float currentValue,float target)
+    {
+        _fill.fillAmount = MapValue(currentValue, 0, target, 0, 1);
+      //  _currentText.text = currentValue.ToString();
+       // _targetText.text = target.ToString();
+    }
+
+    public void ButtonText(int value)
+    {
+        _currentText.text = value.ToString();
     }
     private float MapValue(float currentValue, float startValue, float endValue, float fromRange, float toRange)
     {

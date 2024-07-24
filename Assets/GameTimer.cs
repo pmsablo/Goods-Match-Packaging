@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -71,4 +72,5 @@ public class GameTimer : MonoBehaviour
        // levelFailPanel.SetActive(true); // Show level fail panel
         // Add any additional logic for level fail here
     }
+   
 }

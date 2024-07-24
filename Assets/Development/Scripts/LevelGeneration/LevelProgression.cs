@@ -28,6 +28,7 @@ public class LevelProgression : MonoBehaviour
     public int counter;
     public int target;
     public int maintarget;
+    public int buttonCount;
     public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
     {
         button = _button;
@@ -51,8 +52,10 @@ public class LevelProgression : MonoBehaviour
 
         counter = 0;
         target = collectedItems.Count;
+        buttonCount = collectedItems.Count;
         
-        _fill.Progression(counter,target);
+        _fill.Progression_WithoutText(counter,target);
+        _fill.ButtonText(buttonCount);
         _mainfill.Progression(room.Count,maintarget);
     }
    
@@ -108,7 +111,10 @@ public class LevelProgression : MonoBehaviour
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
         counter++;
-        _fill.Progression(counter,target);
+        buttonCount--;
+        _fill.Progression_WithoutText(counter,target);
+        _fill.ButtonText(buttonCount);
+        //_fill.Progression(counter,target);
         _mainfill.Progression( SaveData.Instance.currentRoomData.Count,maintarget);
         if (collectedItems.Count == 0)
         {
