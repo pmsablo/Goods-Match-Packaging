@@ -48,6 +48,7 @@ namespace Save_System
             currentLevel = data.currentLevel;
             currentProgressionLevel = data.currentProgressionLevel;
             currentRoomData = data.currentRoomData;
+            collectedData = data.collectedData;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

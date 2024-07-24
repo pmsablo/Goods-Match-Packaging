@@ -4,6 +4,7 @@ using DG.Tweening;
 using Packing.Utils;
 using Save_System;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,6 +58,9 @@ public class LevelProgression : MonoBehaviour
         _fill.Progression_WithoutText(counter,target);
         _fill.ButtonText(buttonCount);
         _mainfill.Progression(room.Count,maintarget);
+        
+        SaveData.Instance.collectedData = collectedItems;
+        SaveSystem.SaveProgress();
     }
    
     void Update()
@@ -107,9 +111,11 @@ public class LevelProgression : MonoBehaviour
         
         spwanItem.transform.DOScale(1, scaleDelay).SetEase(Ease.Linear);
         SaveData.Instance.currentRoomData.Add(item.type);
-        SaveSystem.SaveProgress();
+       
+       
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
+        SaveData.Instance.collectedData=collectedItems;
         counter++;
         buttonCount--;
         _fill.Progression_WithoutText(counter,target);
@@ -129,6 +135,7 @@ public class LevelProgression : MonoBehaviour
             spwanItem.gameObject.SetActive(false);
             if (dataFinish)
             {
+                collectedItems.Clear();
                 dataFinish = false;
                 Debug.LogError("njbkguytfyt");
                 StopThrowing();
@@ -137,6 +144,7 @@ public class LevelProgression : MonoBehaviour
                 UIController.Instance.LoadMainPanel();
             }
         });
+        SaveSystem.SaveProgress();
     }
 
     public void LoadScene()
@@ -154,6 +162,7 @@ public class LevelProgression : MonoBehaviour
             roomItems.Add(item);
         }
     }
+
 }
 
 [Serializable]

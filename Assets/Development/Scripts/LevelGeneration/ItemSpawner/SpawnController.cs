@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Packing.Gameplay;
 using Packing.Utils;
 using Save_System;
+using Sirenix.OdinInspector;
 using TMPro;
 
 namespace Packing.LevelGeneration
@@ -17,12 +18,29 @@ namespace Packing.LevelGeneration
         [SerializeField] TextMeshProUGUI _levelText;
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
+        public ProgressionManager progressionManager;
         private void Start()
         {
            
             _itemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
+            if (SaveData.Instance.collectedData.Count>0)
+            {
+                progressionManager.gameObject.SetActive(true);
+                progressionManager.LoadOldLoadData(true);
+                UIController.Instance.LoadProgressionPanel();
+            }
+            else
+            {
+                Play();
+            }
+        }
+
+        [Button]
+        public void Play()
+        {
+            var levelNumber = SaveData.Instance.currentLevel;
             SpawnItemsForLevel(levelNumber);
         }
 

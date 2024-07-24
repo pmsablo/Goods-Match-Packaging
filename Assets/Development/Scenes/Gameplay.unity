@@ -9991,7 +9991,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 53982ec0f1edc4824a1c34b0bf010c6c, type: 2}
   m_sharedMaterial: {fileID: 293749738325458894, guid: 53982ec0f1edc4824a1c34b0bf010c6c, type: 2}
@@ -13626,6 +13626,7 @@ MonoBehaviour:
     optionals: []
     orderData:
       Orders: []
+  progressionManager: {fileID: 503969333}
 --- !u!1 &1051700141
 GameObject:
   m_ObjectHideFlags: 0
@@ -18995,6 +18996,10 @@ PrefabInstance:
     - target: {fileID: 153256, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_Name
       value: SmokeExplosionWhite
+      objectReference: {fileID: 0}
+    - target: {fileID: 153256, guid: fe394d041df1a0547990f49cf653249f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 443696, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_LocalScale.x
