@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Packing.Utils;
 using UnityEngine;
 
@@ -6,7 +7,17 @@ public class ProgressionElement : MonoBehaviour
    public ItemType type;
    public Renderer renderer;
    public Material orignalMaterial;
-
+   public GameObject _particle;
+   public List<Renderer> allRenderers;
+   public void OnSelection()
+   {
+      if (_particle)_particle.SetActive(true);
+     
+      foreach (var _renderer in allRenderers)
+      {
+         _renderer.material = orignalMaterial;
+      }
+   }
    
    public void GetMaterial()
    {

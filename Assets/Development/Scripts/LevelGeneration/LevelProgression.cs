@@ -44,6 +44,8 @@ public class LevelProgression : MonoBehaviour
                 var item = roomItems.Find(item => item.type == data);
                 roomItems.Remove(item);
                 item.renderer.material = item.orignalMaterial;
+                item.OnSelection();
+                
             }
         }
 
@@ -99,6 +101,7 @@ public class LevelProgression : MonoBehaviour
         spwanItem.transform.localPosition = spwanPoint.localPosition;
         spwanItem.transform.localScale = Vector3.zero;
         spwanItem.material = item.orignalMaterial;
+        
         spwanItem.transform.DOScale(1, scaleDelay).SetEase(Ease.Linear);
         SaveData.Instance.currentRoomData.Add(item.type);
         SaveSystem.SaveProgress();
@@ -116,6 +119,7 @@ public class LevelProgression : MonoBehaviour
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
             item.renderer.material = item.orignalMaterial;
+            item.OnSelection();
             spwanItem.gameObject.SetActive(false);
             if (dataFinish)
             {
