@@ -101,7 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
-  customRotation: {x: 0, y: 0, z: 0}
+  customRotation: {x: 0, y: 0, z: -35}
   type: 51
   isSelected: 0
 --- !u!64 &-5109294736918739162
@@ -123,7 +123,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4747795219173961485, guid: 6aedc7bd219ee664696971e0b5b8f5fe, type: 3}
 --- !u!54 &5558990423093687019

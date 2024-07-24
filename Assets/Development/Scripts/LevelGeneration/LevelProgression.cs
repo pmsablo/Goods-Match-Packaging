@@ -128,6 +128,7 @@ public class LevelProgression : MonoBehaviour
              button.interactable = false;
         }
         
+        AudioManager.instance.ThrowSound();
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
             item.renderer.material = item.orignalMaterial;

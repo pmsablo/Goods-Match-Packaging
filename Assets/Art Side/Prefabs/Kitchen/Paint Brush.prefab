@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -1263250403055641437}
   - component: {fileID: 524030954452590523}
   - component: {fileID: 7364132418105536875}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Paint Brush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7933065038289745687, guid: b872ca57f35014a41b9bf6fa266ac42d, type: 3}
 --- !u!54 &-1263250403055641437

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4543907333254745219}
   - component: {fileID: 827855649427735321}
   - component: {fileID: -809609313940568873}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Roller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
-  customRotation: {x: 0, y: 0, z: 0}
+  customRotation: {x: -20, y: 90, z: 0}
   type: 108
   isSelected: 0
 --- !u!114 &-809609313940568873

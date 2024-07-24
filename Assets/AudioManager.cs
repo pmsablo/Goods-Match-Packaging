@@ -20,6 +20,10 @@ public class AudioManager : MonoBehaviour
     {
         PlaySound(0,1);
     }
+    public void ThrowSound()
+    {
+        PlaySound(1,1);
+    }
     public void PlaySound(int index, float volunme)
     {
         Source.PlayOneShot(Clips[index],volunme);

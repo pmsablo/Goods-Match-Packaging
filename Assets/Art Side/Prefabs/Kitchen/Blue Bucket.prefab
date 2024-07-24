@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9100301832364970321}
   - component: {fileID: 1581426834388011566}
   - component: {fileID: -3859232016064737251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Blue Bucket
   m_TagString: Untagged
   m_Icon: {fileID: 0}

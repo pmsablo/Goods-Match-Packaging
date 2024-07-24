@@ -24,7 +24,7 @@ namespace Packing.Utils
         BlueCup,
         PurpleCup,
         YellowCup,
-        CupRound,
+        GreenCup,
         CupStraight,
         CuttedBurger,
         DumperTruck,

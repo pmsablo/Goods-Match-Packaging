@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4240238556349685235}
   - component: {fileID: 7787013023933457141}
   - component: {fileID: -5213755944965607107}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Brown Bucket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
