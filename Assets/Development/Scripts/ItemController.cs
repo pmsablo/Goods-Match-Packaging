@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using Lean.Touch;
 using Packing.Gameplay;
 using Packing.Utils;
 using TMPro;
 using Unity.Mathematics;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ItemController : MonoBehaviour
@@ -29,9 +31,20 @@ public class ItemController : MonoBehaviour
     {
         LeanTouch.OnFingerDown += OnFingerDown;
         LeanTouch.OnFingerUp += OnFingerUp;
-        Application.targetFrameRate = 120;
+        
         Input.multiTouchEnabled = false;
     }
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode) { Application.targetFrameRate = 120; }
 
     void Update()
     {
