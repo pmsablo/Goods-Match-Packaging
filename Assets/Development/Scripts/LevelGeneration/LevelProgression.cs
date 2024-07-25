@@ -96,23 +96,19 @@ public class LevelProgression : MonoBehaviour
         {
             return;
         }
-
         var item = roomItems.Find(item => item.type == collectedItems[0]);
         if (!item)
         {
             Debug.LogError($"NotFound {collectedItems[0]}");
             return;
         }
-           
         var spwanItem = Instantiate(item.renderer, null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
         spwanItem.transform.localScale = Vector3.zero;
         spwanItem.material = item.orignalMaterial;
-        
-        spwanItem.transform.DOScale(1, scaleDelay).SetEase(Ease.Linear);
+        spwanItem.transform.DOScale(1, moveSpeed).SetEase(Ease.Linear);
+        spwanItem.transform.DORotateQuaternion(item.renderer.transform.rotation, moveSpeed).SetEase(Ease.Linear);
         SaveData.Instance.currentRoomData.Add(item.type);
-       
-       
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
         SaveData.Instance.collectedData=collectedItems;
@@ -120,14 +116,12 @@ public class LevelProgression : MonoBehaviour
         buttonCount--;
         _fill.Progression_WithoutText(counter,target);
         _fill.ButtonText(buttonCount);
-        //_fill.Progression(counter,target);
         _mainfill.Progression( SaveData.Instance.currentRoomData.Count,maintarget);
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
              button.interactable = false;
         }
-        
         AudioManager.instance.ThrowSound();
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
