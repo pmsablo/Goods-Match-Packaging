@@ -33,6 +33,10 @@ public class UIController : MonoBehaviour
         
     }
 
+    public void GameWin()
+    {
+        _winPanel.gameObject.SetActive(true);
+    }
     public void GameFail()
     {
         _lossPanel.OnLoss();
