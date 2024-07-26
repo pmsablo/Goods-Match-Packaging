@@ -36,6 +36,7 @@ public class Moves : MonoBehaviour
       {
          totalMoves = 0;
          GameStates.gameStates = State.Pause;
+         UIController.Instance.GameFail();
       }
       UpdateText();
    }

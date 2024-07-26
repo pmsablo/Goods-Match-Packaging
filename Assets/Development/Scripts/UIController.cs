@@ -9,6 +9,8 @@ public class UIController : MonoBehaviour
     [BoxGroup("Reference"),SerializeField] RectTransform playButton;
    [BoxGroup("Reference"),SerializeField] RectTransform progressionButton;
     [BoxGroup("Reference"),SerializeField] GameObject _mainHud;
+    [BoxGroup("Reference"),SerializeField] Loss _lossPanel;
+    [BoxGroup("Reference"),SerializeField] WinScreen _winPanel;
 
     public static UIController Instance;
 
@@ -31,6 +33,10 @@ public class UIController : MonoBehaviour
         
     }
 
+    public void GameFail()
+    {
+        _lossPanel.OnLoss();
+    }
     public void ReloadScene()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);

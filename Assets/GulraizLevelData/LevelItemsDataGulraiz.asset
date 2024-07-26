@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelItemsDataGulraiz
   m_EditorClassIdentifier: 
   data:
-  - totalMoves: 15
+  - totalMoves: 2
     difficulty: 1
     goals:
     - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
