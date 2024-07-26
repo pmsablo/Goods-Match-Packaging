@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Development.Scripts;
 using DG.Tweening;
 using Packing.Utils;
 using UnityEngine;
@@ -68,7 +69,7 @@ namespace Packing.Gameplay
             }
             else
             {
-                StartCoroutine(ThrowItems(item));
+               BoosterLogic(item);
             }
 
             if (order.Count is 0)
@@ -79,6 +80,20 @@ namespace Packing.Gameplay
             }
         }
 
+        public void BoosterLogic(SelectableItem item)
+        {
+            switch (item.booster)
+            {
+                case Boosters.Magnet:
+                    EventSystem.Magnet();
+                    break;
+                case Boosters.Fan:
+                    break;
+                case Boosters.None:
+                    StartCoroutine(ThrowItems(item));
+                    break;
+            }
+        }
         private void OrderComplete()
         {
             orderController.HideOrder();

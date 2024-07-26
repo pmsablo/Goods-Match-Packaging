@@ -15,7 +15,7 @@ namespace Packing.Gameplay
         public Vector3 customRotation;
         public ItemType type;
         public bool isSelected;
-     
+        public Boosters booster;
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();

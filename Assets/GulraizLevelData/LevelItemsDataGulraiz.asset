@@ -31,6 +31,9 @@ MonoBehaviour:
     - item: {fileID: -754274895659646229, guid: d41e0eadcba873d44a573b81762592e8, type: 3}
       count: 1
       goal: 1
+    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
+      count: 1
+      goal: 1
     optionals: []
     orderData:
       Orders:

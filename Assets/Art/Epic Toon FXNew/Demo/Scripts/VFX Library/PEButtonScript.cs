@@ -10,9 +10,8 @@ public enum ButtonTypes {
 }
 
 public class PEButtonScript : MonoBehaviour, IEventSystemHandler, IPointerEnterHandler, IPointerExitHandler {
-	#pragma warning disable 414
+
 	private Button myButton;
-	#pragma warning disable 414
 	public ButtonTypes ButtonType = ButtonTypes.NotDefined;
 
 	// Use this for initialization

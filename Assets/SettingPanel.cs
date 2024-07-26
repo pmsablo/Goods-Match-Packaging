@@ -31,6 +31,7 @@ public class SettingPanel : MonoBehaviour
         {
             SaveData.Instance.sfx = SaveData.Instance.sfx==0 ? 1 : 0;
             sfx.Change(SaveData.Instance.sfx==0);
+            AudioManager.instance.SFXState();
         }));
         music.button.onClick.AddListener((() =>
         {

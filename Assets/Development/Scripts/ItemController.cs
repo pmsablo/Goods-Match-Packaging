@@ -4,15 +4,14 @@ using Lean.Touch;
 using Packing.Gameplay;
 using Packing.Utils;
 using TMPro;
-using Unity.Mathematics;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ItemController : MonoBehaviour
 {
-    public Camera mainCamera; // Reference to the main camera
-    public float yPos = 1f; // Fixed y position
-    public float zOffset = 2f; // Offset in z position
+    public Camera mainCamera; 
+    public float yPos = 1f; 
+    public float zOffset = 2f; 
     public LayerMask groundLayer;
     public LayerMask selectableLayer;
     public Rigidbody pickedItemRb;
@@ -29,34 +28,31 @@ public class ItemController : MonoBehaviour
     public float t;
     void Start()
     {
-        LeanTouch.OnFingerDown += OnFingerDown;
-        LeanTouch.OnFingerUp += OnFingerUp;
+        
         
         Input.multiTouchEnabled = false;
     }
     private void OnEnable()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        LeanTouch.OnFingerDown += OnFingerDown;
+        LeanTouch.OnFingerUp += OnFingerUp;
+        //SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDisable()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        LeanTouch.OnFingerDown -= OnFingerDown;
+        LeanTouch.OnFingerUp -= OnFingerUp;
+        //SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode) { Application.targetFrameRate = 120; }
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode) { Application.targetFrameRate = 180; }
 
-    void Update()
+    void FixedUpdate()
     {
-        Text.SetText(Slider.value.ToString());
-
         if (isDragging)
         {
-            //LeanFinger finger = LeanTouch.Fingers[0];
-           // Ray ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
-
-            //if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
-            {
+            
                 var pos = pickedItemRb.position;
                 pos.x += zOffset;
                 Item.OnSelection();
@@ -67,10 +63,10 @@ public class ItemController : MonoBehaviour
                 curPosition.z = Mathf.Clamp(curPosition.z, minZ, maxZ);
                 curPosition.x = Mathf.Clamp(curPosition.x, minX, maxX);
                 curPosition.x += t;
-                pickedItemRb.position = Vector3.Lerp(pickedItemRb.position, curPosition, Time.deltaTime * 45);
+                pickedItemRb.position =  Vector3.Lerp(pickedItemRb.position, curPosition, Time.fixedDeltaTime * 40);
                 currentVelocity = (curPosition - lastPosition) / Time.deltaTime;
                 lastPosition = curPosition;
-            }
+            
         }
     }
 
@@ -81,10 +77,11 @@ public class ItemController : MonoBehaviour
             isDragging = false;
            
         }
-        if (Item != null || pickedItemRb != null) return;
-
-        Ray ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
-        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, selectableLayer))
+        //if (Item != null || pickedItemRb != null) return;
+        if(pickedItemRb)return;
+        var ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, 200, selectableLayer))
         {
             if (hit.collider.TryGetComponent(out SelectableItem item))
             {
@@ -116,8 +113,6 @@ public class ItemController : MonoBehaviour
             {
                 Item.isSelected = false;
                 pickedItemRb.isKinematic = false;
-
-                // Calculate drag speed and direction
                 Vector3 throwDirection = currentVelocity.normalized;
                 float throwSpeed = currentVelocity.magnitude;
                 Vector3 throwForce = throwDirection * (throwSpeed * (force * Time.deltaTime));
@@ -129,9 +124,4 @@ public class ItemController : MonoBehaviour
         }
     }
 
-    void OnDestroy()
-    {
-        LeanTouch.OnFingerDown -= OnFingerDown;
-        LeanTouch.OnFingerUp -= OnFingerUp;
-    }
 }

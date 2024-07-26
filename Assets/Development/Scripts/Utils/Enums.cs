@@ -123,6 +123,7 @@ namespace Packing.Utils
         Shelf1,
         IronSpectula,
         Shelf2,
+       
     }
     
     public enum LayerOrders
@@ -140,5 +141,12 @@ namespace Packing.Utils
         Play,
         Pause,
         LevelComplete
+    }
+
+    public enum Boosters
+    {
+        None,
+        Magnet,
+        Fan
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Save_System;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -11,9 +12,17 @@ public class AudioManager : MonoBehaviour
 
     public static AudioManager instance;
 
+    
+
+    public void SFXState()
+    {
+        Source.mute = SaveData.Instance.sfx != 0;
+
+    }
     void Start()
     {
         instance = this;
+        SFXState();
     }
 
     public void AddSound()
