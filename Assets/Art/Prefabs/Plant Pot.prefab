@@ -11,12 +11,10 @@ GameObject:
   - component: {fileID: 264115187661682575}
   - component: {fileID: 3748552659080263722}
   - component: {fileID: 1432566350794181856}
-  - component: {fileID: -7665305421226004944}
   - component: {fileID: -4397284361478259977}
   - component: {fileID: 8428565689134234763}
   - component: {fileID: -5567507096708483265}
   - component: {fileID: -2005511777194124612}
-  - component: {fileID: 4250062512592023006}
   m_Layer: 3
   m_Name: Plant Pot
   m_TagString: Untagged
@@ -89,28 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-7665305421226004944
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 639937696376843573}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2044568097863524472, guid: d283f881b0dc2754cb83cb770f85aad3, type: 3}
 --- !u!54 &-4397284361478259977
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -135,9 +111,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 2
+  m_CollisionDetection: 0
 --- !u!114 &8428565689134234763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,8 +128,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
+  booster: 0
 --- !u!114 &-5567507096708483265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,27 +158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
---- !u!64 &4250062512592023006
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 639937696376843573}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2044568097863524472, guid: d283f881b0dc2754cb83cb770f85aad3, type: 3}
+  booster: 0

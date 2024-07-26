@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 1733938267709014885}
   - component: {fileID: 3440737194628582592}
   - component: {fileID: 602078781621893130}
-  - component: {fileID: -3231345848371828943}
   - component: {fileID: -1401515822352433177}
   - component: {fileID: 2444438978523636185}
   - component: {fileID: 2915437509500164358}
+  - component: {fileID: 413157028429118393}
   m_Layer: 3
   m_Name: Chalk Board
   m_TagString: Untagged
@@ -87,28 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-3231345848371828943
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1394988912848460255}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7371118088287045315, guid: ab571d8e3b8d30141ae181514ed783b3, type: 3}
 --- !u!54 &-1401515822352433177
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -153,6 +131,7 @@ MonoBehaviour:
   customRotation: {x: -25, y: 90, z: 0}
   type: 90
   isSelected: 0
+  booster: 0
 --- !u!114 &2915437509500164358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,3 +144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &413157028429118393
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394988912848460255}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.332047, y: 4.332045, z: 0.28634375}
+  m_Center: {x: 0, y: 0, z: 0}

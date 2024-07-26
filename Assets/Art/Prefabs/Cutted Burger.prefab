@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 4029910703718015067}
   - component: {fileID: 1155711132736476305}
   - component: {fileID: -1732627607524841937}
-  - component: {fileID: -2649348604680373563}
   - component: {fileID: 1441987803322807299}
   - component: {fileID: -4603827900959326300}
+  - component: {fileID: 2174630440370091533}
   m_Layer: 3
   m_Name: Cutted Burger
   m_TagString: Untagged
@@ -104,28 +104,7 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: -20}
   type: 24
   isSelected: 0
---- !u!64 &-2649348604680373563
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 795190272061830468}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2262123062000316805, guid: f71503b0c2ffa804bacfc3d53a7b2800, type: 3}
+  booster: 0
 --- !u!54 &1441987803322807299
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -165,3 +144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &2174630440370091533
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795190272061830468}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1009998, y: 2.4293878, z: 4.5820603}
+  m_Center: {x: 0, y: 0, z: 0}

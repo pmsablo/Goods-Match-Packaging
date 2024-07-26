@@ -23,6 +23,7 @@ namespace Packing.Gameplay
         public Transform boxTarget;
         public GameObject smogParticle;
         public float itemJump = 12;
+        public BoxAnimator Animator;
         public Transform _Transform => transform;
         public List<Transform> targets;
         public static OrderBox Instance;
@@ -98,8 +99,9 @@ namespace Packing.Gameplay
         {
             orderController.HideOrder();
             LevelComplete= orderController.VerifyOrder();
-            leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
-            rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
+            Animator.OrderComplete();
+           // leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
+            //rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
         }
 
@@ -216,8 +218,9 @@ namespace Packing.Gameplay
         {
             var leftRot = leftSide.localRotation;
             var rightRot = rightSide.localRotation;
-            leftSide.DOLocalRotate(new Vector3(-140, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-            rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+          //  leftSide.DOLocalRotate(new Vector3(-140, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
+            //rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+            Animator.OrderReset();
             transform.position = startPos;
             orderController.CallOrder();
        

@@ -21,46 +21,20 @@ namespace Packing.Gameplay
         [SerializeField] TextMeshProUGUI currentSubLevelText;
         [SerializeField] TextMeshProUGUI totalSubLevelText;
         [SerializeField] RectTransform _goalUI;
-        [SerializeField] BoxCollisionHandle _magnet;
-        [SerializeField] BoxCollisionHandle _nonMagnet;
+      
         public int SubLevelNumber;
         private void Start()
         {
             
             _orderBox.orderController = this;
         }
-
-        void OnEnable()
-        {
-            EventSystem._magnet += MagnetEffect;
-        }
-
-        void OnDisable()
-        {
-            EventSystem._magnet -= MagnetEffect;
-        }
-
-        [Button]
-        public void MagnetEffect()
-        {
-            //if (on)
-            {
-                _nonMagnet.gameObject.SetActive(false);
-                _magnet.gameObject.SetActive(true);
-            }
-            // else
-            // {
-            //     _nonMagnet.gameObject.SetActive(true);
-            //     _magnet.gameObject.SetActive(false);
-            // }
-        }
+        
         public void CallOrder()
         {
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 print("No OrderLeft");
                 LevelComplete();
-              //  _progression.gameObject.SetActive(true);
                
               return;
             }

@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 8318539027098667183}
   - component: {fileID: 4962606968653973258}
   - component: {fileID: 7150115282230408128}
-  - component: {fileID: -8865861103636252782}
   - component: {fileID: -2149899481836923937}
   - component: {fileID: -6716779909009829793}
+  - component: {fileID: -229583333335388355}
   m_Layer: 3
   m_Name: Toast with Plate
   m_TagString: Untagged
@@ -86,28 +86,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-8865861103636252782
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663434227393548821}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -6537606557557282051, guid: b1af5cd6b61509a40acfe40dd78f30c4, type: 3}
 --- !u!54 &-2149899481836923937
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -152,3 +130,25 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
+  booster: 0
+--- !u!65 &-229583333335388355
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8663434227393548821}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.5374475, y: 1.6551696, z: 5.5374513}
+  m_Center: {x: 0, y: 0, z: 0}

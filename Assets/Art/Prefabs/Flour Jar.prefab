@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 4904971904472558454}
   - component: {fileID: 7202666187493957564}
   - component: {fileID: 8445610500284086776}
-  - component: {fileID: -2680536550079969607}
   - component: {fileID: 7666472706828350497}
   - component: {fileID: 794172949099342139}
+  - component: {fileID: -3914875957217889593}
   m_Layer: 3
   m_Name: Flour Jar
   m_TagString: Untagged
@@ -104,28 +104,7 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 20}
   type: 29
   isSelected: 0
---- !u!64 &-2680536550079969607
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8716152807111327337}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5119444796139865348, guid: 445187aab688bfb4ab035fd5656fad7b, type: 3}
+  booster: 0
 --- !u!54 &7666472706828350497
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -165,3 +144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &-3914875957217889593
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8716152807111327337}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.9901648, y: 4.1255693, z: 2.9741619}
+  m_Center: {x: 0, y: 0, z: 0}

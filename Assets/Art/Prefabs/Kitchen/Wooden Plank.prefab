@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 3696696243575136623}
   - component: {fileID: 352008856187842250}
   - component: {fileID: 2523811815197956608}
-  - component: {fileID: 2732058317303506304}
   - component: {fileID: -4121193347204026807}
   - component: {fileID: 718904112568331126}
   - component: {fileID: 1651937754625239429}
+  - component: {fileID: -7893937822163568832}
   m_Layer: 3
   m_Name: Wooden Plank
   m_TagString: Untagged
@@ -87,28 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2732058317303506304
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4037086779346615253}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1430218461247637324, guid: a99fc134114eadc46a1bf87dffa8a5c7, type: 3}
 --- !u!54 &-4121193347204026807
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -153,6 +131,7 @@ MonoBehaviour:
   customRotation: {x: -35, y: 90, z: 0}
   type: 100
   isSelected: 0
+  booster: 0
 --- !u!114 &1651937754625239429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,3 +144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &-7893937822163568832
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4037086779346615253}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.320087, y: 9.304825, z: 1.2531456}
+  m_Center: {x: 0, y: 0, z: 0}

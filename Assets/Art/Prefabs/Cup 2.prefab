@@ -11,12 +11,11 @@ GameObject:
   - component: {fileID: 7032305427119362554}
   - component: {fileID: 6212749855401401951}
   - component: {fileID: 8204688095944092309}
-  - component: {fileID: 7257637104744657123}
   - component: {fileID: 5202675877488777914}
   - component: {fileID: 5615327815325669948}
   - component: {fileID: -8171263437046672975}
   - component: {fileID: -4738068556901815794}
-  - component: {fileID: -7261404386210912943}
+  - component: {fileID: 6301131064426847047}
   m_Layer: 3
   m_Name: Cup 2
   m_TagString: Untagged
@@ -89,28 +88,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7257637104744657123
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7700051635349752640}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7242052142297975823, guid: 4f875b2680377824f8d28dbdcce82901, type: 3}
 --- !u!54 &5202675877488777914
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -152,8 +129,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 20
   isSelected: 0
+  booster: 0
 --- !u!114 &-8171263437046672975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,10 +159,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
---- !u!64 &-7261404386210912943
-MeshCollider:
+  booster: 0
+--- !u!65 &6301131064426847047
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -200,7 +181,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7242052142297975823, guid: 4f875b2680377824f8d28dbdcce82901, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 4.5434113, y: 3.1622984, z: 3.3509703}
+  m_Center: {x: -0.6076616, y: 0, z: 0}

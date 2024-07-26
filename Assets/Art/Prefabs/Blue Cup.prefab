@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4902744271972002031}
   - component: {fileID: 7200970727479581733}
   - component: {fileID: 9155882298987721936}
-  - component: {fileID: 3909439640431337058}
   - component: {fileID: -754274895659646229}
   - component: {fileID: 6949689968523881321}
   m_Layer: 3
@@ -104,28 +103,7 @@ MonoBehaviour:
   customRotation: {x: -10, y: 90, z: 0}
   type: 19
   isSelected: 0
---- !u!64 &3909439640431337058
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8713903193903840752}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4473261912763739324, guid: 59f673cbe4796c841a2697af15c5cfd3, type: 3}
+  booster: 0
 --- !u!114 &-754274895659646229
 MonoBehaviour:
   m_ObjectHideFlags: 0
