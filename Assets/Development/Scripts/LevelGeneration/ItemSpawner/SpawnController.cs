@@ -16,6 +16,7 @@ namespace Packing.LevelGeneration
         [SerializeField] OrderSystem _orderSystem;
         [SerializeField] GameObject colliders;
         [SerializeField] TextMeshProUGUI _levelText;
+        [SerializeField] Moves _moves;
         private List<Item> _itemsList;
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
@@ -53,6 +54,7 @@ namespace Packing.LevelGeneration
             }
 
             currentUserdata = _levelsData.data[levelIndex];
+            _moves.Init(currentUserdata.totalMoves);
             foreach (var itemData in currentUserdata.goals)
             {
                 SpawnItem(itemData, true);
@@ -63,7 +65,7 @@ namespace Packing.LevelGeneration
             }
 
            _orderSystem.LoadLevel(currentUserdata.orderData);
-          Invoke(nameof(OffCollider),4);
+            Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()

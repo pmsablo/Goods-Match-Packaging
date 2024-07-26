@@ -1,4 +1,5 @@
 
+using Development.Scripts;
 using DG.Tweening;
 using Packing.Utils;
 using UnityEngine;
@@ -44,6 +45,7 @@ namespace Packing.Gameplay
             transform.DOMove(box.transform.position, .15f).SetEase(Ease.Flash).OnComplete((() =>
             {
                 box.AddItem(this);
+                EventSystem.UpdateMoves();
             }));
             transform.DOScale(.2f, .15f).SetEase(Ease.Flash);
         }

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8428565689134234763}
   - component: {fileID: -5567507096708483265}
   - component: {fileID: -2005511777194124612}
+  - component: {fileID: 2962734453065861788}
   m_Layer: 3
   m_Name: Plant Pot
   m_TagString: Untagged
@@ -162,3 +163,24 @@ MonoBehaviour:
   type: 0
   isSelected: 0
   booster: 0
+--- !u!65 &2962734453065861788
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639937696376843573}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.9395804, y: 5.62089, z: 4.992326}
+  m_Center: {x: -0.80777305, y: 1.6458852, z: -0.06741893}

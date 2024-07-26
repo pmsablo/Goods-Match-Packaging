@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -3492908301987240836}
   - component: {fileID: 6114509524493650873}
   - component: {fileID: 362021486469226636}
+  - component: {fileID: -3246935387591420664}
   m_Layer: 3
   m_Name: Spoon
   m_TagString: Untagged
@@ -143,3 +144,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &-3246935387591420664
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7579231354164317646}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.341647, y: 0.7096313, z: 1.317163}
+  m_Center: {x: 0, y: 0, z: 0}

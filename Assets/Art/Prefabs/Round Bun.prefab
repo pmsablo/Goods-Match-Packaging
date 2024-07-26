@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4650613144678038631}
   - component: {fileID: 6925048461041449689}
   - component: {fileID: -4318721604670318337}
+  - component: {fileID: 7055543582123857481}
   m_Layer: 3
   m_Name: Round Bun
   m_TagString: Untagged
@@ -143,3 +144,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &7055543582123857481
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313985448649635296}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.3287477, y: 2.531858, z: 4.2415357}
+  m_Center: {x: 0, y: 0, z: 0}

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7555494372930060665}
   - component: {fileID: 9096753690105634248}
   - component: {fileID: -2188405240221999966}
+  - component: {fileID: 464634901712619658}
   m_Layer: 3
   m_Name: Plate 1
   m_TagString: Untagged
@@ -143,3 +144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &464634901712619658
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4833329180058656809}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.4700317, y: 0.72941744, z: 4.4314365}
+  m_Center: {x: 0, y: 0, z: 0}

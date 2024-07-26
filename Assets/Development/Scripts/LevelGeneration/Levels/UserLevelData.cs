@@ -9,7 +9,7 @@ namespace Packing.LevelGeneration
     [Serializable]
     public class UserLevelData
     {
-       [FoldoutGroup("LevelData")] public int duration;
+       [FoldoutGroup("LevelData")] public int totalMoves;
        [FoldoutGroup("LevelData")]public LayerOrders difficulty;
        [FoldoutGroup("LevelData")] public List<ItemData> goals = new List<ItemData>();
        [FoldoutGroup("LevelData")] public List<ItemData> optionals = new List<ItemData>();

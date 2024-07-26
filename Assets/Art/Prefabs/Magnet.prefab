@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -6779567300161942727}
   - component: {fileID: 8131851045306146652}
   - component: {fileID: -7478894419552846118}
+  - component: {fileID: 6708366416499770225}
   m_Layer: 3
   m_Name: Magnet
   m_TagString: Untagged
@@ -145,6 +146,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &6708366416499770225
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859140107262224476}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.9154046, y: 4.052392, z: 1.7316706}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1209948248639363754
 GameObject:
   m_ObjectHideFlags: 0
