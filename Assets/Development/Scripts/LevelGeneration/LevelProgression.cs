@@ -30,6 +30,8 @@ public class LevelProgression : MonoBehaviour
     public int target;
     public int maintarget;
     public int buttonCount;
+    public SupportingItemsData _supportingItemsData;
+     ProgressionElement currentThrownItem;
     public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
     {
         button = _button;
@@ -102,6 +104,8 @@ public class LevelProgression : MonoBehaviour
             Debug.LogError($"NotFound {collectedItems[0]}");
             return;
         }
+
+        currentThrownItem = item;
         var spwanItem = Instantiate(item.renderer, null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
         spwanItem.transform.localScale = Vector3.zero;
@@ -111,6 +115,7 @@ public class LevelProgression : MonoBehaviour
         SaveData.Instance.currentRoomData.Add(item.type);
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
+      
         SaveData.Instance.collectedData=collectedItems;
         counter++;
         buttonCount--;
@@ -128,6 +133,7 @@ public class LevelProgression : MonoBehaviour
             item.renderer.material = item.orignalMaterial;
             item.OnSelection();
             spwanItem.gameObject.SetActive(false);
+            UpdateMaterialOnItemsFilled();
             if (dataFinish)
             {
                 collectedItems.Clear();
@@ -156,7 +162,37 @@ public class LevelProgression : MonoBehaviour
             item.renderer.material = whiteMaterial;
             roomItems.Add(item);
         }
+      
     }
+    private void UpdateMaterialOnItemsFilled()
+    {
+        Debug.Log("UpdateMaterialOnItemsFilled() method called!");
+        foreach (var supportingItemData in _supportingItemsData.supportingItemsList)
+        {
+            if (supportingItemData.roomItemsList.Contains(currentThrownItem.type))
+            {
+                supportingItemData.roomItemsList.Remove(currentThrownItem.type);
+                if (supportingItemData.roomItemsList.Count == 0)
+                {
+                    supportingItemData.supportingItemElement.SetMaterial(supportingItemData.updatedSupportingItemMaterial);
+                    Debug.Log("Material change called!");
+                    Debug.Log("Supporting Element: " + supportingItemData.supportingItemElement.type);
+                    SaveData.Instance.currentRoomData.Add(supportingItemData.supportingItemType);
+                    SaveSystem.SaveProgress();
+                }
+            }
+        }
+        RemoveCollectedFromSupportingItems();
+    }
+
+    private void RemoveCollectedFromSupportingItems()
+    {
+        foreach (var supportingItemData in _supportingItemsData.supportingItemsList)
+        {
+            supportingItemData.roomItemsList.RemoveAll(item => SaveData.Instance.currentRoomData.Contains(item));
+        }
+    }
+
 
 }
 
@@ -165,4 +201,18 @@ public class ProgressionData
 {
     public List<ProgressionElement> roomItems;
     public List<ProgressionElement> supportingItems;
+}
+[Serializable]
+public class SupportingItemsData
+{
+    public List<SupportingItemData> supportingItemsList;
+
+    [Serializable]
+    public class SupportingItemData
+    {
+        public ItemType supportingItemType;
+        public ProgressionElement supportingItemElement;
+        public Material updatedSupportingItemMaterial;
+        public List<ItemType> roomItemsList;
+    }
 }

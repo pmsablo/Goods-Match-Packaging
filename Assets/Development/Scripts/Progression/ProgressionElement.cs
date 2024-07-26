@@ -24,4 +24,9 @@ public class ProgressionElement : MonoBehaviour
       renderer = GetComponent<Renderer>();
       orignalMaterial = renderer.sharedMaterial;
    }
+   public void SetMaterial(Material updateMaterial)
+   {
+      renderer = gameObject.GetComponent<Renderer>();
+      renderer.material = updateMaterial;
+   }
 }
