@@ -123,7 +123,8 @@ namespace Packing.Utils
         Shelf1,
         IronSpectula,
         Shelf2,
-       
+       Ground,
+       SkyBluePaint
     }
     
     public enum LayerOrders
