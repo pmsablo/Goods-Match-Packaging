@@ -17,7 +17,9 @@ namespace Packing.LevelGeneration
         [SerializeField] GameObject colliders;
         [SerializeField] TextMeshProUGUI _levelText;
         [SerializeField] Moves _moves;
+        [SerializeField] BotController _bot;
         private List<Item> _itemsList;
+        public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
         private void Start()
@@ -65,12 +67,14 @@ namespace Packing.LevelGeneration
             }
 
            _orderSystem.LoadLevel(currentUserdata.orderData);
+          
             Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()
         {
             colliders.SetActive(false);
+            IgniteBot();
         }
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
@@ -83,8 +87,20 @@ namespace Packing.LevelGeneration
                     itemObject.transform.SetParent(_itemsParent);
                     itemData.goal = isGoal;
                     _itemsList.Add(itemObject);
+                    if (isGoal)
+                    {
+                        _goalItemsList.Add(itemObject);
+                    }
                 }
+
+               
             }
+        }
+
+        [Button]
+        public void IgniteBot()
+        {
+            _bot.StartRobo(_goalItemsList);
         }
 
         private SpawnPoints GetSpawnPoints(LayerOrders layerOrder)

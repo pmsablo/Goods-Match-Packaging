@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Packing.Gameplay;
+using Packing.LevelGeneration;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,61 +11,55 @@ public class BotController : MonoBehaviour
     public NavMeshAgent agent;
     public Transform storageLocation;
     public float waitTime = 3f;
-
+    public List<SelectableItem> goals;
+    public List<SelectableItem> storeGoals;
     private int itemsEaten = 0;
     private const int maxItems = 3;
-
+    public bool start;
+    public Transform targetItem;
+    public BotCollider collider;
+    public int counter;
     void Start()
     {
-        StartCoroutine(BotBehavior());
     }
 
-    IEnumerator BotBehavior()
+    void Update()
     {
-        while (itemsEaten < maxItems)
+        if (itemsEaten >= maxItems)
         {
-            GameObject targetItem = FindClosestTargetItem();
-            if (targetItem != null)
+            agent.SetDestination(storageLocation.position);
+            return;
+        }
+
+        if (start)
+        {
+            if (counter>=goals.Count)
             {
-                yield return StartCoroutine(MoveToTarget(targetItem.transform));
-                StoreItem(targetItem);
-                itemsEaten++;
-                yield return new WaitForSeconds(waitTime);
+                counter = 0;
             }
+            targetItem = goals[counter].transform; //FindClosestTargetItem();
+            collider._item = goals[counter];
+            agent.SetDestination(targetItem.localPosition);
         }
     }
 
-    GameObject FindClosestTargetItem()
+    public void StartRobo(List<Item> data)
     {
-        GameObject[] targetItems = GameObject.FindGameObjectsWithTag("TargetItem");
-        GameObject closestItem = null;
-        float closestDistance = Mathf.Infinity;
-
-        foreach (GameObject item in targetItems)
+        foreach (var item in data)
         {
-            float distance = Vector3.Distance(transform.position, item.transform.position);
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestItem = item;
-            }
+            goals.Add(item.GetComponent<SelectableItem>());
         }
 
-        return closestItem;
+        start = true;
     }
 
-    IEnumerator MoveToTarget(Transform target)
+    public void StoreItem(SelectableItem item)
     {
-        agent.SetDestination(target.position);
-        while (agent.pathPending || agent.remainingDistance > agent.stoppingDistance)
-        {
-            yield return null;
-        }
-    }
-
-    void StoreItem(GameObject item)
-    {
-        // Destroy the item or handle it as needed
-        Destroy(item);
+        goals.Remove(item);
+        storeGoals.Add(item);
+        item.rigidbody.isKinematic = true;
+        item.gameObject.SetActive(false);
+        counter++;
+        itemsEaten++;
     }
 }
