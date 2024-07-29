@@ -61,7 +61,7 @@ namespace Packing.Gameplay
         {
             if (bot.gameObject.activeSelf)
             {
-                bot.goals.Remove(item);
+                bot.RemoveItemFromGoals(item);
             }
            
             item.gameObject.SetActive(false);
@@ -124,6 +124,7 @@ namespace Packing.Gameplay
             if (LevelComplete)
             {
                 Debug.LogError("Done with Level");
+                bot.start = false;
             }
             smogParticle.SetActive(true);
             while (transform.localPosition != _target)

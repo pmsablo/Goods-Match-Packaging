@@ -35,6 +35,14 @@ public class BotController : MonoBehaviour
         total.SetText("/"+maxItems.ToString());
     }
 
+    public void RemoveItemFromGoals(SelectableItem item)
+    {
+        goals.Remove(item);
+        target = null;
+        targetItem = null;
+        deltaTime = delay;
+    }
+
     void Update()
     {
         // if (goals.Count < maxItems)
@@ -47,7 +55,7 @@ public class BotController : MonoBehaviour
          {
              maxItems = goals.Count;
          }
-         total.SetText("/"+maxItems.ToString());
+         total.SetText("/"+maxItems);
         if (itemsEaten >= maxItems) return;
 
         if (start)
@@ -63,7 +71,7 @@ public class BotController : MonoBehaviour
                     if (target == null) return;
 
                     targetItem = target.transform;
-                    target.rigidbody.isKinematic = true;
+                   
 
                     if (!once)
                     {
@@ -71,10 +79,23 @@ public class BotController : MonoBehaviour
                         transform.DOLookAt(targetItem.position, 0.2f).SetEase(Ease.Linear).OnComplete(() =>
                         {
                             breeze.SetActive(true);
-                            if (target.isSelected) return;
+                            if (target.isSelected)
+                            {
+                                transform.rotation=Quaternion.Euler(new Vector3(0,90,0));
+                                breeze.SetActive(false);
+                                return;
+                            }
 
                             targetItem.DOPunchPosition(new Vector3(0.6f, 0.6f, 0.6f), 0.3f).SetLoops(4, LoopType.Yoyo).OnComplete(() =>
                             {
+                                if (target.isSelected)
+                                {
+                                    target = null;
+                                    targetItem = null;
+                                    breeze.SetActive(false);
+                                    transform.rotation=Quaternion.Euler(new Vector3(0,90,0));
+                                    return;
+                                }
                                 deltaTime = delay;
                                 targetItem.DOScale(0.2f, 0.5f).SetEase(Ease.Flash);
                                 targetItem.DOLocalJump(collider.transform.position, 12, 1, 0.5f).SetEase(Ease.InQuint).OnComplete(() =>
@@ -84,6 +105,14 @@ public class BotController : MonoBehaviour
                                     {
                                         transform.DOScaleY(1, 0.05f).SetEase(Ease.Flash);
                                     });
+                                    if (target.isSelected)
+                                    {
+                                        target = null;
+                                        targetItem = null;
+                                        breeze.SetActive(false);
+                                        transform.rotation=Quaternion.Euler(new Vector3(0,90,0));
+                                        return;
+                                    }
                                     StoreItem(goals[counter]);
                                 });
                             });
