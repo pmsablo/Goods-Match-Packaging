@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -2989066218135056460}
   - component: {fileID: -3129915949779862493}
   - component: {fileID: 2287905510791261822}
+  - component: {fileID: 2185409607629248757}
   m_Layer: 3
   m_Name: Suitcase
   m_TagString: Untagged
@@ -101,9 +102,8 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: 0, y: 0, z: 0}
-  type: 0
+  type: 69
   isSelected: 0
-  booster: 0
 --- !u!64 &-3129915949779862493
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -153,3 +153,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2185409607629248757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4990937433166222206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
