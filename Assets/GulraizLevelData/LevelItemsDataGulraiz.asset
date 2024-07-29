@@ -37,7 +37,7 @@ MonoBehaviour:
       Orders:
       - orderInfo: 25000000130000002d0000001a0000004b000000
   - time: 120
-    isBot: 0
+    isBot: 1
     difficulty: 1
     goals:
     - item: {fileID: -4697399843529917861, guid: f10b9f3830a1a4ce9b47a3af2d17f44f, type: 3}
@@ -109,9 +109,6 @@ MonoBehaviour:
     - item: {fileID: -7618969562323562122, guid: be5ba88e85e75c7499ec63e4f792089c, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
-      count: 1
-      goal: 1
     optionals:
     - item: {fileID: -6894298377424559962, guid: 5dadb32ed5b44784b8451a21f309dbbb, type: 3}
       count: 4
@@ -124,6 +121,9 @@ MonoBehaviour:
       goal: 0
     - item: {fileID: -426470381099746520, guid: c0bebc451e5b65a4a9461fd5b3af2f57, type: 3}
       count: 3
+      goal: 0
+    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
+      count: 1
       goal: 0
     orderData:
       Orders:
@@ -190,8 +190,8 @@ MonoBehaviour:
       goal: 0
     orderData:
       Orders:
-      - orderInfo: 5f0000005500000056000000710000005f000000
-      - orderInfo: 5a0000005b000000730000007200000077000000
+      - orderInfo: 5f0000005500000056000000710000005b000000
+      - orderInfo: 5a0000005f000000730000007200000077000000
       - orderInfo: 5b00000059000000710000007000000036000000
   - time: 200
     isBot: 0
@@ -264,6 +264,9 @@ MonoBehaviour:
     - item: {fileID: 8796475183756771698, guid: 9690bc74c326e23409648cde0adeb714, type: 3}
       count: 4
       goal: 0
+    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
+      count: 2
+      goal: 0
     orderData:
       Orders:
       - orderInfo: 24000000430000006100000063000000
@@ -333,6 +336,9 @@ MonoBehaviour:
       count: 2
       goal: 0
     - item: {fileID: -4330439359530463942, guid: 937bf26a5b3636f4c8479e5894d34134, type: 3}
+      count: 2
+      goal: 0
+    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
       count: 2
       goal: 0
     orderData:

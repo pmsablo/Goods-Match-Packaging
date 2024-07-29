@@ -61,7 +61,10 @@ public class Loss : MonoBehaviour
    
   }
 
-  public void CloseFailPanel()
+  public void CloseMovePanelPanel()
+  {
+    _outOfMoves.DOScale(0, .2f).SetEase(Ease.Linear);
+  }public void CloseFailPanel()
   {
    // _outOfMoves.DOScale(0, .2f).SetEase(Ease.Linear)
   }

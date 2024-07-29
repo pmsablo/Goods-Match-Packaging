@@ -7087,7 +7087,7 @@ GameObject:
   - component: {fileID: 455832250}
   - component: {fileID: 455832249}
   m_Layer: 5
-  m_Name: Count (1)
+  m_Name: totalCount (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35249,10 +35249,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1783626841}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1547039975}
+        m_TargetAssemblyTypeName: Loss, Assembly-CSharp
+        m_MethodName: CloseMovePanelPanel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -46349,7 +46349,8 @@ MonoBehaviour:
   rightLid: {fileID: 8681124250544650158}
   shake: {fileID: 0}
   breeze: {fileID: 1846189725}
-  text: {fileID: 0}
+  text: {fileID: 331677863}
+  total: {fileID: 455832249}
   counterIndex: 0
   target: {fileID: 0}
 --- !u!1001 &5554716607560290075

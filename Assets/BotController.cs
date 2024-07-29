@@ -24,7 +24,7 @@ public class BotController : MonoBehaviour
     public Transform shake;
     private bool once;
     public GameObject breeze;
-    public TextMeshProUGUI text;
+    public TextMeshProUGUI text,total;
     public int counterIndex;
     public SelectableItem target;
 
@@ -32,6 +32,7 @@ public class BotController : MonoBehaviour
     {
         deltaTime = delay;
         text.SetText(itemsEaten.ToString());
+        total.SetText("/"+maxItems.ToString());
     }
 
     void Update()
@@ -46,6 +47,7 @@ public class BotController : MonoBehaviour
          {
              maxItems = goals.Count;
          }
+         total.SetText("/"+maxItems.ToString());
         if (itemsEaten >= maxItems) return;
 
         if (start)
