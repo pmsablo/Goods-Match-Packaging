@@ -21275,7 +21275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcea73c6e1335429b9e6931753e22146, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRemaining: 180
+  timeRemaining: 10
   timerText: {fileID: 1165701033}
 --- !u!4 &1445909941
 Transform:
