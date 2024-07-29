@@ -14,8 +14,9 @@ GameObject:
   - component: {fileID: -6018636153802781088}
   - component: {fileID: -5572419396505493062}
   - component: {fileID: -8131859725474476935}
+  - component: {fileID: -4174640152176982932}
   m_Layer: 3
-  m_Name: Wooden Spetula
+  m_Name: Iron Spetula
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -128,9 +129,10 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: 0, y: 90, z: 20}
-  type: 0
+  type: 119
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
 --- !u!64 &-8131859725474476935
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -153,3 +155,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8806282464246923503, guid: e1ace993a5cc6574caadd4d6cbf2a3d6, type: 3}
+--- !u!114 &-4174640152176982932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6048313033792726280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

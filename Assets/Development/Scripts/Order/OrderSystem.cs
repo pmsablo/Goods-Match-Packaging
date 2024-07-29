@@ -88,7 +88,7 @@ namespace Packing.Gameplay
                 _orderBox.order.Add(_orderCards[i]);
             }
             
-            _progression.AddCollectedItems(_currentSubOrder);
+           
         }
 
         public bool VerifyOrder()
@@ -112,7 +112,7 @@ namespace Packing.Gameplay
             GameStates.gameStates = State.LevelComplete;
             _progression.Active();
             UIController.Instance.GameWin();
-            //UIController.Instance.LoadProgressionPanel();
+            _progression.AddCollectedItems(_currentSubOrder);
             foreach (var order in _orderCards)
             {
                 order.RestOrderItem();

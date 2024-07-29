@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7706559962927913734}
   - component: {fileID: 6297756188534076321}
   - component: {fileID: 182512934504476560}
+  - component: {fileID: -4697399843529917861}
+  - component: {fileID: 8404676077899796120}
   m_Layer: 3
   m_Name: Avacado Half
   m_TagString: Untagged
@@ -127,6 +129,41 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: -20, y: -90, z: 0}
-  type: 0
+  type: 3
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+--- !u!114 &-4697399843529917861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8211134164670315219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!64 &8404676077899796120
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8211134164670315219}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7074726692759484516, guid: 2b2b93cf20524b643aa8cf6c0937df0a, type: 3}

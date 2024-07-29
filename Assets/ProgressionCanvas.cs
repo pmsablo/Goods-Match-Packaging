@@ -23,7 +23,7 @@ public class ProgressionCanvas : MonoBehaviour
     {
         _sideButtons.SetActive(false);
         _progressionPanel.SetActive(true);
-        progressionButton.DOAnchorPosY(-226, .4f).SetEase(Ease.Linear);
+        progressionButton.DOAnchorPosY(226, .4f).SetEase(Ease.Linear);
     }
 
     public void LoadMainPanel()
@@ -32,6 +32,7 @@ public class ProgressionCanvas : MonoBehaviour
         _sideButtons.SetActive(true);
        
         playButton.DOAnchorPosY(226, .4f).SetEase(Ease.Linear).SetDelay(.4f);
+        progressionButton.DOAnchorPosY(-226, .4f).SetEase(Ease.Linear);
         
     }
 
