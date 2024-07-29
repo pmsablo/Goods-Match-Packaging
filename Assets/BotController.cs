@@ -65,8 +65,12 @@ public class BotController : MonoBehaviour
                                
                                 deltaTime = delay;
                                 targetItem.DOScale(.2f, .5f).SetEase(Ease.Flash);
-                                targetItem.DOLocalJump(collider.transform.position, 12, 1, .5f).SetEase(Ease.Flash).OnComplete((() =>
+                                targetItem.DOLocalJump(collider.transform.position, 12, 1, .5f).SetEase(Ease.InQuint).OnComplete((() =>
                                 {
+                                    transform.DOScaleY(.7f, .1f).SetEase(Ease.Flash).OnComplete((() =>
+                                    {
+                                        transform.DOScaleY(1, .05f).SetEase(Ease.Flash);
+                                    }));
                                     StoreItem(goals[counter]);
                                 }));
                             }));
@@ -143,8 +147,8 @@ public class BotController : MonoBehaviour
                 {
                     storeGoals.Remove(items);
                     items.rigidbody.isKinematic = false;
-                
-                
+                   
+
                 }));
                 leftLid.DOLocalRotate(new Vector3(0, 0, 0), .3f).SetDelay(.1f).SetEase(Ease.Linear);
                 rightLid.DOLocalRotate(new Vector3(0, 0, 0), .3f).SetDelay(.1f).SetEase(Ease.Linear);
