@@ -105,7 +105,7 @@ public class BotController : MonoBehaviour
 
     public void StoreItem(SelectableItem item)
     {
-        goals.Remove(item);
+        //goals.Remove(item);
         storeGoals.Add(item);
         item.rigidbody.isKinematic = true;
         item.gameObject.SetActive(false);
