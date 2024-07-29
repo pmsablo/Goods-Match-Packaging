@@ -23,14 +23,14 @@ public class UIController : MonoBehaviour
     // Start is called before the first frame update
     public void LoadProgressionPanel()
     {
-        _sideButtons.SetActive(false);
+     ///   _sideButtons.SetActive(false);
         _mainHud.SetActive(false);
         _progressionPanel.SetActive(true);
     }
 
     public void LoadMainPanel()
     {
-        _sideButtons.SetActive(true);
+      //  _sideButtons.SetActive(true);
         progressionButton.DOAnchorPosY(-200, .4f).SetEase(Ease.Linear);
         playButton.DOAnchorPosY(226, .4f).SetEase(Ease.Linear).SetDelay(.4f);
         

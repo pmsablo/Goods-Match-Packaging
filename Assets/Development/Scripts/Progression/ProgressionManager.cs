@@ -57,7 +57,7 @@ public class ProgressionManager : MonoBehaviour
 
     public void AddCollectedItems(OrderInfo order)
     {
-        SaveData.Instance.collectedData.Clear();
+      //  SaveData.Instance.collectedData.Clear();
         foreach (var item in order.orderInfo)
         {
             allCollectedData.Add(item);

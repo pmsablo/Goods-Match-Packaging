@@ -180,12 +180,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1d72bae1b084493b2c37cf92fd56d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 21
+  type: 111
   renderer: {fileID: 2567466101540897546}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 2006680795956558428}
+  isRoom: 0
 --- !u!1 &1209073416932139486
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,8 +288,10 @@ MonoBehaviour:
   type: 82
   renderer: {fileID: 6671013456105078523}
   orignalMaterial: {fileID: 2100000, guid: b7136e660663d4e41a2102a238b83281, type: 2}
+  paint: []
   _particle: {fileID: 779788635191208579}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1280289239009159742
 GameObject:
   m_ObjectHideFlags: 0
@@ -387,8 +391,10 @@ MonoBehaviour:
   type: 68
   renderer: {fileID: 877859436831545672}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1491957336799593793
 GameObject:
   m_ObjectHideFlags: 0
@@ -488,8 +494,10 @@ MonoBehaviour:
   type: 120
   renderer: {fileID: 9050437318942515101}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1530030521944452694
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,8 +597,10 @@ MonoBehaviour:
   type: 59
   renderer: {fileID: 2999606764110135860}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1746887604691464714
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,8 +700,10 @@ MonoBehaviour:
   type: 27
   renderer: {fileID: 2640224856802057883}
   orignalMaterial: {fileID: -5948006445152840939, guid: ed058669c00760e44b322dec2b19810f, type: 3}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1856000736490894672
 GameObject:
   m_ObjectHideFlags: 0
@@ -791,8 +803,10 @@ MonoBehaviour:
   type: 36
   renderer: {fileID: 8200797211795234541}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &1886618949978653382
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,8 +906,10 @@ MonoBehaviour:
   type: 20
   renderer: {fileID: 3174895406500185643}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &2327040477197817225
 GameObject:
   m_ObjectHideFlags: 0
@@ -993,8 +1009,10 @@ MonoBehaviour:
   type: 30
   renderer: {fileID: 7025862092172267198}
   orignalMaterial: {fileID: 2100000, guid: 5a594119baea33c4f90be83bf40932c4, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &2576063805997220644
 GameObject:
   m_ObjectHideFlags: 0
@@ -20177,8 +20195,10 @@ MonoBehaviour:
   type: 43
   renderer: {fileID: 1396925978307166021}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &3075062658589057422
 GameObject:
   m_ObjectHideFlags: 0
@@ -20380,8 +20400,11 @@ MonoBehaviour:
   moveSpeed: 0.3
   dataFinish: 0
   spwanPoint: {fileID: 0}
+  button: {fileID: 0}
   whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
   _buttonExecutionDelay: 0.25
+  _fill: {fileID: 0}
+  _mainfill: {fileID: 0}
   isButtonHeld: 0
   timer: 0
   counter: 0
@@ -20501,8 +20524,10 @@ MonoBehaviour:
   type: 13
   renderer: {fileID: 393568640315762098}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &3119611106252297432
 GameObject:
   m_ObjectHideFlags: 0
@@ -20602,8 +20627,10 @@ MonoBehaviour:
   type: 29
   renderer: {fileID: 5928028163087710128}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &3318456877449318331
 GameObject:
   m_ObjectHideFlags: 0
@@ -20703,8 +20730,10 @@ MonoBehaviour:
   type: 99
   renderer: {fileID: 7278521011284031249}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &3728274163760492681
 GameObject:
   m_ObjectHideFlags: 0
@@ -20804,8 +20833,10 @@ MonoBehaviour:
   type: 118
   renderer: {fileID: 5105780323472385469}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4058610786300935668
 GameObject:
   m_ObjectHideFlags: 0
@@ -20905,8 +20936,10 @@ MonoBehaviour:
   type: 109
   renderer: {fileID: 3905080788297564993}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4169392429689651606
 GameObject:
   m_ObjectHideFlags: 0
@@ -21006,8 +21039,10 @@ MonoBehaviour:
   type: 66
   renderer: {fileID: 493276780992281133}
   orignalMaterial: {fileID: 2100000, guid: 4e4e0b41b3e618a409b282429d786dcb, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4207127092374064432
 GameObject:
   m_ObjectHideFlags: 0
@@ -21107,8 +21142,10 @@ MonoBehaviour:
   type: 0
   renderer: {fileID: 0}
   orignalMaterial: {fileID: 0}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4444969901961227208
 GameObject:
   m_ObjectHideFlags: 0
@@ -21208,8 +21245,10 @@ MonoBehaviour:
   type: 3
   renderer: {fileID: 5142961336494589596}
   orignalMaterial: {fileID: 2100000, guid: 4e4e0b41b3e618a409b282429d786dcb, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4630815395279564906
 GameObject:
   m_ObjectHideFlags: 0
@@ -21309,8 +21348,10 @@ MonoBehaviour:
   type: 26
   renderer: {fileID: 1844418755822546962}
   orignalMaterial: {fileID: 2100000, guid: 5a594119baea33c4f90be83bf40932c4, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4665872538204397771
 GameObject:
   m_ObjectHideFlags: 0
@@ -21410,8 +21451,10 @@ MonoBehaviour:
   type: 48
   renderer: {fileID: 1996071648442865425}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &4828729040820194688
 GameObject:
   m_ObjectHideFlags: 0
@@ -21594,8 +21637,10 @@ MonoBehaviour:
   type: 53
   renderer: {fileID: 5022908097089968572}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5213335687320106408
 GameObject:
   m_ObjectHideFlags: 0
@@ -21695,8 +21740,10 @@ MonoBehaviour:
   type: 18
   renderer: {fileID: 7931644969487430969}
   orignalMaterial: {fileID: 2100000, guid: b7136e660663d4e41a2102a238b83281, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5316549713048308105
 GameObject:
   m_ObjectHideFlags: 0
@@ -21796,8 +21843,10 @@ MonoBehaviour:
   type: 74
   renderer: {fileID: 5195516914302223083}
   orignalMaterial: {fileID: 2100000, guid: 4e4e0b41b3e618a409b282429d786dcb, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5348194385268307621
 GameObject:
   m_ObjectHideFlags: 0
@@ -21897,8 +21946,10 @@ MonoBehaviour:
   type: 52
   renderer: {fileID: 6443861405021896328}
   orignalMaterial: {fileID: 2100000, guid: 79fd12faed5f9724f9184d8e4221a4df, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5701807596026408283
 GameObject:
   m_ObjectHideFlags: 0
@@ -21998,8 +22049,10 @@ MonoBehaviour:
   type: 51
   renderer: {fileID: 3973586794681248429}
   orignalMaterial: {fileID: 2100000, guid: ae3f12a8d8ec8b84db32a9918cb93c24, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5860514200030091715
 GameObject:
   m_ObjectHideFlags: 0
@@ -22099,8 +22152,10 @@ MonoBehaviour:
   type: 54
   renderer: {fileID: 3992785088980078735}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &5866451571820170492
 GameObject:
   m_ObjectHideFlags: 0
@@ -22200,8 +22255,10 @@ MonoBehaviour:
   type: 17
   renderer: {fileID: 1626669063016611308}
   orignalMaterial: {fileID: 2100000, guid: b7136e660663d4e41a2102a238b83281, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6030593349274446265
 GameObject:
   m_ObjectHideFlags: 0
@@ -22301,8 +22358,10 @@ MonoBehaviour:
   type: 15
   renderer: {fileID: 6953690257008926732}
   orignalMaterial: {fileID: 2100000, guid: ae3f12a8d8ec8b84db32a9918cb93c24, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6444090998886336503
 GameObject:
   m_ObjectHideFlags: 0
@@ -22402,8 +22461,10 @@ MonoBehaviour:
   type: 104
   renderer: {fileID: 2174200225612011415}
   orignalMaterial: {fileID: 2100000, guid: ae3f12a8d8ec8b84db32a9918cb93c24, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6507754529262039652
 GameObject:
   m_ObjectHideFlags: 0
@@ -22504,8 +22565,10 @@ MonoBehaviour:
   type: 0
   renderer: {fileID: 3425218296378240750}
   orignalMaterial: {fileID: 0}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6845547007789515966
 GameObject:
   m_ObjectHideFlags: 0
@@ -22605,8 +22668,10 @@ MonoBehaviour:
   type: 75
   renderer: {fileID: 6101875391990702232}
   orignalMaterial: {fileID: 2100000, guid: 4e4e0b41b3e618a409b282429d786dcb, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6873730814802987031
 GameObject:
   m_ObjectHideFlags: 0
@@ -22706,8 +22771,10 @@ MonoBehaviour:
   type: 24
   renderer: {fileID: 57716865364897127}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &6911979446896924204
 GameObject:
   m_ObjectHideFlags: 0
@@ -22890,8 +22957,10 @@ MonoBehaviour:
   type: 67
   renderer: {fileID: 7863114359622544317}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7025464007039258896
 GameObject:
   m_ObjectHideFlags: 0
@@ -22991,8 +23060,10 @@ MonoBehaviour:
   type: 19
   renderer: {fileID: 5763239543924862866}
   orignalMaterial: {fileID: 2100000, guid: 4e4e0b41b3e618a409b282429d786dcb, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7057251747889373832
 GameObject:
   m_ObjectHideFlags: 0
@@ -23092,8 +23163,10 @@ MonoBehaviour:
   type: 37
   renderer: {fileID: 4765293721368779854}
   orignalMaterial: {fileID: 2100000, guid: 5a594119baea33c4f90be83bf40932c4, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7159547342202729496
 GameObject:
   m_ObjectHideFlags: 0
@@ -23193,8 +23266,10 @@ MonoBehaviour:
   type: 9
   renderer: {fileID: 4817285897518655995}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7285799018732855335
 GameObject:
   m_ObjectHideFlags: 0
@@ -23295,8 +23370,10 @@ MonoBehaviour:
   type: 0
   renderer: {fileID: 0}
   orignalMaterial: {fileID: 0}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7438981612054093422
 GameObject:
   m_ObjectHideFlags: 0
@@ -23396,8 +23473,10 @@ MonoBehaviour:
   type: 119
   renderer: {fileID: 5882306582327052409}
   orignalMaterial: {fileID: 2100000, guid: b7136e660663d4e41a2102a238b83281, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7628056600474902850
 GameObject:
   m_ObjectHideFlags: 0
@@ -23497,8 +23576,10 @@ MonoBehaviour:
   type: 77
   renderer: {fileID: 2018169530644854790}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &7808688160652227445
 GameObject:
   m_ObjectHideFlags: 0
@@ -23598,8 +23679,10 @@ MonoBehaviour:
   type: 110
   renderer: {fileID: 4337858050883720130}
   orignalMaterial: {fileID: 2100000, guid: ae3f12a8d8ec8b84db32a9918cb93c24, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8131700959633171332
 GameObject:
   m_ObjectHideFlags: 0
@@ -23699,9 +23782,11 @@ MonoBehaviour:
   type: 40
   renderer: {fileID: 4789886274127623519}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 6568698521995846841}
+  isRoom: 0
 --- !u!1 &8208863227178750301
 GameObject:
   m_ObjectHideFlags: 0
@@ -23801,8 +23886,10 @@ MonoBehaviour:
   type: 8
   renderer: {fileID: 3087511476499144487}
   orignalMaterial: {fileID: 2100000, guid: e05f6cf637ee5954c87f432b90d5971b, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8276882673578503105
 GameObject:
   m_ObjectHideFlags: 0
@@ -23902,8 +23989,10 @@ MonoBehaviour:
   type: 49
   renderer: {fileID: 91416205392235743}
   orignalMaterial: {fileID: 2100000, guid: 1ef4f92114608904c934b9e14b63976c, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8564700185520290481
 GameObject:
   m_ObjectHideFlags: 0
@@ -24088,8 +24177,10 @@ MonoBehaviour:
   type: 97
   renderer: {fileID: 8064873822218610074}
   orignalMaterial: {fileID: 2100000, guid: 77d53a6b6da63c5418358d0abb9e49cf, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8628956046911358367
 GameObject:
   m_ObjectHideFlags: 0
@@ -24189,8 +24280,10 @@ MonoBehaviour:
   type: 45
   renderer: {fileID: 1079257536838645815}
   orignalMaterial: {fileID: 2100000, guid: 5a594119baea33c4f90be83bf40932c4, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8790813087759570127
 GameObject:
   m_ObjectHideFlags: 0
@@ -24290,8 +24383,10 @@ MonoBehaviour:
   type: 111
   renderer: {fileID: 3807140786502509899}
   orignalMaterial: {fileID: 2100000, guid: 1ef4f92114608904c934b9e14b63976c, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8888857387870177377
 GameObject:
   m_ObjectHideFlags: 0
@@ -24474,8 +24569,10 @@ MonoBehaviour:
   type: 70
   renderer: {fileID: 7831301326428823182}
   orignalMaterial: {fileID: 2100000, guid: 1ef4f92114608904c934b9e14b63976c, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &9079713483472324061
 GameObject:
   m_ObjectHideFlags: 0
@@ -24575,8 +24672,10 @@ MonoBehaviour:
   type: 44
   renderer: {fileID: 5822413654014461077}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &9144095837401149951
 GameObject:
   m_ObjectHideFlags: 0
@@ -24761,10 +24860,12 @@ MonoBehaviour:
   type: 60
   renderer: {fileID: 1252110566336057781}
   orignalMaterial: {fileID: 2100000, guid: 7590a059927498c47ae8e4dcccb5b4b7, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 3975795722991414452}
   - {fileID: 5605326304478958820}
+  isRoom: 0
 --- !u!1001 &4033129263378138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25056,10 +25157,12 @@ MonoBehaviour:
   type: 114
   renderer: {fileID: 1456437016767598528}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 4539437502084028391}
   - {fileID: 1667719301229102736}
+  isRoom: 0
 --- !u!23 &1456437016767598528 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 058ba31b53c404e45990a38fde4b5d21, type: 3}
@@ -25260,9 +25363,11 @@ MonoBehaviour:
   type: 95
   renderer: {fileID: 2111189933734282132}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 5504148118532701044}
+  isRoom: 0
 --- !u!4 &938816712898459899 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eae20a0f1977a6343be8d5f7bd2e570a, type: 3}
@@ -25472,10 +25577,12 @@ MonoBehaviour:
   type: 114
   renderer: {fileID: 1955217841299262525}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 2816875559880105869}
   - {fileID: 3075251543162549732}
+  isRoom: 0
 --- !u!4 &822321004779534162 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 058ba31b53c404e45990a38fde4b5d21, type: 3}
@@ -25592,8 +25699,10 @@ MonoBehaviour:
   type: 101
   renderer: {fileID: 2609902850230877027}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!4 &1557537452094026844 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0de7b2b05b94645189d8e5a46c595ef9, type: 3}
@@ -25624,8 +25733,10 @@ MonoBehaviour:
   type: 102
   renderer: {fileID: 1790004906771628321}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 2576399586616394620}
   allRenderers: []
+  isRoom: 0
 --- !u!23 &2609902850230877027 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -5318758158630819628, guid: 0de7b2b05b94645189d8e5a46c595ef9, type: 3}
@@ -25651,8 +25762,10 @@ MonoBehaviour:
   type: 100
   renderer: {fileID: 22590906255380156}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!4 &7664339744629431032 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -555366544711317169, guid: 0de7b2b05b94645189d8e5a46c595ef9, type: 3}
@@ -25941,9 +26054,11 @@ MonoBehaviour:
   type: 115
   renderer: {fileID: 3873811191056840958}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 6555581985648887607}
+  isRoom: 0
 --- !u!23 &3873811191056840958 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 205043ef3b7fab946bba6283277959d1, type: 3}
@@ -26144,11 +26259,13 @@ MonoBehaviour:
   type: 113
   renderer: {fileID: 4480826206348850246}
   orignalMaterial: {fileID: 2100000, guid: f4031ea8848abdd4883786196237c945, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 4989537297743583171}
   - {fileID: 6655704628576127605}
   - {fileID: 5513930450366898878}
+  isRoom: 0
 --- !u!4 &3342862163117133609 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3990a626c3e223c4aa1589fd99ade247, type: 3}
@@ -26632,11 +26749,13 @@ MonoBehaviour:
   type: 91
   renderer: {fileID: 3003086330118413188}
   orignalMaterial: {fileID: 2100000, guid: f4031ea8848abdd4883786196237c945, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 1715803003894706782}
   - {fileID: 7919121537817973493}
   - {fileID: 7311032647792729506}
+  isRoom: 0
 --- !u!4 &4172083435270430955 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6cab8bcb8203a9e4589928a0f9351952, type: 3}
@@ -26894,8 +27013,10 @@ MonoBehaviour:
   type: 89
   renderer: {fileID: 1458964810912262172}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!23 &4811566081752626052 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -8360550545455883455, guid: bd5507a6a22b60642b57219db9606011, type: 3}
@@ -26921,8 +27042,10 @@ MonoBehaviour:
   type: 85
   renderer: {fileID: 8660898058075728194}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!23 &5483820140951570757 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 370763111533420928, guid: bd5507a6a22b60642b57219db9606011, type: 3}
@@ -26958,8 +27081,10 @@ MonoBehaviour:
   type: 86
   renderer: {fileID: 6615025805088296623}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!23 &8660898058075728194 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3535033982639980935, guid: bd5507a6a22b60642b57219db9606011, type: 3}
@@ -26985,8 +27110,10 @@ MonoBehaviour:
   type: 90
   renderer: {fileID: 4811566081752626052}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1 &8845130920165894534 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3746838749238411587, guid: bd5507a6a22b60642b57219db9606011, type: 3}
@@ -27007,8 +27134,10 @@ MonoBehaviour:
   type: 112
   renderer: {fileID: 5483820140951570757}
   orignalMaterial: {fileID: 2100000, guid: f50be32044d20ec4aa904f794a7284e1, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!1001 &5383136296167904765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27113,11 +27242,13 @@ MonoBehaviour:
   type: 91
   renderer: {fileID: 6734333147841497465}
   orignalMaterial: {fileID: 2100000, guid: f4031ea8848abdd4883786196237c945, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 39761552833523827}
   - {fileID: 7502083401725387967}
   - {fileID: 2258066364469855921}
+  isRoom: 0
 --- !u!4 &5565891196471276054 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6cab8bcb8203a9e4589928a0f9351952, type: 3}
@@ -27406,8 +27537,10 @@ MonoBehaviour:
   type: 22
   renderer: {fileID: 6523312548048461130}
   orignalMaterial: {fileID: 2100000, guid: 3c46288dfa8bd4b40adf2289f2194758, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!4 &5389782840849802789 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bbd3e1fce686d4e40bc9bf1e11e8a430, type: 3}
@@ -27618,9 +27751,11 @@ MonoBehaviour:
   type: 95
   renderer: {fileID: 5532719337616340566}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 2808595234125290906}
+  isRoom: 0
 --- !u!4 &6666178677280181561 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eae20a0f1977a6343be8d5f7bd2e570a, type: 3}
@@ -28006,11 +28141,13 @@ MonoBehaviour:
   type: 113
   renderer: {fileID: 9092130859258724690}
   orignalMaterial: {fileID: 2100000, guid: f4031ea8848abdd4883786196237c945, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 6099109576966256351}
   - {fileID: 7443594173482749636}
   - {fileID: 3153264800564181165}
+  isRoom: 0
 --- !u!4 &7955204140955875901 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3990a626c3e223c4aa1589fd99ade247, type: 3}
@@ -28308,9 +28445,11 @@ MonoBehaviour:
   type: 115
   renderer: {fileID: 8036091460964238848}
   orignalMaterial: {fileID: 2100000, guid: fa9c2c3362a36c444ad5afab99122089, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers:
   - {fileID: 427489851687634257}
+  isRoom: 0
 --- !u!4 &9209511902467407215 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 205043ef3b7fab946bba6283277959d1, type: 3}
@@ -28512,8 +28651,10 @@ MonoBehaviour:
   type: 83
   renderer: {fileID: 7743125306015545113}
   orignalMaterial: {fileID: 2100000, guid: 5a594119baea33c4f90be83bf40932c4, type: 2}
+  paint: []
   _particle: {fileID: 0}
   allRenderers: []
+  isRoom: 0
 --- !u!4 &8880596728311123062 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b8c33027dd3af364e8f5571c8217c223, type: 3}

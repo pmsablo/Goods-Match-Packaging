@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -2507630807169846145}
   - component: {fileID: -6477572914371796239}
   - component: {fileID: 991371720734362072}
-  - component: {fileID: 5980999240569701205}
+  - component: {fileID: 1414569863668339324}
   m_Layer: 3
   m_Name: Raspberry Jar
   m_TagString: Untagged
@@ -129,9 +129,10 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: 0, y: 0, z: 0}
-  type: 0
+  type: 59
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
 --- !u!114 &991371720734362072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,21 +145,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5980999240569701205
-MonoBehaviour:
+--- !u!64 &1414569863668339324
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705781964450775668}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336f58770a484462583edc0090b068f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rigidbody: {fileID: 0}
-  collider: {fileID: 0}
-  customRotation: {x: 0, y: 0, z: 0}
-  type: 0
-  isSelected: 0
-  booster: 0
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2379075242236521466, guid: 8c560b8f2c96e824e89d13c7c4cac5a7, type: 3}

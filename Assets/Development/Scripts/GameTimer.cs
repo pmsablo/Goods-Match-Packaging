@@ -64,6 +64,7 @@ public class GameTimer : MonoBehaviour
         timeRemaining += extraTime;
         UpdateTimerText();
         GameStates.gameStates = State.Play;
+        ResumeTimer();
     }
 
     // Update the timer text

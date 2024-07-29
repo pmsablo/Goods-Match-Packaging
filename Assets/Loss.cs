@@ -46,7 +46,7 @@ public class Loss : MonoBehaviour
 
   public void Retry()
   {
-    UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    UnityEngine.SceneManagement.SceneManager.LoadScene(1);
   }
   public void OutOfMovePanel()
   {

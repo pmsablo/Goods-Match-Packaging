@@ -90,13 +90,13 @@ public class ItemController : MonoBehaviour
                 if (pickedItemRb != null)
                 {
                   
-                   isDragging = true;
+                    HapticsController.Instance.PlayHaptic();
+                    isDragging = true;
                     pickedItemRb.isKinematic = true;
                     lastPosition = hit.point;
                     lastPosition.y = yPos;
                     pickedItemRb.position = lastPosition; 
                     Item = item;
-                   
                     Item.isSelected = true;
                     dragStartTime = Time.time;
                 }

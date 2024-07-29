@@ -130,9 +130,10 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: 0, y: 0, z: 0}
-  type: 0
+  type: 52
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
 --- !u!114 &-5567507096708483265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,6 +164,7 @@ MonoBehaviour:
   type: 0
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
 --- !u!65 &2962734453065861788
 BoxCollider:
   m_ObjectHideFlags: 0

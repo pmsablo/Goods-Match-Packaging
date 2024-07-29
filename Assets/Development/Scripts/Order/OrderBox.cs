@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Development.Scripts;
 using DG.Tweening;
+using Packing.LevelGeneration;
 using Packing.Utils;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -33,7 +34,7 @@ namespace Packing.Gameplay
         Tween _tween;
         public bool LevelComplete;
         public IOrderHandler orderController;
-       
+        public BotController bot;
         private void Awake()
         {
             Instance = this;
@@ -58,7 +59,13 @@ namespace Packing.Gameplay
 
         public void AddItem(SelectableItem item)
         {
+            if (bot.gameObject.activeSelf)
+            {
+                bot.goals.Remove(item);
+            }
+           
             item.gameObject.SetActive(false);
+            HapticsController.Instance.PlayHaptic();
             PunchBox(0);
             particle.Stop();
             particle.Play();

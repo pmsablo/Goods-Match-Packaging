@@ -33,7 +33,7 @@ namespace Packing.LevelGeneration
             {
                 progressionManager.gameObject.SetActive(true);
                 progressionManager.LoadOldLoadData(true);
-                UIController.Instance.LoadProgressionPanel();
+                UIController.Instance.LoadProgressionScene();
             }
             else
             {

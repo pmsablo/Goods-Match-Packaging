@@ -49,7 +49,7 @@ namespace Packing.Gameplay
         {
             foreach (var order in _orderCards)
             {
-                order.RestOrderItem();
+               order.RestOrderItem();
             }
         }
 
@@ -112,10 +112,14 @@ namespace Packing.Gameplay
             GameStates.gameStates = State.LevelComplete;
             _progression.Active();
             UIController.Instance.GameWin();
-            _progression.AddCollectedItems(_currentSubOrder);
+            foreach (var orderInfo in _currentOrder.Orders)
+            {
+                _progression.AddCollectedItems(orderInfo);
+            }
+           // _progression.AddCollectedItems(_currentSubOrder);
             foreach (var order in _orderCards)
             {
-                order.RestOrderItem();
+                  order.RestOrderItem();
             }
            
             Debug.LogError("Order Finish");
