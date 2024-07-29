@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+public class ProgressionCanvas : MonoBehaviour
+{
+    
+    [BoxGroup("Reference"),SerializeField] GameObject _progressionPanel;
+    [BoxGroup("Reference"),SerializeField] RectTransform playButton;
+    [BoxGroup("Reference"),SerializeField] RectTransform progressionButton;
+    [BoxGroup("Reference"),SerializeField] GameObject _sideButtons;
+    [BoxGroup("Reference"),SerializeField] GameObject _fill;
+ 
+    public static ProgressionCanvas Instance;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+    public void LoadProgressionPanel()
+    {
+        _sideButtons.SetActive(false);
+        _progressionPanel.SetActive(true);
+        progressionButton.DOAnchorPosY(-226, .4f).SetEase(Ease.Linear);
+    }
+
+    public void LoadMainPanel()
+    {
+        _progressionPanel.SetActive(true);
+        _sideButtons.SetActive(true);
+       
+        playButton.DOAnchorPosY(226, .4f).SetEase(Ease.Linear).SetDelay(.4f);
+        
+    }
+
+    public void HandleFill(bool isOn)
+    {
+        _fill.SetActive(isOn);
+    }
+    public void LoadGamePlayScene()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(1);
+    }
+}

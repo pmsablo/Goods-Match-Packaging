@@ -42,32 +42,36 @@ public class ProgressionManager : MonoBehaviour
     [Button]
     public void LoadOldLoadData(bool load)
     {
-        if (load)
-        {
-            allCollectedData = SaveData.Instance.collectedData;
-        }
-        gameObject.SetActive(true);
-        _currentLevelProgression = Instantiate(_levelProgressionData[SaveData.Instance.currentProgressionLevel]);
-        _currentLevelProgression.spwanPoint = _spwanPoint;
-        _currentLevelProgression.transform.localPosition = _levelPlaceHolder.localPosition;
-        _currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
-        _currentLevelProgression.Init(tapToHoldButton,_fill,_mainFill,allCollectedData);
-        _button.progression = _currentLevelProgression;
+        // if (load)
+        // {
+        //     allCollectedData = SaveData.Instance.collectedData;
+        // }
+        // gameObject.SetActive(true);
+        //_currentLevelProgression = Instantiate(_levelProgressionData[SaveData.Instance.currentProgressionLevel]);
+        //_currentLevelProgression.spwanPoint = _spwanPoint;
+        //_currentLevelProgression.transform.localPosition = _levelPlaceHolder.localPosition;
+        //_currentLevelProgression.transform.localRotation = _levelPlaceHolder.localRotation;
+           // _currentLevelProgression.Init(tapToHoldButton,_fill,_mainFill,allCollectedData);
+        //_button.progression = _currentLevelProgression;
     }
 
     public void AddCollectedItems(OrderInfo order)
     {
+        SaveData.Instance.collectedData.Clear();
         foreach (var item in order.orderInfo)
         {
             allCollectedData.Add(item);
+            SaveData.Instance.collectedData.Add(item);
         }
+        SaveSystem.SaveProgress();
     }
    
 
    
     public void Active()
     {
-        gameObject.SetActive(true);
-        LoadOldLoadData(false);
+      //  UnityEngine.SceneManagement.SceneManager.LoadScene(1);
+      //      gameObject.SetActive(true);
+      //  LoadOldLoadData(false);
     }
 }

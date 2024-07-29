@@ -19,11 +19,11 @@ public class LevelProgression : MonoBehaviour
     public bool dataFinish;
     Vector3 pos;
     public Transform spwanPoint;
-    Button button;
+    [BoxGroup("References"), SerializeField] ProgressionButton button;
     public Material whiteMaterial;
     public float _buttonExecutionDelay = 0.25f;
-    ProgressionFill _fill;
-    ProgressionFill _mainfill;
+    [BoxGroup("References"), SerializeField]   ProgressionFill _fill;
+    [BoxGroup("References"), SerializeField]   ProgressionFill _mainfill;
     public bool isButtonHeld = false;
     public float timer = 0f;
     public int counter;
@@ -32,14 +32,49 @@ public class LevelProgression : MonoBehaviour
     public int buttonCount;
     public SupportingItemsData _supportingItemsData;
      ProgressionElement currentThrownItem;
-    public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
-    {
-        button = _button;
+    // public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
+    // {
+    //     button = _button;
+    //
+    //     var room = SaveData.Instance.currentRoomData;
+    //     collectedItems = collected;
+    //     _fill = fill;
+    //     _mainfill = mainFill;
+    //     maintarget = roomItems.Count;
+    //     if (room.Count > 0)
+    //     {
+    //         foreach (var data in room)
+    //         {
+    //             var item = roomItems.Find(item => item.type == data);
+    //             roomItems.Remove(item);
+    //             item.renderer.material = item.orignalMaterial;
+    //             item.OnSelection();
+    //             
+    //         }
+    //     }
+    //
+    //     counter = 0;
+    //     target = collectedItems.Count;
+    //     buttonCount = collectedItems.Count;
+    //     
+    //     _fill.Progression_WithoutText(counter,target);
+    //     _fill.ButtonText(buttonCount);
+    //     _mainfill.Progression(room.Count,maintarget);
+    //     
+    //     SaveData.Instance.collectedData = collectedItems;
+    //     SaveSystem.SaveProgress();
+    // }
 
+    void Start()
+    {
+        Init();
+    }
+
+    public void Init()
+    {
+        button.progression = this;
         var room = SaveData.Instance.currentRoomData;
-        collectedItems = collected;
-        _fill = fill;
-        _mainfill = mainFill;
+        collectedItems = SaveData.Instance.collectedData;
         maintarget = roomItems.Count;
         if (room.Count > 0)
         {
@@ -52,17 +87,22 @@ public class LevelProgression : MonoBehaviour
                 
             }
         }
-
         counter = 0;
         target = collectedItems.Count;
         buttonCount = collectedItems.Count;
-        
         _fill.Progression_WithoutText(counter,target);
         _fill.ButtonText(buttonCount);
         _mainfill.Progression(room.Count,maintarget);
-        
         SaveData.Instance.collectedData = collectedItems;
         SaveSystem.SaveProgress();
+        if (collectedItems.Count is 0)
+        {
+            ProgressionCanvas.Instance.LoadMainPanel();
+        }
+        else
+        {
+            ProgressionCanvas.Instance.LoadProgressionPanel();
+        }
     }
    
     void Update()
@@ -125,9 +165,9 @@ public class LevelProgression : MonoBehaviour
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
-             button.interactable = false;
+             button.GetComponent<Button>().interactable = false;
         }
-        AudioManager.instance.ThrowSound();
+//        AudioManager.instance.ThrowSound();
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
             item.renderer.material = item.orignalMaterial;
@@ -142,16 +182,13 @@ public class LevelProgression : MonoBehaviour
                 StopThrowing();
                 SaveData.Instance.currentLevel++;
                 SaveSystem.SaveProgress();
-                UIController.Instance.LoadMainPanel();
+                ProgressionCanvas.Instance.LoadMainPanel();
             }
         });
         SaveSystem.SaveProgress();
     }
 
-    public void LoadScene()
-    {
-       
-    }
+ 
     [Button]
     public void GetItems()
     {

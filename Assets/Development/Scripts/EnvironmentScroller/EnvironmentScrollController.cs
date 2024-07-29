@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
+using Save_System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -85,6 +86,7 @@ namespace Packing.UI.WorldScroller
 
         private void UpdateButtonStates()
         {
+            ProgressionCanvas.Instance.HandleFill(_currentIndex == SaveData.Instance.currentProgressionLevel);
             _leftButton.gameObject.SetActive(_currentIndex > 0);
             _rightButton.gameObject.SetActive(_currentIndex < _objectsToScroll.Count - 1);
         }

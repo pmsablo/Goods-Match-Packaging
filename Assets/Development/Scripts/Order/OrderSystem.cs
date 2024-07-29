@@ -111,7 +111,8 @@ namespace Packing.Gameplay
         {
             GameStates.gameStates = State.LevelComplete;
             _progression.Active();
-            UIController.Instance.LoadProgressionPanel();
+            UIController.Instance.GameWin();
+            //UIController.Instance.LoadProgressionPanel();
             foreach (var order in _orderCards)
             {
                 order.RestOrderItem();
