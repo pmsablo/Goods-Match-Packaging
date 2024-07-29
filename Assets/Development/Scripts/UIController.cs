@@ -51,6 +51,6 @@ public class UIController : MonoBehaviour
 
     public void LoadProgressionScene()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(1);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(2);
     }
 }

@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Development/Scenes/Gameplay.unity
     guid: caf074befb034480894d46b9219cf159
   - enabled: 1
-    path: Assets/Development/Scenes/WorldsScroller.unity
+    path: Assets/Development/Scenes/WorldsScene.unity
     guid: da99c6629b3834442b967f8039e62711
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: e11b45f2d6e1d4b90ae3edf6a847f5c4, type: 2}
