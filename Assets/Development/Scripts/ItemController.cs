@@ -101,6 +101,10 @@ public class ItemController : MonoBehaviour
                     dragStartTime = Time.time;
                 }
             }
+            else if (hit.collider.TryGetComponent(out BotController controller))
+            {
+                controller.Action();
+            }
         }
     }
 

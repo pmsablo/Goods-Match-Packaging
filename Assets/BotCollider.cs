@@ -10,7 +10,7 @@ public class BotCollider : MonoBehaviour
 {
    public SelectableItem _item;
    public BotController Controller;
-   public float force=5;
+  
    void OnTriggerEnter(Collider other)
    {
       if (other.TryGetComponent(out SelectableItem selectableItem))
@@ -25,11 +25,7 @@ public class BotCollider : MonoBehaviour
             }));
           
          }
-         else
-         {
-            Vector3 pushDirection = (selectableItem.transform.position - transform.position).normalized;
-            selectableItem.rigidbody.AddForce(pushDirection * force, ForceMode.Impulse);
-         }
+        
       }
    }
 }

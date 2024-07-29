@@ -17,6 +17,7 @@ namespace Packing.Gameplay
         public ItemType type;
         public bool isSelected;
         public Boosters booster;
+        public Vector3 startScale;
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();
@@ -24,7 +25,8 @@ namespace Packing.Gameplay
             rigidbody.interpolation = RigidbodyInterpolation.None;
             collider = GetComponent<Collider>();
             rigidbody.angularDrag = 4;
-          
+            startScale = transform.localScale;
+
         }
 
         public void OnSelection()
