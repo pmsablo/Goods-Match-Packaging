@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -5074241775148802683}
   - component: {fileID: -2892555179256157224}
   - component: {fileID: -6894298377424559962}
-  - component: {fileID: -3775960049629885352}
+  - component: {fileID: 324026394485633039}
   m_Layer: 3
   m_Name: Pineapple
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &-3775960049629885352
-BoxCollider:
+--- !u!64 &324026394485633039
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.811455, y: 5.195078, z: 3.5041308}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6303616904571087415, guid: eae20a0f1977a6343be8d5f7bd2e570a, type: 3}

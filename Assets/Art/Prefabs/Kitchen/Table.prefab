@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7522018459918458752}
   - component: {fileID: 3244404802138116849}
   - component: {fileID: -3488647107879953968}
-  - component: {fileID: -3419769644011184595}
+  - component: {fileID: -8372093501709340678}
   m_Layer: 3
   m_Name: Table
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &-3419769644011184595
-BoxCollider:
+--- !u!64 &-8372093501709340678
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.777472, y: 4.3036423, z: 5.7657576}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6692290496178104961, guid: f3fca9e923c6e4049a47a019b9907411, type: 3}

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4367126812456967216}
   - component: {fileID: 2790656081443594815}
   - component: {fileID: -3507493912883284360}
-  - component: {fileID: 3867842265719662270}
+  - component: {fileID: -3976018439633511243}
   m_Layer: 3
   m_Name: Moon
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &3867842265719662270
-BoxCollider:
+--- !u!64 &-3976018439633511243
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.3360295, y: 4.685016, z: 1.3818159}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5460216494914580811, guid: cfaba91da742cb044b5baed82b687864, type: 3}

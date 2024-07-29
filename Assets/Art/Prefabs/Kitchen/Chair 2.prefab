@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4214414093866285159}
   - component: {fileID: 3457322605703768019}
   - component: {fileID: -8085446767778748083}
-  - component: {fileID: 5181647643316588554}
+  - component: {fileID: 4739014759006336781}
   m_Layer: 3
   m_Name: Chair 2
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &5181647643316588554
-BoxCollider:
+--- !u!64 &4739014759006336781
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.0446386, y: 6.4487514, z: 4.9124413}
-  m_Center: {x: 0.0996173, y: 0, z: -0.012171626}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -640704852374464511, guid: ea8d87376a80a8e478b59c6c62ee22a9, type: 3}

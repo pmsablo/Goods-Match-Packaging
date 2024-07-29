@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1249718579307859509}
   - component: {fileID: 607825674617264875}
   - component: {fileID: -3248812173216336274}
-  - component: {fileID: 8325288239318406244}
+  - component: {fileID: 7188844592229222008}
   m_Layer: 3
   m_Name: Tea Cup
   m_TagString: Untagged
@@ -131,8 +131,8 @@ MonoBehaviour:
   type: 0
   isSelected: 0
   booster: 0
---- !u!65 &8325288239318406244
-BoxCollider:
+--- !u!64 &7188844592229222008
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -149,6 +149,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.1098166, y: 2.4781613, z: 3.9964964}
-  m_Center: {x: -0.5556446, y: 0.00000029802322, z: 0.0002822876}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 9194638948695328998, guid: 915b0d0fc810ce1438487bc3abf151b7, type: 3}

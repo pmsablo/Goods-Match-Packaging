@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4361162607743247300}
   - component: {fileID: 8704561297246780462}
   - component: {fileID: -7308396455637655270}
-  - component: {fileID: -1459617223053413412}
+  - component: {fileID: -8373837045292645560}
   m_Layer: 3
   m_Name: Veg Cutting Desk
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &-1459617223053413412
-BoxCollider:
+--- !u!64 &-8373837045292645560
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 8.517035, y: 0.66470575, z: 4.5669794}
-  m_Center: {x: -0.947502, y: 0.07761903, z: 0.06576049}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7062105622414070368, guid: 2afe59c93b0400f409f81e611c0ce525, type: 3}

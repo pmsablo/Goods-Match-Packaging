@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7890773707646580163}
   - component: {fileID: -1639230137259920258}
   - component: {fileID: 4149822922684087185}
-  - component: {fileID: 6359409941543554281}
+  - component: {fileID: -779490128388734965}
   m_Layer: 3
   m_Name: Stove
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &6359409941543554281
-BoxCollider:
+--- !u!64 &-779490128388734965
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.518722, y: 5.762878, z: 5.3514442}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6074028379145110453, guid: c5a99cb084e37b4439a558583ac05b33, type: 3}

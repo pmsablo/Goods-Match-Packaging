@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -8864802562698074447}
   - component: {fileID: 1452940381722970530}
   - component: {fileID: -12393171452156532}
-  - component: {fileID: -4440162560028890919}
+  - component: {fileID: -3154422016894802941}
   m_Layer: 3
   m_Name: Pan Cake
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &-4440162560028890919
-BoxCollider:
+--- !u!64 &-3154422016894802941
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.663272, y: 3.0422196, z: 5.663267}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 29516203104056581, guid: 8e6c08bbb2490134babac60ab1e8706b, type: 3}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8346827155023182382}
   - component: {fileID: -4236097125350353722}
   - component: {fileID: 5670383521830383848}
-  - component: {fileID: -7617705997473633943}
+  - component: {fileID: -1848735588839993300}
   m_Layer: 3
   m_Name: Long Bun 2
   m_TagString: Untagged
@@ -131,8 +131,8 @@ MonoBehaviour:
   type: 0
   isSelected: 0
   booster: 0
---- !u!65 &-7617705997473633943
-BoxCollider:
+--- !u!64 &-1848735588839993300
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -149,6 +149,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.4182825, y: 2.2179673, z: 3.8736472}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3316496447186430078, guid: 91a2d4b054ac43d47bf15820037e660b, type: 3}

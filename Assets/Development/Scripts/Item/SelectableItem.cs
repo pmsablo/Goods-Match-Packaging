@@ -21,6 +21,7 @@ namespace Packing.Gameplay
         {
             rigidbody = GetComponent<Rigidbody>();
             rigidbody.mass = 100;
+            rigidbody.interpolation = RigidbodyInterpolation.None;
             collider = GetComponent<Collider>();
             rigidbody.angularDrag = 4;
           

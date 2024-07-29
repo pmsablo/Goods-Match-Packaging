@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 7706559962927913734}
   - component: {fileID: 6297756188534076321}
   - component: {fileID: 182512934504476560}
-  - component: {fileID: -3100866119973102525}
   m_Layer: 3
   m_Name: Avacado Half
   m_TagString: Untagged
@@ -131,24 +130,3 @@ MonoBehaviour:
   type: 0
   isSelected: 0
   booster: 0
---- !u!65 &-3100866119973102525
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8211134164670315219}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.1372745, y: 2.425033, z: 4.2767706}
-  m_Center: {x: 0, y: 0, z: 0}

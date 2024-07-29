@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8908004690100223377}
   - component: {fileID: 6786257264338155098}
   - component: {fileID: 8796475183756771698}
-  - component: {fileID: -6256617384520755568}
+  - component: {fileID: 5696229515992008834}
   m_Layer: 3
   m_Name: TeaPot
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &-6256617384520755568
-BoxCollider:
+--- !u!64 &5696229515992008834
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.7149286, y: 4.907941, z: 4.3156533}
-  m_Center: {x: 0.0000004768372, y: 0.44466597, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8827593558769153297, guid: 6d7b13d517ad45e4ca1501714560159e, type: 3}

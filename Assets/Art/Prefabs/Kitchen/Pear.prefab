@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -6015536124076296964}
   - component: {fileID: 5885901742994489245}
   - component: {fileID: 4236450006637141663}
-  - component: {fileID: 698060042903240460}
+  - component: {fileID: -4885989784332807113}
   m_Layer: 3
   m_Name: Pear
   m_TagString: Untagged
@@ -144,8 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &698060042903240460
-BoxCollider:
+--- !u!64 &-4885989784332807113
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.3793097, y: 4.5892243, z: 3.2823184}
-  m_Center: {x: 0.000001013279, y: -0.00000047683716, z: 0.00000047683716}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -482734666761881360, guid: 205043ef3b7fab946bba6283277959d1, type: 3}

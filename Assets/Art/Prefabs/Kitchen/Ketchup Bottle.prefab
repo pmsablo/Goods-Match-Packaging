@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1110332779981568263}
   - component: {fileID: 1147709927825424020}
   - component: {fileID: 7032652250516972088}
-  - component: {fileID: 3492285269356314608}
+  - component: {fileID: -8237937780967279876}
   m_Layer: 3
   m_Name: Ketchup Bottle
   m_TagString: Untagged
@@ -144,8 +144,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &3492285269356314608
-BoxCollider:
+--- !u!64 &-8237937780967279876
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.818523, y: 5.6240354, z: 2.8185253}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4632168093875222690, guid: 92bd61332bf88ff46b75b727df043586, type: 3}

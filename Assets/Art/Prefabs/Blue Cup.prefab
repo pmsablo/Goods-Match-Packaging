@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9155882298987721936}
   - component: {fileID: -754274895659646229}
   - component: {fileID: 6949689968523881321}
-  - component: {fileID: -6005677384638717266}
+  - component: {fileID: 2804604632562493256}
   m_Layer: 3
   m_Name: Blue Cup
   m_TagString: Untagged
@@ -144,8 +144,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &-6005677384638717266
-BoxCollider:
+--- !u!64 &2804604632562493256
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,6 +162,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.7087965, y: 3.2776394, z: 3.4703367}
-  m_Center: {x: -0.6504022, y: 0.0000009536743, z: 0.0000019073486}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4473261912763739324, guid: 59f673cbe4796c841a2697af15c5cfd3, type: 3}

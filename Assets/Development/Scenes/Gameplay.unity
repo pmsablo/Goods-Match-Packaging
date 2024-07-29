@@ -974,7 +974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3021469648950071013, guid: f77dc9b05fbd544218e7362a489a632b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5250220281129412242, guid: f77dc9b05fbd544218e7362a489a632b, type: 3}
       propertyPath: collider
@@ -4111,7 +4111,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1292697343}
-  m_Father: {fileID: 862878652}
+  m_Father: {fileID: 418376033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -4315,8 +4315,7 @@ RectTransform:
   - {fileID: 626931306}
   - {fileID: 1021691409}
   - {fileID: 1241060905}
-  - {fileID: 954104753}
-  m_Father: {fileID: 862878652}
+  m_Father: {fileID: 418376033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -6379,6 +6378,10 @@ RectTransform:
   - {fileID: 1579006959}
   - {fileID: 1583877880}
   - {fileID: 1361681793}
+  - {fileID: 276037119}
+  - {fileID: 1547039971}
+  - {fileID: 255518957}
+  - {fileID: 441247391}
   m_Father: {fileID: 2018827861}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6584,7 +6587,7 @@ RectTransform:
   - {fileID: 1452833142}
   - {fileID: 367734854}
   - {fileID: 969883054}
-  m_Father: {fileID: 862878652}
+  m_Father: {fileID: 418376033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -9792,6 +9795,7 @@ RectTransform:
   - {fileID: 1832060222}
   - {fileID: 484462860}
   - {fileID: 1363239505}
+  - {fileID: 954104753}
   m_Father: {fileID: 276037119}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.90500003}
@@ -13048,11 +13052,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 276037119}
   - {fileID: 1809342444}
-  - {fileID: 441247391}
-  - {fileID: 1547039971}
-  - {fileID: 255518957}
   m_Father: {fileID: 2018827861}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -14903,7 +14903,7 @@ RectTransform:
   - {fileID: 1066557800}
   - {fileID: 1559049178}
   - {fileID: 383520353}
-  m_Father: {fileID: 276037119}
+  m_Father: {fileID: 626931306}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -18499,9 +18499,9 @@ RectTransform:
   - {fileID: 1145847946}
   m_Father: {fileID: 276037119}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -71, y: 700}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -71, y: -270}
   m_SizeDelta: {x: 142, y: 142}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1241060906
@@ -22091,7 +22091,7 @@ RectTransform:
   - {fileID: 1959678584}
   - {fileID: 402106661}
   - {fileID: 776395152}
-  m_Father: {fileID: 862878652}
+  m_Father: {fileID: 418376033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -29902,11 +29902,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10319ccc0cd884b25a76d51070a852d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  items: []
-  mainCamera: {fileID: 516639170}
-  forceStrength: 10
-  checkInterval: 1
-  returnDelay: 1
 --- !u!1001 &1866465195
 PrefabInstance:
   m_ObjectHideFlags: 0
