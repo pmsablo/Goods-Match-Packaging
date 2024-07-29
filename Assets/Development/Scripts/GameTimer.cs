@@ -1,4 +1,5 @@
 using System.Collections;
+using Packing.Utils;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -69,7 +70,9 @@ public class GameTimer : MonoBehaviour
     private void TimerCompleted()
     {
         isTimerRunning = false;
-       // levelFailPanel.SetActive(true); // Show level fail panel
+        GameStates.gameStates = State.Pause;
+        UIController.Instance.GameFail();
+        // levelFailPanel.SetActive(true); // Show level fail panel
         // Add any additional logic for level fail here
     }
    
