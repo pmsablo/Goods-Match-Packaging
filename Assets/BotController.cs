@@ -22,11 +22,12 @@ public class BotController : MonoBehaviour
     public Transform targetItem;
     public BotCollider collider;
     public int counter;
-    public  float deltaTime;
+      float deltaTime;
     public float delay;
     public Transform leftLid,rightLid;
+    public Transform shake;
     bool once;
-    
+    public GameObject breeze;
     void Start()
     {
         deltaTime = delay;
@@ -59,23 +60,27 @@ public class BotController : MonoBehaviour
                     if (!once)
                     {   
                         once = true;
-                        targetItem.DOPunchPosition(new Vector3(.6f, .6f, .6f), .3f).SetLoops(4, LoopType.Yoyo).OnComplete((
-                            () =>
-                            {
-                               
-                                deltaTime = delay;
-                                targetItem.DOScale(.2f, .5f).SetEase(Ease.Flash);
-                                targetItem.DOLocalJump(collider.transform.position, 12, 1, .5f).SetEase(Ease.InQuint).OnComplete((() =>
+                        transform.DOLookAt(targetItem.position, .2f).SetEase(Ease.Linear).OnComplete((() =>
+                        {
+                            breeze.SetActive(true);
+                            targetItem.DOPunchPosition(new Vector3(.6f, .6f, .6f), .3f).SetLoops(4, LoopType.Yoyo).OnComplete((
+                                () =>
                                 {
-                                    transform.DOScaleY(.7f, .1f).SetEase(Ease.Flash).OnComplete((() =>
+                               
+                                    deltaTime = delay;
+                                    targetItem.DOScale(.2f, .5f).SetEase(Ease.Flash);
+                                    targetItem.DOLocalJump(collider.transform.position, 12, 1, .5f).SetEase(Ease.InQuint).OnComplete((() =>
                                     {
-                                        transform.DOScaleY(1, .05f).SetEase(Ease.Flash);
+                                        breeze.SetActive(false);
+                                        transform.DOScaleY(.7f, .1f).SetEase(Ease.Flash).OnComplete((() =>
+                                        {
+                                            transform.DOScaleY(1, .05f).SetEase(Ease.Flash);
+                                        }));
+                                        StoreItem(goals[counter]);
                                     }));
-                                    StoreItem(goals[counter]);
                                 }));
-                            }));
+                        }));
                        
-
                     }
                    
                 }
@@ -124,7 +129,8 @@ public class BotController : MonoBehaviour
 
     public void Action()
     {
-        
+        if (counterIndex>=clicks)return;
+       
         if (storeGoals.Count is 0)
         {
             counterIndex = 0;
@@ -138,6 +144,7 @@ public class BotController : MonoBehaviour
             print("a");
             var items = storeGoals[0];
             items.transform.position = outPos.position;
+            //shake.DOLocalRotate(new Vector3(-20, 0, 0), .1f).SetLoops(4, LoopType.Yoyo);
             items.gameObject.SetActive(true);
             leftLid.DOLocalRotate(new Vector3(-75, 0, 0), .3f).SetEase(Ease.Linear).OnComplete((() =>
             {

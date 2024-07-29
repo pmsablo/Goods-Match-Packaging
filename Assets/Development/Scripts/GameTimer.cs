@@ -17,6 +17,13 @@ public class GameTimer : MonoBehaviour
         UpdateTimerText();
     }
 
+    public void StartTime(int time)
+    {
+        timeRemaining = time;
+        UpdateTimerText();
+        isTimerRunning = true;
+    }
+
     void Update()
     {
         if (isTimerRunning)
@@ -56,6 +63,7 @@ public class GameTimer : MonoBehaviour
     {
         timeRemaining += extraTime;
         UpdateTimerText();
+        GameStates.gameStates = State.Play;
     }
 
     // Update the timer text

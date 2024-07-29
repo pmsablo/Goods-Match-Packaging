@@ -16,7 +16,8 @@ namespace Packing.LevelGeneration
         [SerializeField] OrderSystem _orderSystem;
         [SerializeField] GameObject colliders;
         [SerializeField] TextMeshProUGUI _levelText;
-        [SerializeField] Moves _moves;
+        [SerializeField] GameTimer _timer;
+       // [SerializeField] Moves _moves;
         [SerializeField] BotController _bot;
         private List<Item> _itemsList;
         public List<Item> _goalItemsList;
@@ -56,7 +57,12 @@ namespace Packing.LevelGeneration
             }
 
             currentUserdata = _levelsData.data[levelIndex];
-            _moves.Init(currentUserdata.totalMoves);
+            _timer.StartTime(currentUserdata.time);
+            if (currentUserdata.isBot)
+            {
+                _bot.gameObject.SetActive(true);
+            }
+           // _moves.Init(currentUserdata.time);
             foreach (var itemData in currentUserdata.goals)
             {
                 SpawnItem(itemData, true);
