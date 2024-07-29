@@ -39,37 +39,37 @@ MonoBehaviour:
       count: 1
       goal: 0
     - item: {fileID: -12393171452156532, guid: 2db850cd2720b44419f155f814ee5de8, type: 3}
-      count: 1
+      count: 5
       goal: 0
     - item: {fileID: -2764695501506576260, guid: 38020759321ef6c409fe05b51e26650f, type: 3}
-      count: 1
+      count: 4
       goal: 0
     - item: {fileID: 4236450006637141663, guid: e8ebe88d474284646a42b0831fe5167b, type: 3}
-      count: 1
+      count: 8
       goal: 0
     - item: {fileID: 531983321822880490, guid: 166872ea1b53867438f40412e9905499, type: 3}
-      count: 1
+      count: 4
       goal: 0
     - item: {fileID: -6894298377424559962, guid: 5dadb32ed5b44784b8451a21f309dbbb, type: 3}
-      count: 1
+      count: 5
       goal: 0
     - item: {fileID: -4883940922774817913, guid: 6d2bc5b48cd540a4082340c90c59ea7a, type: 3}
       count: 1
       goal: 0
     - item: {fileID: -6050154457899511738, guid: ea325ad96afa89a469921f32435ec551, type: 3}
-      count: 1
+      count: 4
       goal: 0
     - item: {fileID: -7426012989554913795, guid: c69dca860e45b4ac0bea17a21e63776e, type: 3}
-      count: 1
+      count: 4
       goal: 0
     - item: {fileID: -548878968048412830, guid: cf55419e48f6b524e99a4820229bbb7c, type: 3}
-      count: 1
+      count: 4
       goal: 0
     - item: {fileID: -8085446767778748083, guid: af7295b588671104fa0b01d4a97b790f, type: 3}
       count: 1
       goal: 0
     - item: {fileID: 794172949099342139, guid: 98b427f1b6198744eaa3291d984b4eb9, type: 3}
-      count: 0
+      count: 3
       goal: 0
     orderData:
       Orders:
