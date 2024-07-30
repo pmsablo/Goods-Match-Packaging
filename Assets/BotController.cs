@@ -420,8 +420,9 @@ public class BotController : MonoBehaviour
             
             var items = storeGoals[0];
             items.transform.position = outPos.position;
+            items.transform.localScale = items.startScale / 2;
             items.gameObject.SetActive(true);
-            leftLid.DOLocalRotate(new Vector3(-75, 0, 0), 0.3f).SetEase(Ease.Linear).OnComplete(() =>
+            leftLid.DOLocalRotate(new Vector3(-75, 0, 0), 0.15f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 items.transform.DOScale(items.startScale, 0.5f).SetEase(Ease.InSine);
                 items.transform.DOLocalJump(returnTargets[0].transform.position, 12, 1, 0.5f).OnComplete(() =>
