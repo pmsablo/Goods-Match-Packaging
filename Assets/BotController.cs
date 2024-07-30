@@ -26,10 +26,11 @@ public class BotController : MonoBehaviour
     private bool once;
     public GameObject breeze;
     public TextMeshProUGUI text, total;
-    public int counterIndex;
+    
     public SelectableItem target;
     public GameObject UI;
     Vector3 startPos;
+    int counterIndex;
     public void RemoveItemFromGoals(SelectableItem item)
     {
         if (goals.Count>0)
@@ -201,7 +202,7 @@ public class BotController : MonoBehaviour
             items.transform.position = outPos.position;
             items.transform.localScale = items.startScale / 2;
             items.gameObject.SetActive(true);
-            leftLid.DOLocalRotate(new Vector3(-75, 0, 0), 0.15f).SetEase(Ease.Linear).OnComplete(() =>
+            leftLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 items.transform.DOScale(items.startScale, 0.5f).SetEase(Ease.InSine);
                 items.transform.DOLocalJump(returnTargets[0].transform.position, 12, 1, 0.5f).OnComplete(() =>
@@ -220,11 +221,11 @@ public class BotController : MonoBehaviour
                     start = true;
                 });
 
-                leftLid.DOLocalRotate(new Vector3(0, 0, 0), 0.3f).SetDelay(0.1f).SetEase(Ease.Linear);
-                rightLid.DOLocalRotate(new Vector3(0, 0, 0), 0.3f).SetDelay(0.1f).SetEase(Ease.Linear);
+                leftLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
+                rightLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
             });
 
-            rightLid.DOLocalRotate(new Vector3(75, 0, 0), 0.3f).SetEase(Ease.Linear);
+            rightLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear);
         }
         else
         {
