@@ -39,27 +39,25 @@ public class Loss : MonoBehaviour
    if(GameEconomy.GameCash>=requiredCash)
    {
      _moveButton.interactable = true;
-     _moveButton.onClick.AddListener((() =>
-     {
-    
-       GameStates.gameStates = State.Play;
-       _bg.SetActive(false);
-       _outOfMoves.DOScale(0, .2f).SetEase(Ease.Linear);
-       GameEconomy.GameCash -= requiredCash;
-       if (GameEconomy.GameCash.ToInt()<0)
-       {
-         GameEconomy.GameCash = new Money(0);
-       }
-       UIController.Instance.UpdateCash();
-     }));
+     _moveButton.onClick.AddListener((Buy));
    }
    else
    {
      _moveButton.interactable = false;
    }
-   
-   
+  }
 
+  public void Buy()
+  {
+    GameEconomy.GameCash -= requiredCash;
+    if (GameEconomy.GameCash.ToInt()<0)
+    {
+      GameEconomy.GameCash = new Money(0);
+    }
+    UIController.Instance.UpdateCash();
+    GameStates.gameStates = State.Play;
+    _bg.SetActive(false);
+    _outOfMoves.DOScale(0, .2f).SetEase(Ease.Linear);
   }
 
   public void Retry()

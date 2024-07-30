@@ -10,7 +10,7 @@ namespace Packing.Utils
         BalloonDog,
         Baseball,
         BigCar,
-        Bowl1,
+        YellowBowl,
         Bowl,
         BlueBall,
         Book,
