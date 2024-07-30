@@ -17,7 +17,7 @@ public class BotController : MonoBehaviour
     public int maxItems = 3;
     public bool start;
     public Transform targetItem;
-    public BotCollider collider;
+    public Transform suckPos;
     public int counter;
     public float deltaTime;
     public float delay;
@@ -109,7 +109,7 @@ public class BotController : MonoBehaviour
                     
                     targetItem.DOScale(0.2f, 0.4f).SetEase(Ease.InQuint);
                    AudioManager.instance.TakeItem();
-                    targetItem.DOLocalJump(collider.transform.position, 12, 1, 0.4f).SetEase(Ease.Flash).OnComplete(() =>
+                    targetItem.DOLocalJump(suckPos.position, 12, 1, 0.4f).SetEase(Ease.Flash).OnComplete(() =>
                     {
                         targetItem.gameObject.SetActive(false);
                         breeze.SetActive(false);
