@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using DefaultNamespace;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
 public class ProgressionCanvas : MonoBehaviour
@@ -12,6 +15,7 @@ public class ProgressionCanvas : MonoBehaviour
     [BoxGroup("Reference"),SerializeField] RectTransform progressionButton;
     [BoxGroup("Reference"),SerializeField] GameObject _sideButtons;
     [BoxGroup("Reference"),SerializeField] GameObject _fill;
+    [BoxGroup("Reference"),SerializeField] TextMeshProUGUI _cash;
  
     public static ProgressionCanvas Instance;
 
@@ -19,6 +23,12 @@ public class ProgressionCanvas : MonoBehaviour
     {
         Instance = this;
     }
+
+    void Start()
+    {
+        _cash.SetText(GameEconomy.GameCash.ToString());
+    }
+
     public void LoadProgressionPanel()
     {
         _sideButtons.SetActive(false);

@@ -32,39 +32,9 @@ public class LevelProgression : MonoBehaviour
     public int buttonCount;
     public SupportingItemsData _supportingItemsData;
      ProgressionElement currentThrownItem;
-    // public void Init(Button _button, ProgressionFill fill,ProgressionFill mainFill,List<ItemType> collected)
-    // {
-    //     button = _button;
-    //
-    //     var room = SaveData.Instance.currentRoomData;
-    //     collectedItems = collected;
-    //     _fill = fill;
-    //     _mainfill = mainFill;
-    //     maintarget = roomItems.Count;
-    //     if (room.Count > 0)
-    //     {
-    //         foreach (var data in room)
-    //         {
-    //             var item = roomItems.Find(item => item.type == data);
-    //             roomItems.Remove(item);
-    //             item.renderer.material = item.orignalMaterial;
-    //             item.OnSelection();
-    //             
-    //         }
-    //     }
-    //
-    //     counter = 0;
-    //     target = collectedItems.Count;
-    //     buttonCount = collectedItems.Count;
-    //     
-    //     _fill.Progression_WithoutText(counter,target);
-    //     _fill.ButtonText(buttonCount);
-    //     _mainfill.Progression(room.Count,maintarget);
-    //     
-    //     SaveData.Instance.collectedData = collectedItems;
-    //     SaveSystem.SaveProgress();
-    // }
-
+     // public Walls leftWall;
+     // public Walls rightWall;
+     // public Walls ground;
     void Start()
     {
         Init();
@@ -259,3 +229,15 @@ public class SupportingItemsData
         public List<ItemType> roomItemsList;
     }
 }
+
+// [Serializable]
+// public class Walls
+// {
+//     public Renderer WallRenderer;
+//     public List<Material> wallMat;
+//     public bool roller;
+//     public bool paint;
+//     public bool brush;
+//     
+//    
+// }
