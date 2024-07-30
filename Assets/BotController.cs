@@ -78,13 +78,24 @@ public class BotController : MonoBehaviour
         }
         
     }
+    public Vector3 LookAtYAxisOnly(Vector3 targetPosition)
+    {
+        // Create a new target position that only considers the Y-axis
+        Vector3 direction = targetPosition - transform.position;
+        direction.y = 0; // Ignore the Y-axis
 
+        // Calculate the new target position considering only the Y-axis rotation
+        Vector3 lookAtPosition = transform.position + direction;
+
+        // Use DOLookAt with the new target position
+        return lookAtPosition;
+    }
     private void GrabItem()
     {
         if (!once)
         {
             once = true;
-            transform.DOLookAt(targetItem.position, 0.2f).SetEase(Ease.Linear).OnComplete(() =>
+            transform.DOLookAt(LookAtYAxisOnly(targetItem.position), 0.2f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 breeze.SetActive(true);
                 if (target.isSelected )
