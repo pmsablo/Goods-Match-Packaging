@@ -1,6 +1,8 @@
 
 using DG.Tweening;
+using Packing.Utils;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
@@ -12,7 +14,7 @@ public class UIController : MonoBehaviour
     [BoxGroup("Reference"),SerializeField] Loss _lossPanel;
     [BoxGroup("Reference"),SerializeField] WinScreen _winPanel;
     [BoxGroup("Reference"),SerializeField] GameObject _sideButtons;
-
+    [BoxGroup("Reference"),SerializeField]  TextMeshPro winScreenCashText;
     public static UIController Instance;
 
     void Awake()
@@ -38,6 +40,7 @@ public class UIController : MonoBehaviour
 
     public void GameWin()
     {
+        GameStates.gameStates = State.LevelComplete;
         AudioManager.instance.Win();
         _winPanel.gameObject.SetActive(true);
     }
