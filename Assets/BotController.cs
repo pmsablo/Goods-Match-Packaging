@@ -26,31 +26,36 @@ public class BotController : MonoBehaviour
     private bool once;
     public GameObject breeze;
     public TextMeshProUGUI text, total;
-    
     public SelectableItem target;
     public GameObject UI;
     Vector3 startPos;
     int counterIndex;
+
+    // List to store all tweens
+    private List<Tween> allTweens = new List<Tween>();
+
     public void RemoveItemFromGoals(SelectableItem item)
     {
-        if (goals.Count>0)
+        if (goals.Count > 0)
         {
             goals.Remove(item);
             ResetRobot();
         }
-       
     }
 
+    private void CheckGoalIfLessThenLimit()
+    {
+        if (goals.Count <= maxItems)
+        {
+            maxItems = goals.Count;
+        }
+        total.SetText("/" + maxItems);
+    }
     void Update()
     {
-        
         if (start)
         {
-            if (goals.Count <= maxItems)
-            {
-                maxItems = goals.Count;
-            }
-            total.SetText("/" + maxItems);
+            CheckGoalIfLessThenLimit();
 
             if (deltaTime <= 0)
             {
@@ -59,10 +64,10 @@ public class BotController : MonoBehaviour
                     if (goals.Count > 0)
                     {
                         target = goals[counter];
-                        
-                        if (target.isSelected )
+
+                        if (target.isSelected)
                         {
-                           ResetRobot();
+                            ResetRobot();
                             return;
                         }
                         target.rigidbody.isKinematic = true;
@@ -77,63 +82,73 @@ public class BotController : MonoBehaviour
                 deltaTime -= Time.deltaTime;
             }
         }
-        
     }
+
     public Vector3 LookAtYAxisOnly(Vector3 targetPosition)
     {
-        // Create a new target position that only considers the Y-axis
         Vector3 direction = targetPosition - transform.position;
         direction.y = 0; // Ignore the Y-axis
-
-        // Calculate the new target position considering only the Y-axis rotation
         Vector3 lookAtPosition = transform.position + direction;
-
-        // Use DOLookAt with the new target position
         return lookAtPosition;
     }
+
     private void GrabItem()
     {
         if (!once)
         {
             once = true;
-            transform.DOLookAt(LookAtYAxisOnly(targetItem.position), 0.2f).SetEase(Ease.Linear).OnComplete(() =>
+            var lookAtTween = transform.DOLookAt(LookAtYAxisOnly(targetItem.position), 0.2f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 breeze.SetActive(true);
-                if (target.isSelected )
+                if (target.isSelected)
                 {
                     ResetRobot();
+                  
                     return;
                 }
-                targetItem.DOPunchPosition(new Vector3(0.6f, 0.6f, 0.6f), 0.2f).SetLoops(4, LoopType.Yoyo).OnComplete(() =>
+                var punchPositionTween = targetItem.DOPunchPosition(new Vector3(0.6f, 0.6f, 0.6f), 0.2f).SetLoops(4, LoopType.Yoyo).OnComplete(() =>
                 {
-                    
-                    targetItem.DOScale(0.2f, 0.4f).SetEase(Ease.InQuint);
-                   AudioManager.instance.TakeItem();
-                    targetItem.DOLocalJump(suckPos.position, 12, 1, 0.4f).SetEase(Ease.Flash).OnComplete(() =>
+                    if (target.isSelected)
+                    {
+                        ResetRobot();
+                        
+                        return;
+                    }
+                    var scaleTween = targetItem.DOScale(0.2f, 0.4f).SetEase(Ease.InQuint);
+                    AudioManager.instance.TakeItem();
+                    var jumpTween = targetItem.DOLocalJump(suckPos.position, 12, 1, 0.4f).SetEase(Ease.Flash).OnComplete(() =>
                     {
                         targetItem.gameObject.SetActive(false);
                         breeze.SetActive(false);
-                        transform.DOScaleY(0.7f, 0.1f).SetEase(Ease.Flash).OnComplete(() =>
+                        var scaleYDownTween = transform.DOScaleY(0.7f, 0.1f).SetEase(Ease.Flash).OnComplete(() =>
                         {
-                            transform.DOScaleY(1, 0.05f).SetEase(Ease.Flash);
+                            var scaleYUpTween = transform.DOScaleY(1, 0.05f).SetEase(Ease.Flash);
+                            allTweens.Add(scaleYUpTween);
                         });
+                        allTweens.Add(scaleYDownTween);
                         StoreItem(goals[counter]);
                     });
+                    allTweens.Add(jumpTween);
+                    allTweens.Add(scaleTween);
                 });
+                allTweens.Add(punchPositionTween);
             });
+            allTweens.Add(lookAtTween);
         }
     }
 
     public void ReturnBot()
     {
         UI.SetActive(false);
-        transform.DORotate(new Vector3(0, 90, 0), .1f).SetEase(Ease.Linear).OnComplete((() =>
+        var rotateTween = transform.DORotate(new Vector3(0, 90, 0), .1f).SetEase(Ease.Linear).OnComplete((() =>
         {
-            transform.DOMove(startPos, 2).SetEase(Ease.Linear);
+            var moveTween = transform.DOMove(startPos, 2).SetEase(Ease.Linear);
+            allTweens.Add(moveTween);
         }));
-        
+        allTweens.Add(rotateTween);
         ResetRobot();
     }
+
     public void StartRobo(List<Item> data)
     {
         foreach (var item in data)
@@ -143,14 +158,14 @@ public class BotController : MonoBehaviour
         gameObject.SetActive(true);
         deltaTime = delay;
         startPos = transform.position;
-        transform.DOMove(Bottarget.position, 2).SetEase(Ease.Linear).OnComplete((() =>
+        var moveTween = transform.DOMove(Bottarget.position, 2).SetEase(Ease.Linear).OnComplete((() =>
         {
             start = true;
             UI.SetActive(true);
             text.SetText(storeGoals.Count.ToString());
             total.SetText("/" + maxItems);
         }));
-       
+        allTweens.Add(moveTween);
     }
 
     public void ResetRobot()
@@ -165,6 +180,7 @@ public class BotController : MonoBehaviour
             deltaTime = delay;
             once = false;
             start = true;
+            KillAllTweens();
         }
     }
 
@@ -179,36 +195,44 @@ public class BotController : MonoBehaviour
         deltaTime = delay;
         target = null;
         targetItem = null;
-        once = false; // Reset the once flag here
+        once = false;
         start = true;
     }
 
-    public void Action()
+    public void ReturnItem()
     {
-        
         if (storeGoals.Count == 0)
         {
             counterIndex = 0;
             return;
         }
         counterIndex++;
-       AudioManager.instance.ItemHit();
+        AudioManager.instance.ItemHit();
 
         if (counterIndex >= clicks)
         {
+            if (target)
+            {
+                if (target.isSelected)
+                {
+                    ResetRobot();
+                    return;
+                } 
+            }
+           
             start = false;
-            
+
             var items = storeGoals[0];
             items.transform.position = outPos.position;
             items.transform.localScale = items.startScale / 2;
             items.gameObject.SetActive(true);
-            leftLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear).OnComplete(() =>
+            var leftLidTween = leftLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear).OnComplete(() =>
             {
-                items.transform.DOScale(items.startScale, 0.5f).SetEase(Ease.InSine);
-                items.transform.DOLocalJump(returnTargets[0].transform.position, 12, 1, 0.5f).OnComplete(() =>
+                var scaleTween = items.transform.DOScale(items.startScale, 0.5f).SetEase(Ease.InSine);
+                var jumpTween = items.transform.DOLocalJump(returnTargets[0].transform.position, 12, 1, 0.5f).OnComplete(() =>
                 {
                     storeGoals.Remove(items);
-                    items.gameObject.SetActive(true);;
+                    items.gameObject.SetActive(true);
                     deltaTime = delay;
                     items.notAvailable = false;
                     text.SetText(storeGoals.Count.ToString());
@@ -220,16 +244,37 @@ public class BotController : MonoBehaviour
                     if (itemsEaten < 0) itemsEaten = 0;
                     start = true;
                 });
-
-                leftLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
-                rightLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
+                allTweens.Add(jumpTween);
+                allTweens.Add(scaleTween);
             });
+            allTweens.Add(leftLidTween);
 
-            rightLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear);
+            var rightLidTween = rightLid.DOScaleZ(.2f, 0.05f).SetEase(Ease.Linear);
+            allTweens.Add(rightLidTween);
+
+            var rightLidResetTween = rightLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
+            allTweens.Add(rightLidResetTween);
+
+            var leftLidResetTween = leftLid.DOScaleZ(1, 0.05f).SetDelay(0.1f).SetEase(Ease.Linear);
+            allTweens.Add(leftLidResetTween);
         }
         else
         {
-            transform.DOPunchPosition(new Vector3(0.6f, Random.Range(-.5f,.5f),Random.Range(-.5f,.5f)), 0.15f).SetEase(Ease.Linear);
+            var punchPositionTween = transform.DOPunchPosition(new Vector3(0.6f, Random.Range(-.5f, .5f), Random.Range(-.5f, .5f)), 0.15f).SetEase(Ease.Linear);
+            allTweens.Add(punchPositionTween);
         }
+    }
+
+    // Method to kill all tweens
+    public void KillAllTweens()
+    {
+        foreach (var tween in allTweens)
+        {
+            if (tween.IsActive())
+            {
+                tween.Kill();
+            }
+        }
+        allTweens.Clear();
     }
 }

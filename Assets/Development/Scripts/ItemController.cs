@@ -105,7 +105,7 @@ public class ItemController : MonoBehaviour
             }
             else if (hit.collider.TryGetComponent(out BotController controller))
             {
-                controller.Action();
+                controller.ReturnItem();
             }
         }
     }
