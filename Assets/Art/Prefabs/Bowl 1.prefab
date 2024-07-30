@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7062579465811401938}
   - component: {fileID: 1836919437223948865}
   - component: {fileID: 6019587365521947506}
+  - component: {fileID: 11110368540202408}
+  - component: {fileID: -2600824751670842529}
   m_Layer: 3
   m_Name: Bowl 1
   m_TagString: Untagged
@@ -100,9 +102,11 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
   customRotation: {x: 0, y: 0, z: 0}
-  type: 0
+  type: 8
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!54 &6019587365521947506
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -130,3 +134,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &11110368540202408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8720005627172601095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!64 &-2600824751670842529
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8720005627172601095}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3782590863285434248, guid: 1e23f9464135ba14b817f948388cbedb, type: 3}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
   - time: 80
-    isBot: 0
+    isBot: 1
     difficulty: 1
     goals:
     - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
@@ -367,27 +367,30 @@ MonoBehaviour:
     - item: {fileID: -8085446767778748083, guid: af7295b588671104fa0b01d4a97b790f, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -3859232016064737251, guid: 92135e70c2978e54587b7713aacf0290, type: 3}
-      count: 1
-      goal: 1
     - item: {fileID: -809609313940568873, guid: a91d6de27b611274fa855e310690ecd4, type: 3}
-      count: 1
+      count: 3
       goal: 1
     - item: {fileID: 7364132418105536875, guid: 7e95bc5799a173c48b307a56951f68a7, type: 3}
-      count: 1
+      count: 3
       goal: 1
     - item: {fileID: -5213755944965607107, guid: 31be4482125b7ab4ba606644087a3c81, type: 3}
-      count: 1
+      count: 3
       goal: 1
     - item: {fileID: -3859232016064737251, guid: 92135e70c2978e54587b7713aacf0290, type: 3}
-      count: 1
+      count: 3
       goal: 1
     - item: {fileID: 3562660542929448037, guid: bd027ee953982834fb31202841ac5132, type: 3}
-      count: 2
+      count: 1
       goal: 1
     - item: {fileID: 4511125653932649912, guid: f22208f74bbb04634ac103f4a55d2192, type: 3}
       count: 1
       goal: 1
+    - item: {fileID: 11110368540202408, guid: b199a7a86b7068046b1827480ccf6226, type: 3}
+      count: 1
+      goal: 1
+    - item: {fileID: -2188405240221999966, guid: 6e6d71c610be451479e09350afb159d9, type: 3}
+      count: 1
+      goal: 0
     optionals:
     - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
       count: 4
@@ -424,7 +427,7 @@ MonoBehaviour:
       goal: 0
     orderData:
       Orders:
-      - orderInfo: 0f000000310000004600000033000000
-      - orderInfo: 6e000000680000006900000072000000
-      - orderInfo: 6a0000006b0000006c00000069000000
-      - orderInfo: 720000001400000079000000
+      - orderInfo: 0f000000310000006b000000460000006b000000
+      - orderInfo: 6e0000006c0000006b000000330000006c000000
+      - orderInfo: 6c00000069000000080000006900000068000000
+      - orderInfo: 35000000140000006a0000006a000000720000006a000000

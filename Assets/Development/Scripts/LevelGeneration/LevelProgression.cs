@@ -171,6 +171,11 @@ public class LevelProgression : MonoBehaviour
         HapticsController.Instance?.PlayHaptic();
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
+            //var scale = item.transform.localScale + new Vector3(.2f, .2f, .2f);
+            spwanItem.transform.DOScale(1.2f, .15f).OnComplete((() =>
+            {
+                spwanItem.transform.DOScale(1, .15f).SetEase(Ease.Linear);
+            }));
             item.renderer.material = item.orignalMaterial;
             item.OnSelection();
             spwanItem.gameObject.SetActive(false);
