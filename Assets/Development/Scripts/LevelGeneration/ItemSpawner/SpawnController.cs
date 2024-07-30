@@ -70,7 +70,6 @@ namespace Packing.LevelGeneration
             }
 
            _orderSystem.LoadLevel(currentUserdata.orderData);
-          
             Invoke(nameof(OffCollider),4);
         }
 
@@ -80,7 +79,6 @@ namespace Packing.LevelGeneration
             if (currentUserdata.isBot)
             {
                 IgniteBot();
-               
             }
            
         }

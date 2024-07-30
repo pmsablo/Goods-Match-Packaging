@@ -144,7 +144,7 @@ public class LevelProgression : MonoBehaviour
             Debug.LogError($"NotFound {collectedItems[0]}");
             return;
         }
-HapticsController.Instance.PlayHaptic();
+        //AudioManager.instance.TakeItem();
         currentThrownItem = item;
         var spwanItem = Instantiate(item.renderer, null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
@@ -167,7 +167,8 @@ HapticsController.Instance.PlayHaptic();
             dataFinish = true;
              button.GetComponent<Button>().interactable = false;
         }
-        AudioManager.instance.ThrowSound();
+        AudioManager.instance?.ThrowSound();
+        HapticsController.Instance?.PlayHaptic();
         spwanItem.transform.DOMove(item.renderer.transform.position, moveSpeed).SetEase(Ease.Linear).OnComplete(() =>
         {
             item.renderer.material = item.orignalMaterial;
@@ -178,11 +179,11 @@ HapticsController.Instance.PlayHaptic();
             {
                 collectedItems.Clear();
                 dataFinish = false;
-                Debug.LogError("njbkguytfyt");
                 StopThrowing();
                 SaveData.Instance.currentLevel++;
                 SaveSystem.SaveProgress();
                 ProgressionCanvas.Instance.LoadMainPanel();
+                AudioManager.instance.Win();
             }
         });
         SaveSystem.SaveProgress();

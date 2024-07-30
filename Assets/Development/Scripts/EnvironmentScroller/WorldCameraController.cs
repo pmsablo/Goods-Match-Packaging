@@ -69,6 +69,7 @@ namespace Packing.UI.WorldScroller
             }
 
             var desiredRotQ = Quaternion.Euler(0, desiredRotation, 0);
+            desiredRotQ.y = Mathf.Clamp(desiredRotQ.y, -10, 10);
             cameraRotator.rotation = Quaternion.Lerp(cameraRotator.rotation, desiredRotQ, Time.deltaTime * damping);
         }
     }

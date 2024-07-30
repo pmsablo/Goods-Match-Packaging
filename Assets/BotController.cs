@@ -278,10 +278,13 @@ public class BotController : MonoBehaviour
 
     public void RemoveItemFromGoals(SelectableItem item)
     {
-        goals.Remove(item);
-        target = null;
-        targetItem = null;
-        deltaTime = delay;
+        if (goals.Count>0)
+        {
+            goals.Remove(item);
+            ResetRobot();
+            
+        }
+       
     }
 
     void Update()
@@ -303,7 +306,7 @@ public class BotController : MonoBehaviour
                     {
                         target = goals[counter];
                         
-                        if (target && target.isSelected )
+                        if (target.isSelected )
                         {
                            ResetRobot();
                             return;
@@ -331,21 +334,19 @@ public class BotController : MonoBehaviour
             transform.DOLookAt(targetItem.position, 0.2f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 breeze.SetActive(true);
-                if (target && target.isSelected )
+                if (target.isSelected )
                 {
                     ResetRobot();
                     return;
                 }
                 targetItem.DOPunchPosition(new Vector3(0.6f, 0.6f, 0.6f), 0.2f).SetLoops(4, LoopType.Yoyo).OnComplete(() =>
                 {
-                    if (target && target.isSelected )
-                    {
-                        ResetRobot();
-                        return;
-                    }
+                    
                     targetItem.DOScale(0.2f, 0.4f).SetEase(Ease.InQuint);
-                    targetItem.DOLocalJump(collider.transform.position, 12, 1, 0.4f).SetEase(Ease.InQuint).OnComplete(() =>
+                   AudioManager.instance.TakeItem();
+                    targetItem.DOLocalJump(collider.transform.position, 12, 1, 0.4f).SetEase(Ease.Flash).OnComplete(() =>
                     {
+                        targetItem.gameObject.SetActive(false);
                         breeze.SetActive(false);
                         transform.DOScaleY(0.7f, 0.1f).SetEase(Ease.Flash).OnComplete(() =>
                         {
@@ -411,7 +412,7 @@ public class BotController : MonoBehaviour
         }
 
         counterIndex++;
-        HapticsController.Instance.PlayHaptic();
+       AudioManager.instance.ItemHit();
 
         if (counterIndex >= clicks)
         {
@@ -426,6 +427,7 @@ public class BotController : MonoBehaviour
                 items.transform.DOLocalJump(returnTargets[0].transform.position, 12, 1, 0.5f).OnComplete(() =>
                 {
                     storeGoals.Remove(items);
+                    items.gameObject.SetActive(true);;
                     deltaTime = delay;
                     items.notAvailable = false;
                     text.SetText(storeGoals.Count.ToString());

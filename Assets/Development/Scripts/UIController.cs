@@ -38,6 +38,7 @@ public class UIController : MonoBehaviour
 
     public void GameWin()
     {
+        AudioManager.instance.Win();
         _winPanel.gameObject.SetActive(true);
     }
     public void GameFail()

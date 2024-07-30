@@ -48,22 +48,20 @@ namespace Packing.Gameplay
         public void InitBox()
         {
             smogParticle.SetActive(true);
-            transform.DOMove(boxTarget.position, 1).SetEase(Ease.Linear)
+            
+            transform.DOMove(boxTarget.position, 1f).SetEase(Ease.Linear)
                 .OnComplete((() =>
                 {
                     smogParticle.SetActive(false);
                     orderController.RevelOrder();
                     particle.gameObject.SetActive(true);
                 }));
+            AudioManager.instance?.BoxIn();
         }
 
         public void AddItem(SelectableItem item)
         {
-            if (bot.gameObject.activeSelf)
-            {
-                bot.RemoveItemFromGoals(item);
-            }
-           
+            bot.RemoveItemFromGoals(item);
             item.gameObject.SetActive(false);
             HapticsController.Instance.PlayHaptic();
             PunchBox(0);
@@ -116,11 +114,12 @@ namespace Packing.Gameplay
 
         private IEnumerator MoveLeft()
         {
-            
+            AudioManager.instance.OrderComplete();
             particle.gameObject.SetActive(false);
             particle.Stop();
             var _target = transform.localPosition;
             float speed = 0;
+            AudioManager.instance.BoxOut();
             DOTween.To(x => speed = x, 0, 3f, 2f).SetEase(Ease.InCubic);
             _target.z += 30;
             if (LevelComplete)
@@ -167,7 +166,7 @@ namespace Packing.Gameplay
         private IEnumerator ThrowItems(SelectableItem item)
         {
             yield return new WaitForSeconds(dropDelay);
-            item.transform.DOScale(1f, .01f).SetEase(Ease.Linear).OnComplete((() =>
+            item.transform.DOScale(item.startScale, .01f).SetEase(Ease.Linear).OnComplete((() =>
             {
                 item.gameObject.SetActive(true);
                 var desireTarget = targets[Random.Range(0, targets.Count)].position;

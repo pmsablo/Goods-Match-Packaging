@@ -37,6 +37,7 @@ public class SettingPanel : MonoBehaviour
         {
             SaveData.Instance.music = SaveData.Instance.music==0 ? 1 : 0;
             music.Change(SaveData.Instance.music==0);
+            AudioManager.instance.Ambient();
         }));
     }
 }

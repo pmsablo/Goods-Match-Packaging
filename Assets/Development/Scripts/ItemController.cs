@@ -29,25 +29,26 @@ public class ItemController : MonoBehaviour
     void Start()
     {
         
-        
+        Application.targetFrameRate = 180; 
         Input.multiTouchEnabled = false;
     }
     private void OnEnable()
     {
         LeanTouch.OnFingerDown += OnFingerDown;
         LeanTouch.OnFingerUp += OnFingerUp;
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        //SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDisable()
     {
         LeanTouch.OnFingerDown -= OnFingerDown;
         LeanTouch.OnFingerUp -= OnFingerUp;
-        //SceneManager.sceneLoaded -= OnSceneLoaded;
+      //  SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode) { Application.targetFrameRate = 180; }
 
+    
     void FixedUpdate()
     {
         if (isDragging)
@@ -56,6 +57,7 @@ public class ItemController : MonoBehaviour
                 var pos = pickedItemRb.position;
                 pos.x += zOffset;
                 Item.OnSelection();
+              
                 Vector3 screenPoint = mainCamera.WorldToScreenPoint(pos);
                 Vector3 curScreenPoint = new Vector3(Input.mousePosition.x, Input.mousePosition.y, screenPoint.z);
                 Vector3 curPosition = mainCamera.ScreenToWorldPoint(curScreenPoint);
@@ -85,15 +87,11 @@ public class ItemController : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out SelectableItem item))
             {
-                if (item.notAvailable)
-                {
-                    return;
-                }
+                if (item.notAvailable) return;
                 pickedItemRb = item.rigidbody;
-
                 if (pickedItemRb != null)
                 {
-                  
+                    AudioManager.instance.ItemPick();
                     HapticsController.Instance.PlayHaptic();
                     isDragging = true;
                     pickedItemRb.isKinematic = true;

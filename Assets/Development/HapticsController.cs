@@ -1,4 +1,5 @@
 
+using System;
 using Lofelt.NiceVibrations;
 using Save_System;
 using UnityEngine;
@@ -7,9 +8,15 @@ public class HapticsController : MonoBehaviour
 {
 
     public static HapticsController Instance;
-    void Start()
+
+    void Awake()
     {
         Instance = this;
+    }
+
+    void Start()
+    {
+       
         HapticController.Init();
     }
     float Amplitude = 0.3f;
