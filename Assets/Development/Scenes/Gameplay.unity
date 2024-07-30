@@ -10477,50 +10477,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2092687229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &630166297
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 630166299}
-  - component: {fileID: 630166298}
-  m_Layer: 0
-  m_Name: Haptic
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &630166298
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630166297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 930d1786560b546a0b8d648683b62b64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &630166299
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630166297}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &630242392 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3365044329979767911, guid: 6e655280b6a345d4d8a94f77b12a9b57, type: 3}
@@ -11942,7 +11898,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &746227223
 RectTransform:
   m_ObjectHideFlags: 0
@@ -46308,6 +46264,7 @@ MonoBehaviour:
   - {fileID: 1969703493}
   - {fileID: 106997086}
   outPos: {fileID: 1814921934}
+  maxItems: 3
   start: 0
   targetItem: {fileID: 0}
   collider: {fileID: 6126834738397593214}
@@ -51855,4 +51812,3 @@ SceneRoots:
   - {fileID: 656291895}
   - {fileID: 503969332}
   - {fileID: 1422642844}
-  - {fileID: 630166299}

@@ -85,6 +85,10 @@ public class ItemController : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out SelectableItem item))
             {
+                if (item.notAvailable)
+                {
+                    return;
+                }
                 pickedItemRb = item.rigidbody;
 
                 if (pickedItemRb != null)

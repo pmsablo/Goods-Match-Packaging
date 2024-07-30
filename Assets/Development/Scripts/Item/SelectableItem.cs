@@ -18,6 +18,7 @@ namespace Packing.Gameplay
         public bool isSelected;
         public Boosters booster;
         public Vector3 startScale;
+        public bool notAvailable;
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();

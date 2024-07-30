@@ -58,10 +58,7 @@ namespace Packing.LevelGeneration
 
             currentUserdata = _levelsData.data[levelIndex];
             _timer.StartTime(currentUserdata.time);
-            if (currentUserdata.isBot)
-            {
-                _bot.gameObject.SetActive(true);
-            }
+            
            // _moves.Init(currentUserdata.time);
             foreach (var itemData in currentUserdata.goals)
             {
@@ -80,7 +77,12 @@ namespace Packing.LevelGeneration
         public void OffCollider()
         {
             colliders.SetActive(false);
-            IgniteBot();
+            if (currentUserdata.isBot)
+            {
+                IgniteBot();
+               
+            }
+           
         }
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
@@ -106,6 +108,7 @@ namespace Packing.LevelGeneration
         [Button]
         public void IgniteBot()
         {
+           
             _bot.StartRobo(_goalItemsList);
         }
 

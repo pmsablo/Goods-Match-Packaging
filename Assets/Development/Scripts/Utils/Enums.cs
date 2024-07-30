@@ -121,7 +121,7 @@ namespace Packing.Utils
         SmallPlantPot,
         KitchenWallsAndFloor,
         Shelf1,
-        IronSpectula,
+        Spectula,
         Shelf2,
        Ground,
        SkyBluePaint

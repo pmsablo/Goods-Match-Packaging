@@ -105,6 +105,7 @@ namespace Packing.Gameplay
         }
         private void OrderComplete()
         {
+            bot.ResetRobot();
             orderController.HideOrder();
             LevelComplete= orderController.VerifyOrder();
             Animator.OrderComplete();
@@ -125,7 +126,7 @@ namespace Packing.Gameplay
             if (LevelComplete)
             {
                 Debug.LogError("Done with Level");
-                bot.start = false;
+                //bot.start = false;
             }
             smogParticle.SetActive(true);
             while (transform.localPosition != _target)

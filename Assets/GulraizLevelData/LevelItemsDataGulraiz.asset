@@ -109,7 +109,7 @@ MonoBehaviour:
       - orderInfo: 420000000300000028000000
       - orderInfo: 2c0000003c0000004a0000000d000000
   - time: 150
-    isBot: 1
+    isBot: 0
     difficulty: 1
     goals:
     - item: {fileID: -4629385716582253528, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
@@ -178,7 +178,7 @@ MonoBehaviour:
       - orderInfo: 2b000000120000001e0000005300000011000000
       - orderInfo: 4d000000180000001b00000052000000
   - time: 150
-    isBot: 0
+    isBot: 1
     difficulty: 1
     goals:
     - item: {fileID: -6894298377424559962, guid: 5dadb32ed5b44784b8451a21f309dbbb, type: 3}
@@ -254,7 +254,7 @@ MonoBehaviour:
       - orderInfo: 5a0000005f000000730000007200000077000000
       - orderInfo: 5b00000059000000710000007000000036000000
   - time: 200
-    isBot: 0
+    isBot: 1
     difficulty: 1
     goals:
     - item: {fileID: -4428746078547385271, guid: 3dbbd41afdc474e70a7013f542e2126f, type: 3}

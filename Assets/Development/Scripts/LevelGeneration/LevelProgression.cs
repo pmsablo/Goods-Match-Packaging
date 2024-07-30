@@ -144,7 +144,7 @@ public class LevelProgression : MonoBehaviour
             Debug.LogError($"NotFound {collectedItems[0]}");
             return;
         }
-
+HapticsController.Instance.PlayHaptic();
         currentThrownItem = item;
         var spwanItem = Instantiate(item.renderer, null);
         spwanItem.transform.localPosition = spwanPoint.localPosition;
