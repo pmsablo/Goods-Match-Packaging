@@ -47,8 +47,16 @@ namespace Packing.Gameplay
            SetCollider(false);
             transform.DOMove(box.transform.position, .15f).SetEase(Ease.Flash).OnComplete((() =>
             {
-                box.AddItem(this);
-                EventSystem.UpdateMoves();
+                if (booster != Boosters.Magnet)
+                {
+                    box.AddItem(this);
+                }
+                else
+                {
+                    box.BoosterLogic(this);
+                }
+                
+               // EventSystem.UpdateMoves();
             }));
             transform.DOScale(.2f, .15f).SetEase(Ease.Flash);
         }

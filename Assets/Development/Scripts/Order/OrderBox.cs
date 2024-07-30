@@ -93,6 +93,7 @@ namespace Packing.Gameplay
             switch (item.booster)
             {
                 case Boosters.Magnet:
+                    item.gameObject.SetActive(false);
                     EventSystem.Magnet();
                     break;
                 case Boosters.Fan:
@@ -234,16 +235,6 @@ namespace Packing.Gameplay
        
         }
 
-        // void OnTriggerStay(Collider other)
-        // {
-        //     if (other.TryGetComponent(out SelectableItem item))
-        //     {
-        //         if (!item.isSelected)
-        //         {
-        //             item.Selection(this);
-        //         }
-        //        
-        //     }
-        // }
+        
     }
 }
