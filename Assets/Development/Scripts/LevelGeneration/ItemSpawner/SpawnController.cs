@@ -68,7 +68,10 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
-
+            if (currentUserdata.isBot)
+            {
+                IgniteBot();
+            }
            _orderSystem.LoadLevel(currentUserdata.orderData);
             Invoke(nameof(OffCollider),4);
         }
@@ -76,10 +79,7 @@ namespace Packing.LevelGeneration
         public void OffCollider()
         {
             colliders.SetActive(false);
-            if (currentUserdata.isBot)
-            {
-                IgniteBot();
-            }
+           
            
         }
         private void SpawnItem(ItemData itemData, bool isGoal)

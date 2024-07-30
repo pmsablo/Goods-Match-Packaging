@@ -22,20 +22,20 @@ public class BotController : MonoBehaviour
     public float deltaTime;
     public float delay;
     public Transform leftLid, rightLid;
-    public Transform shake;
+    public Transform Bottarget;
     private bool once;
     public GameObject breeze;
     public TextMeshProUGUI text, total;
     public int counterIndex;
     public SelectableItem target;
-
+    public GameObject UI;
+    Vector3 startPos;
     public void RemoveItemFromGoals(SelectableItem item)
     {
         if (goals.Count>0)
         {
             goals.Remove(item);
             ResetRobot();
-            
         }
        
     }
@@ -123,6 +123,16 @@ public class BotController : MonoBehaviour
         }
     }
 
+    public void ReturnBot()
+    {
+        UI.SetActive(false);
+        transform.DORotate(new Vector3(0, 90, 0), .1f).SetEase(Ease.Linear).OnComplete((() =>
+        {
+            transform.DOMove(startPos, 2).SetEase(Ease.Linear);
+        }));
+        
+        ResetRobot();
+    }
     public void StartRobo(List<Item> data)
     {
         foreach (var item in data)
@@ -131,9 +141,15 @@ public class BotController : MonoBehaviour
         }
         gameObject.SetActive(true);
         deltaTime = delay;
-        text.SetText(storeGoals.Count.ToString());
-        total.SetText("/" + maxItems);
-        start = true;
+        startPos = transform.position;
+        transform.DOMove(Bottarget.position, 2).SetEase(Ease.Linear).OnComplete((() =>
+        {
+            start = true;
+            UI.SetActive(true);
+            text.SetText(storeGoals.Count.ToString());
+            total.SetText("/" + maxItems);
+        }));
+       
     }
 
     public void ResetRobot()
