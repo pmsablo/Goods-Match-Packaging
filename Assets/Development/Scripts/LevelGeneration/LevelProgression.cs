@@ -32,7 +32,6 @@ public class LevelProgression : MonoBehaviour
     public int buttonCount;
     public SupportingItemsData _supportingItemsData;
      ProgressionElement currentThrownItem;
-     public Walls leftWall;
     void Start()
     {
         Init();

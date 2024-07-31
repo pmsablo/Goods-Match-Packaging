@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelItemsDataGulraiz
   m_EditorClassIdentifier: 
   data:
-  - time: 80
+  - time: 75
     isBot: 1
     difficulty: 1
     goals:
