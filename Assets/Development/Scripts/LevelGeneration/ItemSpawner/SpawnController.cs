@@ -27,6 +27,7 @@ namespace Packing.LevelGeneration
         public ProgressionManager progressionManager;
         public List<SelectableItem> allData;
         public Transform cam;
+        public float delay, force;
         private void Start()
         {
            
@@ -125,28 +126,31 @@ namespace Packing.LevelGeneration
 
         IEnumerator Earthquake()
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 10; i++)
             {
                 if (i%2==0)
                 {
                     foreach (var item in allData)
                     {
-                        item.rigidbody.AddForce(new Vector3(0,0,30)*60,ForceMode.Impulse);
+                        item.rigidbody.AddForce(new Vector3(0,0,30)*force,ForceMode.Force);
                     }
 
-                    cam.DOLocalRotate(new Vector3(50, -90, 8), 1f).SetEase(Ease.Linear);
+                    cam.DOLocalMoveZ(-1, 1f).SetEase(Ease.Linear).SetRelative();
+                  //  cam.DOLocalRotate(new Vector3(50, -90, 8), 1f).SetEase(Ease.Linear);
                 }
                 else
                 {
                     foreach (var item in allData)
                     {
-                        item.rigidbody.AddForce(new Vector3(0,0,-30)*60,ForceMode.Impulse);
+                        item.rigidbody.AddForce(new Vector3(0,0,-30)*force,ForceMode.Force);
                     }
-                    cam.DOLocalRotate(new Vector3(50, -90, -8), 1f).SetEase(Ease.Linear);
+                    cam.DOLocalMoveZ(1, 1f).SetEase(Ease.Linear).SetRelative();
+
+                   // cam.DOLocalRotate(new Vector3(50, -90, -8), 1f).SetEase(Ease.Linear);
                 }
                 
 
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(delay);
             }
             cam.DOLocalRotate(new Vector3(50, -90, 0), .5f).SetEase(Ease.Linear);
         }
