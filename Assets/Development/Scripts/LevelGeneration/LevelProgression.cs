@@ -4,15 +4,12 @@ using DG.Tweening;
 using Packing.Utils;
 using Save_System;
 using Sirenix.OdinInspector;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelProgression : MonoBehaviour
 {
     public List<ProgressionElement> roomItems;
-   
-    
     public List<ItemType> collectedItems;
     public float scaleDelay = .1f;
     public float moveSpeed = .3f;
@@ -31,14 +28,15 @@ public class LevelProgression : MonoBehaviour
     public int maintarget;
     public int buttonCount;
     public SupportingItemsData _supportingItemsData;
-     ProgressionElement currentThrownItem;
-     public Walls leftWall;
-    void Start()
+    ProgressionElement currentThrownItem;
+    public Walls leftWall;
+    
+    private void Start()
     {
         Init();
     }
 
-    public void Init()
+    private void Init()
     {
         button.progression = this;
         var room = SaveData.Instance.currentRoomData;
@@ -73,7 +71,7 @@ public class LevelProgression : MonoBehaviour
         }
     }
    
-    void Update()
+    private void Update()
     {
         if (isButtonHeld)
         {

@@ -23,6 +23,7 @@ namespace Packing.LevelGeneration
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
+        
         private void Start()
         {
            
@@ -72,7 +73,7 @@ namespace Packing.LevelGeneration
             {
                 IgniteBot();
             }
-           _orderSystem.LoadLevel(currentUserdata.orderData);
+            _orderSystem.LoadLevel(currentUserdata.orderData);
             Invoke(nameof(OffCollider),4);
         }
 
@@ -84,22 +85,17 @@ namespace Packing.LevelGeneration
         }
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
-           // foreach (var layer in itemData.layers)
+            var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+            for (int index = 0; index < itemData.count; index++)
             {
-                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
-                for (int index = 0; index < itemData.count; index++)
+                var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                itemObject.transform.SetParent(_itemsParent);
+                itemData.goal = isGoal;
+                _itemsList.Add(itemObject);
+                if (isGoal)
                 {
-                    var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
-                    itemObject.transform.SetParent(_itemsParent);
-                    itemData.goal = isGoal;
-                    _itemsList.Add(itemObject);
-                    if (isGoal)
-                    {
-                        _goalItemsList.Add(itemObject);
-                    }
+                    _goalItemsList.Add(itemObject);
                 }
-
-               
             }
         }
 
@@ -107,7 +103,7 @@ namespace Packing.LevelGeneration
         public void IgniteBot()
         {
            
-            _bot.StartRobo(_goalItemsList);
+            _bot.StartRobot(_goalItemsList);
         }
 
         private SpawnPoints GetSpawnPoints(LayerOrders layerOrder)
