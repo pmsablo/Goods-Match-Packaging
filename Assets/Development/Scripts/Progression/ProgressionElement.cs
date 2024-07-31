@@ -10,7 +10,7 @@ public class ProgressionElement : MonoBehaviour
    public List<Material> paint;
    public GameObject _particle;
    public List<Renderer> allRenderers;
-   public bool isRoom;
+  
    public void OnSelection()
    {
       if (_particle)_particle.SetActive(true);

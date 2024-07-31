@@ -124,7 +124,8 @@ namespace Packing.Utils
         Spectula,
         Shelf2,
        Ground,
-       SkyBluePaint
+       SkyBluePaint,
+       Wall
     }
     
     public enum LayerOrders

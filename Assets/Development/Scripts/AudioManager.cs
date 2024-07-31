@@ -70,7 +70,8 @@ public class AudioManager : MonoBehaviour
     {
         PlaySound(7,1);
         HapticsController.Instance.PlayHaptic();
-    } public void Win()
+    } 
+    public void Win()
     {
         PlaySound(9,1);
         HapticsController.Instance.PlayHaptic();
