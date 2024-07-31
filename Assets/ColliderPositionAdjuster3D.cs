@@ -14,10 +14,10 @@ public class ColliderPositionAdjuster3D : MonoBehaviour
         AdjustColliderPositions();
     }
 
-    void Update()
-    {
-        AdjustColliderPositions();
-    }
+    // void Update()
+    // {
+    //     AdjustColliderPositions();
+    // }
 
     void AdjustColliderPositions()
     {

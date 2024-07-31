@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using DG.Tweening;
 using Packing.Gameplay;
 using Packing.Utils;
 using Save_System;
@@ -23,6 +25,8 @@ namespace Packing.LevelGeneration
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
+        public List<SelectableItem> allData;
+        public Transform cam;
         private void Start()
         {
            
@@ -79,7 +83,10 @@ namespace Packing.LevelGeneration
         public void OffCollider()
         {
             colliders.SetActive(false);
-           
+            foreach (var VARIABLE in _itemsList)
+            {
+                allData.Add(VARIABLE.GetComponent<SelectableItem>());
+            }
            
         }
         private void SpawnItem(ItemData itemData, bool isGoal)
@@ -110,6 +117,40 @@ namespace Packing.LevelGeneration
             _bot.StartRobo(_goalItemsList);
         }
 
+        [Button]
+        public void MoveLeftAll()
+        {
+            StartCoroutine(Earthquake());
+        }
+
+        IEnumerator Earthquake()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                if (i%2==0)
+                {
+                    foreach (var item in allData)
+                    {
+                        item.rigidbody.AddForce(new Vector3(0,0,30)*60,ForceMode.Impulse);
+                    }
+
+                    cam.DOLocalRotate(new Vector3(50, -90, 8), 1f).SetEase(Ease.Linear);
+                }
+                else
+                {
+                    foreach (var item in allData)
+                    {
+                        item.rigidbody.AddForce(new Vector3(0,0,-30)*60,ForceMode.Impulse);
+                    }
+                    cam.DOLocalRotate(new Vector3(50, -90, -8), 1f).SetEase(Ease.Linear);
+                }
+                
+
+                yield return new WaitForSeconds(2f);
+            }
+            cam.DOLocalRotate(new Vector3(50, -90, 0), .5f).SetEase(Ease.Linear);
+        }
+        
         private SpawnPoints GetSpawnPoints(LayerOrders layerOrder)
         {
             switch (layerOrder)
