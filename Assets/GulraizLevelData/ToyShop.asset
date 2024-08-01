@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae3e69006a0c546399ac46c355a283c0, type: 3}
-  m_Name: LevelItemsDataGulraiz
+  m_Name: ToyShop
   m_EditorClassIdentifier: 
   data:
   - time: 75
@@ -32,25 +32,7 @@ MonoBehaviour:
     - item: {fileID: -754274895659646229, guid: d41e0eadcba873d44a573b81762592e8, type: 3}
       count: 1
       goal: 1
-    optionals:
-    - item: {fileID: 7686757748192654793, guid: 92e797412bde04042a43219205164050, type: 3}
-      count: 2
-      goal: 0
-    - item: {fileID: 2831574001496031924, guid: bbde004d04c9afa45aeaf9be1befa89f, type: 3}
-      count: 1
-      goal: 0
-    - item: {fileID: -3842112554770113858, guid: 05a519d4309828d4a8abf356a2db0283, type: 3}
-      count: 1
-      goal: 0
-    - item: {fileID: -426470381099746520, guid: c0bebc451e5b65a4a9461fd5b3af2f57, type: 3}
-      count: 1
-      goal: 0
-    - item: {fileID: -8577024442816815212, guid: 0871df726f388b641a95b9283ac995e3, type: 3}
-      count: 1
-      goal: 0
-    - item: {fileID: -1688065252070520240, guid: 1a1d715ba76832e46ac94e05efdfd0c3, type: 3}
-      count: 1
-      goal: 0
+    optionals: []
     orderData:
       Orders:
       - orderInfo: 25000000130000002d0000001a0000004b000000

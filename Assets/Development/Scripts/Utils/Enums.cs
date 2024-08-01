@@ -1,6 +1,6 @@
 namespace Packing.Utils
 {
-    public enum ItemType
+    public  enum ItemType
     {
         Airplane,
         AngryBird,
