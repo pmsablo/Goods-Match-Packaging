@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
   - time: 75
-    isBot: 1
+    isBot: 0
+    isFan: 0
     difficulty: 1
     goals:
     - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
@@ -37,7 +38,8 @@ MonoBehaviour:
       Orders:
       - orderInfo: 25000000130000002d0000001a0000004b000000
   - time: 120
-    isBot: 1
+    isBot: 0
+    isFan: 1
     difficulty: 1
     goals:
     - item: {fileID: -4697399843529917861, guid: f10b9f3830a1a4ce9b47a3af2d17f44f, type: 3}
@@ -92,6 +94,7 @@ MonoBehaviour:
       - orderInfo: 2c0000003c0000004a0000000d000000
   - time: 150
     isBot: 0
+    isFan: 0
     difficulty: 1
     goals:
     - item: {fileID: -4629385716582253528, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
@@ -161,6 +164,7 @@ MonoBehaviour:
       - orderInfo: 4d000000180000001b00000052000000
   - time: 150
     isBot: 1
+    isFan: 0
     difficulty: 1
     goals:
     - item: {fileID: -6894298377424559962, guid: 5dadb32ed5b44784b8451a21f309dbbb, type: 3}
@@ -237,6 +241,7 @@ MonoBehaviour:
       - orderInfo: 5b00000059000000710000007000000036000000
   - time: 200
     isBot: 1
+    isFan: 0
     difficulty: 1
     goals:
     - item: {fileID: -4428746078547385271, guid: 3dbbd41afdc474e70a7013f542e2126f, type: 3}
@@ -329,6 +334,7 @@ MonoBehaviour:
       - orderInfo: 300000003b00000073000000
   - time: 300
     isBot: 0
+    isFan: 0
     difficulty: 1
     goals:
     - item: {fileID: 2831574001496031924, guid: bbde004d04c9afa45aeaf9be1befa89f, type: 3}

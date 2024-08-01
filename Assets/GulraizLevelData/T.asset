@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae3e69006a0c546399ac46c355a283c0, type: 3}
-  m_Name: ToyShop
+  m_Name: T
   m_EditorClassIdentifier: 
   data:
   - time: 75
-    isBot: 1
+    isBot: 0
     difficulty: 1
     goals:
-    - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
+    - item: {fileID: 8007339387737803122, guid: f0466412bf8be89458acde0bcd79e17e, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -4330439359530463942, guid: 937bf26a5b3636f4c8479e5894d34134, type: 3}
+    - item: {fileID: 3894469296701306000, guid: 53613e2dd25c1894f93b42f043a7d25a, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: -7650661703957172829, guid: 466c65b1284580e45884060c8594f9ae, type: 3}
+    - item: {fileID: -4141441823844161257, guid: 62f30ed94ada7a444bab57faf015ed8b, type: 3}
       count: 1
       goal: 1
     - item: {fileID: -1688065252070520240, guid: 1a1d715ba76832e46ac94e05efdfd0c3, type: 3}

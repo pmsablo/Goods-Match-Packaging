@@ -12,6 +12,7 @@ namespace Packing.LevelGeneration
     { 
         [FoldoutGroup("LevelData")] public int time;
         [FoldoutGroup("LevelData")] public bool isBot;
+        [FoldoutGroup("LevelData")] public bool isFan;
        [FoldoutGroup("LevelData")]public LayerOrders difficulty;
        [FoldoutGroup("LevelData")] public List<ItemData> goals = new List<ItemData>();
        [FoldoutGroup("LevelData")] public List<ItemData> optionals = new List<ItemData>();

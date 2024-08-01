@@ -66,7 +66,7 @@ public class ItemController : MonoBehaviour
                 curPosition.x = Mathf.Clamp(curPosition.x, minX, maxX);
                 curPosition.x += t;
                 pickedItemRb.position =  Vector3.Lerp(pickedItemRb.position, curPosition, Time.fixedDeltaTime * 40);
-                currentVelocity = (curPosition - lastPosition) / Time.deltaTime;
+                currentVelocity = (curPosition - lastPosition) / Time.fixedDeltaTime;
                 lastPosition = curPosition;
             
         }
@@ -79,7 +79,6 @@ public class ItemController : MonoBehaviour
             isDragging = false;
            
         }
-        //if (Item != null || pickedItemRb != null) return;
         if(pickedItemRb)return;
         var ray = mainCamera.ScreenPointToRay(finger.ScreenPosition);
         RaycastHit hit;

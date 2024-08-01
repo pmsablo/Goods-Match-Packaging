@@ -21,6 +21,7 @@ namespace Packing.LevelGeneration
         [SerializeField] GameTimer _timer;
        [SerializeField] EarthQuake _earthQuake;
         [SerializeField] BotController _bot;
+        [SerializeField] GameObject _fan;
         private List<Item> _itemsList;
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
@@ -77,6 +78,10 @@ namespace Packing.LevelGeneration
             }
            _orderSystem.LoadLevel(currentUserdata.orderData);
            _earthQuake.LoadData(_itemsList);
+           if (currentUserdata.isFan)
+           {
+               _fan.SetActive(true);
+           }
             Invoke(nameof(OffCollider),4);
         }
 

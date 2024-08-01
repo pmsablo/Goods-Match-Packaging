@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -4330439359530463942}
   - component: {fileID: 6968640047003518330}
   - component: {fileID: 7770809056188598720}
+  - component: {fileID: -1869083881073983828}
   m_Layer: 3
   m_Name: Mustard Bottle
   m_TagString: Untagged
@@ -105,6 +106,8 @@ MonoBehaviour:
   type: 45
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &-4330439359530463942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,3 +169,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4973031241044469451, guid: d69379f3115ae0a4cbfe0a09fa2a60e4, type: 3}
+--- !u!65 &-1869083881073983828
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774218589608448319}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.340233, y: 4.954834, z: 2.3402343}
+  m_Center: {x: 0, y: 0, z: 0}

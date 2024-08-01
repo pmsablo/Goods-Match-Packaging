@@ -4,6 +4,7 @@ using DG.Tweening;
 using Packing.Gameplay;
 using Packing.LevelGeneration;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
 public class EarthQuake : MonoBehaviour
@@ -13,6 +14,8 @@ public class EarthQuake : MonoBehaviour
  
   [BoxGroup("Reference"),SerializeField]  float delay = 1;
   [BoxGroup("Reference"),SerializeField]  float force = 1500;
+  [BoxGroup("Reference"),SerializeField]  GameObject UI ;
+  [BoxGroup("Reference"),SerializeField]  TextMeshProUGUI countDownText ;
   
   public void LoadData(List<Item> data)
     {
@@ -31,6 +34,17 @@ public class EarthQuake : MonoBehaviour
 
     IEnumerator Earthquake()
     {
+        int counter = 4;
+        UI.SetActive(true);
+        while (counter>1)
+        {
+            counter--;
+            countDownText.transform.DOScale(1.4f, .4f).SetEase(Ease.Linear).SetLoops(2,LoopType.Yoyo);
+            countDownText.SetText(counter.ToString());
+            yield return new WaitForSeconds(1);
+        }
+        UI.SetActive(false);
+        yield return new WaitForSeconds(.2f);
         for (int i = 0; i < 10; i++)
         {
             if (i%2==0)

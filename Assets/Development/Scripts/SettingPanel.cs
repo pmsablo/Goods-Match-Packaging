@@ -26,6 +26,7 @@ public class SettingPanel : MonoBehaviour
         {
             SaveData.Instance.haptic = SaveData.Instance.haptic==0 ? 1 : 0;
             haptic.Change(SaveData.Instance.haptic==0);
+            
         }));
         sfx.button.onClick.AddListener((() =>
         {
