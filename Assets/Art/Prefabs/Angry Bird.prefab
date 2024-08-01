@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -8468740222412018858}
   - component: {fileID: -2206174919705443811}
   - component: {fileID: 3894469296701306000}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Angry Bird
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,6 +153,9 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 0}
   type: 1
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &3894469296701306000
 MonoBehaviour:
   m_ObjectHideFlags: 0
