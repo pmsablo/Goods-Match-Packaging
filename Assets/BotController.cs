@@ -145,7 +145,7 @@ public class BotController : MonoBehaviour
                                     StoreItem(goals[counter]);
 
                                     // Trigger the tutorial if it hasn't been triggered yet
-                                    if (!tutorialTriggered)
+                                    if (!tutorialTriggered && !_tutorialController.IsTutorial)
                                     {
                                         tutorialTriggered = true;
                                         _tutorialController.CheckLevelForSpecificTutorialActivation();
@@ -269,7 +269,7 @@ public class BotController : MonoBehaviour
                         start = true;
                         if (_tutorialController.IsTutorial)
                         {
-                            _tutorialController.StopTutorial();
+                            _tutorialController.StopRobotTutorial();
                         }
                     });
                 allTweens.Add(jumpTween);

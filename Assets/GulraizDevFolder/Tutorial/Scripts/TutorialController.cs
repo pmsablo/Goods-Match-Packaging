@@ -1,28 +1,55 @@
 using DG.Tweening;
+using Packing.Gameplay;
+using Packing.LevelGeneration;
 using Save_System;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Packing.Tutorial
 {
     public class TutorialController : MonoBehaviour
     {
-        [Header("Tutorial Refs")]
+        [Header("Tutorial Refs")] 
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private RectTransform _handIcon;
-        [SerializeField] private GameObject _screenOverlay;
-        [SerializeField] private GameObject _tutorialText;
 
-        [Header("Robot Ref")] 
+        [Header("Intro Refs")] 
+        [SerializeField] private GameObject _introScreenOverlay;
+        [SerializeField] private Button _introOverlayButton;
+        [SerializeField] private GameObject _introTutorialTexts;
+        [SerializeField] private SpawnController _spawnController;
+        [SerializeField] private RectTransform _cartonBoxTarget;
+
+        [Header("Robot Refs")] 
         [SerializeField] private BotController _robotGameObject;
+        [SerializeField] private GameObject _robotScreenOverlay;
+        [SerializeField] private GameObject _robotScreenTexts;
+
+        [Header("Magnet Refs")] 
         
         private Tweener _handAnimation;
-        private float _handAppearanceDelay = 1.1f;
+        private Tweener _handMoveAnimation;
+        private float _handAppearanceDelay = 0.15f;
         private int _handIconOffsetX = 110;
-        private int _handIconOffsetY = 15;
+        private int _handIconOffsetY = 20;
+        private int _handMovementOffset = 40;
+        private int _cartonBoxOffset = 50;
         private int _currentIndex;
-    
-        public bool IsTutorial { get; set; }
-        
+        private SelectableItem _currentTargetItem;
+
+        public bool IsTutorial { get; private set; }
+        public bool OnIntroScreenOverlay { get; set; }
+
+        private void OnEnable()
+        {
+            _introOverlayButton.onClick.AddListener(OnContinueIntroTutorial);
+        }
+
+        private void OnDisable()
+        {
+            _introOverlayButton.onClick.RemoveListener(OnContinueIntroTutorial);
+        }
+
         public void CheckLevelForSpecificTutorialActivation()
         {
             var currentLevel = SaveData.Instance.currentLevel;
@@ -43,21 +70,63 @@ namespace Packing.Tutorial
         private void StartIntroTutorial()
         {
             IsTutorial = true;
-            // further implementation here
+            _introScreenOverlay.gameObject.SetActive(true);
+            _introTutorialTexts.gameObject.SetActive(true);
+            OnIntroScreenOverlay = true;
         }
-    
+
+        private void OnContinueIntroTutorial()
+        {
+            OnIntroScreenOverlay = false;
+            _introScreenOverlay.gameObject.SetActive(false);
+            _introTutorialTexts.gameObject.SetActive(false);
+            ShowHandOnItem();
+        }
+
+        private void ShowHandOnItem()
+        {
+            _currentIndex = 0;
+            _currentTargetItem = FindNextItem(_currentIndex);
+            if (_currentTargetItem != null)
+            {
+                var item = _spawnController.GetGoalItem(_currentIndex);
+                MoveHand(item.transform, _cartonBoxTarget.transform);
+            }
+            else
+            {
+                StopIntroTutorial();
+                Debug.Log("Intro Tutorial Complete!");
+            }
+        }
+
+        private SelectableItem FindNextItem(int startIndex)
+        {
+            var currentGoalItems = _spawnController.GetCurrentGoalsList();
+            for (int index = startIndex; index < currentGoalItems.Count; index++)
+            {
+                var targetItem = currentGoalItems[startIndex];
+                if (currentGoalItems.Contains(targetItem))
+                {
+                    _currentIndex = index;
+                    return targetItem;
+                }
+            }
+
+            return null;
+        }
+
         private void StartRobotTutorial()
         {
             IsTutorial = true;
             if (_robotGameObject.ItemsEaten < 2)
             {
                 SetHand(_robotGameObject.gameObject.transform);
-                EnableScreenOverlay();
-                EnableTutorialText();
+                _robotScreenOverlay.gameObject.SetActive(true);
+                _robotScreenTexts.gameObject.SetActive(true);
             }
             else
             {
-                StopTutorial();
+                StopRobotTutorial();
                 Debug.Log("Robot Tutorial Complete!");
             }
         }
@@ -87,12 +156,34 @@ namespace Packing.Tutorial
                 .SetEase(Ease.InOutSine);
         }
 
-        public void StopTutorial()
+        private void MoveHand(Transform item, Transform cartonBox)
+        {
+            var itemScreenPosition = _mainCamera.WorldToScreenPoint(item.position);
+            itemScreenPosition.y -= _handMovementOffset;
+            itemScreenPosition.x += _handMovementOffset;
+            _handIcon.position = itemScreenPosition;
+            EnableHandIcon();
+            _handMoveAnimation?.Kill();
+            _handMoveAnimation = _handIcon
+                .DOMove(new Vector3(cartonBox.position.x + _cartonBoxOffset, cartonBox.position.y - _cartonBoxOffset), 1.85f)
+                .SetLoops(-1, LoopType.Restart)
+                .SetEase(Ease.InOutSine);
+        }
+
+        public void StopRobotTutorial()
         {
             IsTutorial = false;
             DisableHandIcon();
-            DisableScreenOverlay();
-            DisableTutorialText();
+            _robotScreenOverlay.gameObject.SetActive(false);
+            _robotScreenTexts.gameObject.SetActive(false);
+        }
+
+        public void StopIntroTutorial()
+        {
+            IsTutorial = false;
+            DisableHandIcon();
+            _introScreenOverlay.gameObject.SetActive(false);
+            _introTutorialTexts.gameObject.SetActive(false);
         }
 
         private void EnableHandIcon()
@@ -100,30 +191,52 @@ namespace Packing.Tutorial
             _handIcon.gameObject.SetActive(true);
         }
 
-        private void EnableScreenOverlay()
-        {
-            _screenOverlay.gameObject.SetActive(true);
-        }
-
-        private void EnableTutorialText()
-        {
-            _tutorialText.gameObject.SetActive(true);
-        }
-
         private void DisableHandIcon()
         {
             _handIcon.gameObject.SetActive(false);
         }
 
-        private void DisableScreenOverlay()
+        public void OnItemSelected(SelectableItem selectableItem)
         {
-            _screenOverlay.gameObject.SetActive(false);
+            if (selectableItem.type == _currentTargetItem.type)
+            {
+                DisableHandIcon();
+                _handMoveAnimation?.Kill();
+                _currentIndex++;
+                Invoke(nameof(ShowHandOnItem), _handAppearanceDelay);
+            }
+            else
+            {
+                _currentTargetItem = FindNextItem(_currentIndex);
+                if (_currentTargetItem)
+                {
+                    var item = _spawnController.GetGoalItem(_currentIndex);
+                    MoveHand(item.transform, _cartonBoxTarget.transform);
+                }
+                else
+                {
+                    _handMoveAnimation?.Kill();
+                    DisableHandIcon();
+                    Debug.Log("No more active items available!");
+                }
+            }
         }
-
-        private void DisableTutorialText()
+        
+        public void MoveHandToNextItem()
         {
-            _tutorialText.gameObject.SetActive(false);
+            _currentIndex++;
+            _currentTargetItem = FindNextItem(_currentIndex);
+            if (_currentTargetItem != null)
+            {
+                var item = _spawnController.GetGoalItem(_currentIndex);
+                MoveHand(item.transform, _cartonBoxTarget.transform);
+            }
+            else
+            {
+                _handMoveAnimation?.Kill();
+                DisableHandIcon();
+                Debug.Log("No more active items available!");
+            }
         }
     }
-
 }

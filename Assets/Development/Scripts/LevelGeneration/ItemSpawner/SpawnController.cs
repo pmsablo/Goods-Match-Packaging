@@ -13,21 +13,22 @@ namespace Packing.LevelGeneration
         [SerializeField] private LevelsData _levelsData;
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
-        [SerializeField] OrderSystem _orderSystem;
-        [SerializeField] GameObject colliders;
-        [SerializeField] TextMeshProUGUI _levelText;
-        [SerializeField] GameTimer _timer;
+        [SerializeField] private OrderSystem _orderSystem;
+        [SerializeField] private GameObject colliders;
+        [SerializeField] private TextMeshProUGUI _levelText;
+        [SerializeField] private GameTimer _timer;
        // [SerializeField] Moves _moves;
-        [SerializeField] BotController _bot;
-        private List<Item> _itemsList;
-        public List<Item> _goalItemsList;
+        [SerializeField] private BotController _bot;
+        private List<SelectableItem> _goalItems;
+        private List<Item> _goalItemsList;
+        
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
         
         private void Start()
         {
-           
-            _itemsList = new List<Item>();
+            _goalItems = new List<SelectableItem>();
+            _goalItemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
             if (SaveData.Instance.collectedData.Count>0)
@@ -69,10 +70,10 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
-            if (currentUserdata.isBot)
-            {
-                IgniteBot();
-            }
+            // if (currentUserdata.isBot)
+            // {
+            //     IgniteBot();
+            // }
             _orderSystem.LoadLevel(currentUserdata.orderData);
             Invoke(nameof(OffCollider),4);
         }
@@ -80,9 +81,8 @@ namespace Packing.LevelGeneration
         public void OffCollider()
         {
             colliders.SetActive(false);
-           
-           
         }
+        
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
             var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
@@ -91,10 +91,10 @@ namespace Packing.LevelGeneration
                 var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
                 itemObject.transform.SetParent(_itemsParent);
                 itemData.goal = isGoal;
-                _itemsList.Add(itemObject);
+                _goalItemsList.Add(itemObject);
                 if (isGoal)
                 {
-                    _goalItemsList.Add(itemObject);
+                    _goalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
                 }
             }
         }
@@ -123,9 +123,19 @@ namespace Packing.LevelGeneration
             }
         }
 
+        public List<SelectableItem> GetCurrentGoalsList()
+        {
+            return _goalItems;
+        }
+
+        public SelectableItem GetGoalItem(int index)
+        {
+            return _goalItems[index];
+        }
+
         public List<Item> GetAllItemsList()
         {
-            return _itemsList;
+            return _goalItemsList;
         }
     }
 }

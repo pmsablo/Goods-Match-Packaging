@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Development.Scripts;
 using DG.Tweening;
 using Packing.LevelGeneration;
+using Packing.Tutorial;
 using Packing.Utils;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -35,6 +36,9 @@ namespace Packing.Gameplay
         public bool LevelComplete;
         public IOrderHandler orderController;
         public BotController bot;
+        [SerializeField] private TutorialController _tutorialController;
+        private bool tutorialTriggered = false;
+        
         private void Awake()
         {
             Instance = this;
@@ -70,6 +74,11 @@ namespace Packing.Gameplay
             var foundItem = order.Find(type => type.ItemType == item.type);
             if (foundItem)
             {
+                if (!tutorialTriggered)
+                {
+                    tutorialTriggered = true;
+                    _tutorialController.StopIntroTutorial();
+                }
                 foundItem.MarkOrderComplete();
                 order.Remove(foundItem);
             }
@@ -77,12 +86,10 @@ namespace Packing.Gameplay
             {
                BoosterLogic(item);
             }
-
             if (order.Count is 0)
             {
                 GameStates.gameStates = State.Pause;
                 Invoke(nameof(OrderComplete), .5f);
-              
             }
         }
 
@@ -101,6 +108,7 @@ namespace Packing.Gameplay
                     break;
             }
         }
+        
         private void OrderComplete()
         {
             bot.ResetRobot();
@@ -136,8 +144,6 @@ namespace Packing.Gameplay
             smogParticle.SetActive(false);
             ResetBox();
         }
-
-       
 
         private async void ThrowItemsPhysics(SelectableItem item)
         {
@@ -213,7 +219,6 @@ namespace Packing.Gameplay
 
         private void PunchBox(float delay)
         {
-            
             _tween.Kill();
             _tween = transform.DOScale(new Vector3(1f, .6f, 1f), .075f).SetDelay(delay).SetEase(Ease.Linear)
                 .OnComplete((() =>
@@ -232,9 +237,6 @@ namespace Packing.Gameplay
             Animator.OrderReset();
             transform.position = startPos;
             orderController.CallOrder();
-       
         }
-
-        
     }
 }
