@@ -15,7 +15,7 @@ namespace Save_System
         public List<ItemType> currentRoomData=new();
         public List<ItemType> collectedData=new();
         private static SaveData _instance = null;
-
+        public bool firstTime;
         public int haptic;
         public int sfx;
         public int music;
@@ -55,6 +55,7 @@ namespace Save_System
             music = data.music;
             sfx = data.sfx;
             haptic = data.haptic;
+           firstTime = data.firstTime;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

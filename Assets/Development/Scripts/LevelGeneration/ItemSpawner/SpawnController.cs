@@ -25,7 +25,7 @@ namespace Packing.LevelGeneration
         private List<Item> _itemsList;
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
-        public ProgressionManager progressionManager;
+       
        
         private void Start()
         {
@@ -33,16 +33,17 @@ namespace Packing.LevelGeneration
             _itemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
-            if (SaveData.Instance.collectedData.Count>0)
-            {
-                progressionManager.gameObject.SetActive(true);
-                progressionManager.LoadOldLoadData(true);
-                UIController.Instance.LoadProgressionScene();
-            }
-            else
-            {
-                Play();
-            }
+            Play();
+            // if (SaveData.Instance.collectedData.Count>0)
+            // {
+            //     progressionManager.gameObject.SetActive(true);
+            //     progressionManager.LoadOldLoadData(true);
+            //     UIController.Instance.LoadProgressionScene();
+            // }
+            // else
+            // {
+            //     Play();
+            // }
         }
 
         [Button]

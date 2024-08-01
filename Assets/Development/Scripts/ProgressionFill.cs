@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Save_System;
 using UnityEngine;
 
 public class ProgressionFill : MonoBehaviour
@@ -12,6 +13,10 @@ public class ProgressionFill : MonoBehaviour
         _fill.fillAmount = MapValue(currentValue, 0, target, 0, 1);
         _currentText.text = $"{currentValue}";
         _targetText.text = $"{target-1}";
+        if (_fill.fillAmount is 0)
+        {
+            SaveData.Instance.currentLevel++;
+        }
     } 
     public void Progression_WithoutText(float currentValue,float target)
     {

@@ -6,6 +6,7 @@ using Development.Scripts;
 using DG.Tweening;
 using Packing.LevelGeneration;
 using Packing.Utils;
+using Save_System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -80,6 +81,10 @@ namespace Packing.Gameplay
 
             if (order.Count is 0)
             {
+                if (!SaveData.Instance.firstTime)
+                {
+                    SaveData.Instance.firstTime = true;
+                }
                 GameStates.gameStates = State.Pause;
                 Invoke(nameof(OrderComplete), .5f);
               
@@ -107,8 +112,6 @@ namespace Packing.Gameplay
             orderController.HideOrder();
             LevelComplete= orderController.VerifyOrder();
             Animator.OrderComplete();
-           // leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
-            //rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
         }
 
