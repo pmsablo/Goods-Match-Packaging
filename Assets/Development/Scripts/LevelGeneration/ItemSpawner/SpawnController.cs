@@ -19,15 +19,13 @@ namespace Packing.LevelGeneration
         [SerializeField] GameObject colliders;
         [SerializeField] TextMeshProUGUI _levelText;
         [SerializeField] GameTimer _timer;
-       // [SerializeField] Moves _moves;
+       [SerializeField] EarthQuake _earthQuake;
         [SerializeField] BotController _bot;
         private List<Item> _itemsList;
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public ProgressionManager progressionManager;
-        public List<SelectableItem> allData;
-        public Transform cam;
-        public float delay, force;
+       
         private void Start()
         {
            
@@ -78,16 +76,14 @@ namespace Packing.LevelGeneration
                 IgniteBot();
             }
            _orderSystem.LoadLevel(currentUserdata.orderData);
+           _earthQuake.LoadData(_itemsList);
             Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()
         {
             colliders.SetActive(false);
-            foreach (var VARIABLE in _itemsList)
-            {
-                allData.Add(VARIABLE.GetComponent<SelectableItem>());
-            }
+            
            
         }
         private void SpawnItem(ItemData itemData, bool isGoal)
@@ -114,46 +110,9 @@ namespace Packing.LevelGeneration
         [Button]
         public void IgniteBot()
         {
-           
             _bot.StartRobo(_goalItemsList);
         }
 
-        [Button]
-        public void MoveLeftAll()
-        {
-            StartCoroutine(Earthquake());
-        }
-
-        IEnumerator Earthquake()
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                if (i%2==0)
-                {
-                    foreach (var item in allData)
-                    {
-                        item.rigidbody.AddForce(new Vector3(0,0,30)*force,ForceMode.Force);
-                    }
-
-                    cam.DOLocalMoveZ(-1, 1f).SetEase(Ease.Linear).SetRelative();
-                  //  cam.DOLocalRotate(new Vector3(50, -90, 8), 1f).SetEase(Ease.Linear);
-                }
-                else
-                {
-                    foreach (var item in allData)
-                    {
-                        item.rigidbody.AddForce(new Vector3(0,0,-30)*force,ForceMode.Force);
-                    }
-                    cam.DOLocalMoveZ(1, 1f).SetEase(Ease.Linear).SetRelative();
-
-                   // cam.DOLocalRotate(new Vector3(50, -90, -8), 1f).SetEase(Ease.Linear);
-                }
-                
-
-                yield return new WaitForSeconds(delay);
-            }
-            cam.DOLocalRotate(new Vector3(50, -90, 0), .5f).SetEase(Ease.Linear);
-        }
         
         private SpawnPoints GetSpawnPoints(LayerOrders layerOrder)
         {
