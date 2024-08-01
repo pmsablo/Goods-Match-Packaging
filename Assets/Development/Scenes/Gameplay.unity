@@ -8556,6 +8556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0082993a3dae8479481c412193255125, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allData: []
   cam: {fileID: 516639171}
   delay: 1
   force: 1500
@@ -17867,7 +17868,7 @@ MonoBehaviour:
   colliders: {fileID: 3588975172601197725}
   _levelText: {fileID: 945903065}
   _timer: {fileID: 1445909940}
-  _earthQuake: {fileID: 0}
+  _earthQuake: {fileID: 494074297}
   _bot: {fileID: 5250220281192136765}
   _goalItemsList: []
   currentUserdata:
