@@ -12,13 +12,16 @@ namespace Packing.Tutorial
         [Header("Tutorial Refs")] 
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private RectTransform _handIcon;
-
+        [SerializeField] private RectTransform _cartonBoxTarget;
+        [SerializeField] private GameObject _screenOverlay;
+        [SerializeField] private RectTransform _overlayMask;
+        [SerializeField] private Button _overlayButton;
+        
         [Header("Intro Refs")] 
         [SerializeField] private GameObject _introScreenOverlay;
         [SerializeField] private Button _introOverlayButton;
         [SerializeField] private GameObject _introTutorialTexts;
         [SerializeField] private SpawnController _spawnController;
-        [SerializeField] private RectTransform _cartonBoxTarget;
 
         [Header("Robot Refs")] 
         [SerializeField] private BotController _robotGameObject;
@@ -26,6 +29,10 @@ namespace Packing.Tutorial
         [SerializeField] private GameObject _robotScreenTexts;
 
         [Header("Magnet Refs")] 
+        [SerializeField] private GameObject _magnetTutorialTexts;
+
+        [Header("Timer Refs")] 
+        [SerializeField] private GameObject _timerTutorialTexts;
         
         private Tweener _handAnimation;
         private Tweener _handMoveAnimation;
@@ -36,18 +43,26 @@ namespace Packing.Tutorial
         private int _cartonBoxOffset = 50;
         private int _currentIndex;
         private SelectableItem _currentTargetItem;
+        private SelectableItem _item;
 
-        public bool IsTutorial { get; private set; }
-        public bool OnIntroScreenOverlay { get; set; }
+        public bool IsIntroTutorial { get; private set; }
+        public bool IsRobotTutorial { get; private set; }
+        public bool IsMagnetTutorial { get; private set; }
+        public bool IsTimerTutorial { get; private set; }
+        public bool OnIntroScreenOverlay { get; private set; }
+        public bool OnMagnetScreenOverlay { get; private set; }
+        public bool OnTimerScreenOverlay { get; private set; }
 
         private void OnEnable()
         {
             _introOverlayButton.onClick.AddListener(OnContinueIntroTutorial);
+            _overlayButton.onClick.AddListener(OnContinueTutorial);
         }
 
         private void OnDisable()
         {
             _introOverlayButton.onClick.RemoveListener(OnContinueIntroTutorial);
+            _overlayButton.onClick.RemoveListener(OnContinueTutorial);
         }
 
         public void CheckLevelForSpecificTutorialActivation()
@@ -55,21 +70,26 @@ namespace Packing.Tutorial
             var currentLevel = SaveData.Instance.currentLevel;
             switch (currentLevel)
             {
-                case 0:
+                case 100:
                     Invoke(nameof(StartIntroTutorial), _handAppearanceDelay);
                     break;
-                case 1:
+                case 10:
                     Invoke(nameof(StartRobotTutorial), _handAppearanceDelay);
                     break;
-                case 2:
+                case 0:
                     Invoke(nameof(StartMagnetTutorial), _handAppearanceDelay);
+                    break;
+                case 1:
+                    Invoke(nameof(StartTimerTutorial), _handAppearanceDelay);
                     break;
             }
         }
 
+        #region Intro Tutorial
+        
         private void StartIntroTutorial()
         {
-            IsTutorial = true;
+            IsIntroTutorial = true;
             _introScreenOverlay.gameObject.SetActive(true);
             _introTutorialTexts.gameObject.SetActive(true);
             OnIntroScreenOverlay = true;
@@ -82,7 +102,22 @@ namespace Packing.Tutorial
             _introTutorialTexts.gameObject.SetActive(false);
             ShowHandOnItem();
         }
-
+        
+        private SelectableItem FindNextItem(int startIndex)
+        {
+            var currentGoalItems = _spawnController.GetCurrentGoalsList();
+            for (int index = startIndex; index < currentGoalItems.Count; index++)
+            {
+                var targetItem = currentGoalItems[startIndex];
+                if (currentGoalItems.Contains(targetItem))
+                {
+                    _currentIndex = index;
+                    return targetItem;
+                }
+            }
+            return null;
+        }
+        
         private void ShowHandOnItem()
         {
             _currentIndex = 0;
@@ -98,26 +133,22 @@ namespace Packing.Tutorial
                 Debug.Log("Intro Tutorial Complete!");
             }
         }
-
-        private SelectableItem FindNextItem(int startIndex)
+        
+        public void StopIntroTutorial()
         {
-            var currentGoalItems = _spawnController.GetCurrentGoalsList();
-            for (int index = startIndex; index < currentGoalItems.Count; index++)
-            {
-                var targetItem = currentGoalItems[startIndex];
-                if (currentGoalItems.Contains(targetItem))
-                {
-                    _currentIndex = index;
-                    return targetItem;
-                }
-            }
-
-            return null;
+            IsIntroTutorial = false;
+            DisableHandIcon();
+            _introScreenOverlay.gameObject.SetActive(false);
+            _introTutorialTexts.gameObject.SetActive(false);
         }
+
+        #endregion
+
+        #region Robot Tutorial
 
         private void StartRobotTutorial()
         {
-            IsTutorial = true;
+            IsRobotTutorial = true;
             if (_robotGameObject.ItemsEaten < 2)
             {
                 SetHand(_robotGameObject.gameObject.transform);
@@ -130,12 +161,106 @@ namespace Packing.Tutorial
                 Debug.Log("Robot Tutorial Complete!");
             }
         }
+        
+        public void StopRobotTutorial()
+        {
+            IsRobotTutorial = false;
+            DisableHandIcon();
+            _robotScreenOverlay.gameObject.SetActive(false);
+            _robotScreenTexts.gameObject.SetActive(false);
+        }
+
+        #endregion
+
+        #region Magnet Tutorial
 
         private void StartMagnetTutorial()
         {
-            IsTutorial = true;
-            // further implementation here
+            IsMagnetTutorial = true;
+            GetItemAndMoveMask();
+            OnMagnetScreenOverlay = true;
         }
+        
+        public void StopMagnetTutorial()
+        {
+            IsMagnetTutorial = false;
+            DisableHandIcon();
+            _screenOverlay.gameObject.SetActive(false);
+            _magnetTutorialTexts.gameObject.SetActive(false);
+        }
+
+        #endregion
+
+        #region Timer Tutorial
+
+        private void StartTimerTutorial()
+        {
+            IsTimerTutorial = true;
+            GetItemAndMoveMask();
+            OnTimerScreenOverlay = true;
+        }
+
+        private void StopTimerTutorial()
+        {
+            IsTimerTutorial = false;
+            DisableHandIcon();
+            _screenOverlay.gameObject.SetActive(false);
+            _timerTutorialTexts.gameObject.SetActive(false);
+        }
+
+        #endregion
+        
+        private void GetItemAndMoveMask()
+        {
+            var optionalItemsList = _spawnController.GetCurrentOptionalsList();
+            _item = optionalItemsList[0];
+            var itemScreenPosition = _mainCamera.WorldToScreenPoint(_item.gameObject.transform.position);
+            _overlayMask.position = itemScreenPosition;
+            _screenOverlay.gameObject.SetActive(true);
+            if (IsMagnetTutorial)
+            {
+                _magnetTutorialTexts.gameObject.SetActive(true);
+            } 
+            else if (IsTimerTutorial)
+            {
+                _timerTutorialTexts.gameObject.SetActive(true);
+            }
+        }
+        
+        private void OnContinueTutorial()
+        {
+            if (IsMagnetTutorial)
+            {
+                OnMagnetScreenOverlay = false;
+                
+            } 
+            else if (IsTimerTutorial)
+            {
+                OnTimerScreenOverlay = false;
+            }
+            _screenOverlay.gameObject.SetActive(false);
+            _magnetTutorialTexts.gameObject.SetActive(false);
+            _currentTargetItem = _item;
+            if (_currentTargetItem != null)
+            {
+                MoveHand(_item.gameObject.transform, _cartonBoxTarget.transform);
+            }
+            else
+            {
+                if (IsMagnetTutorial)
+                {
+                    StopMagnetTutorial();
+                    Debug.Log("Magnet Tutorial Complete!");
+                }
+                else if (IsTimerTutorial)
+                {
+                    StopTimerTutorial();
+                    Debug.Log("Timer Tutorial Complete!");
+                }
+            }
+        }
+
+        #region Hand Icon
 
         private void SetHand(Transform cellTransform)
         {
@@ -165,25 +290,9 @@ namespace Packing.Tutorial
             EnableHandIcon();
             _handMoveAnimation?.Kill();
             _handMoveAnimation = _handIcon
-                .DOMove(new Vector3(cartonBox.position.x + _cartonBoxOffset, cartonBox.position.y - _cartonBoxOffset), 1.85f)
+                .DOMove(new Vector3(cartonBox.position.x + _cartonBoxOffset, cartonBox.position.y - _cartonBoxOffset), 1.9f)
                 .SetLoops(-1, LoopType.Restart)
                 .SetEase(Ease.InOutSine);
-        }
-
-        public void StopRobotTutorial()
-        {
-            IsTutorial = false;
-            DisableHandIcon();
-            _robotScreenOverlay.gameObject.SetActive(false);
-            _robotScreenTexts.gameObject.SetActive(false);
-        }
-
-        public void StopIntroTutorial()
-        {
-            IsTutorial = false;
-            DisableHandIcon();
-            _introScreenOverlay.gameObject.SetActive(false);
-            _introTutorialTexts.gameObject.SetActive(false);
         }
 
         private void EnableHandIcon()
@@ -196,14 +305,24 @@ namespace Packing.Tutorial
             _handIcon.gameObject.SetActive(false);
         }
 
+        #endregion
+
+        #region Item Selection
+
         public void OnItemSelected(SelectableItem selectableItem)
         {
-            if (selectableItem.type == _currentTargetItem.type)
+            if (!selectableItem) return;
+            if (selectableItem.type == _currentTargetItem.type && !OnIntroScreenOverlay && (IsIntroTutorial || IsRobotTutorial))
             {
                 DisableHandIcon();
                 _handMoveAnimation?.Kill();
                 _currentIndex++;
                 Invoke(nameof(ShowHandOnItem), _handAppearanceDelay);
+            } 
+            else if (selectableItem.type == _currentTargetItem.type && !OnMagnetScreenOverlay && !OnTimerScreenOverlay && (IsMagnetTutorial || IsTimerTutorial))
+            {
+                DisableHandIcon();
+                _handMoveAnimation?.Kill();
             }
             else
             {
@@ -238,5 +357,8 @@ namespace Packing.Tutorial
                 Debug.Log("No more active items available!");
             }
         }
+
+        #endregion
+        
     }
 }

@@ -74,7 +74,7 @@ namespace Packing.Gameplay
             var foundItem = order.Find(type => type.ItemType == item.type);
             if (foundItem)
             {
-                if (!tutorialTriggered)
+                if (!tutorialTriggered && _tutorialController.IsIntroTutorial)
                 {
                     tutorialTriggered = true;
                     _tutorialController.StopIntroTutorial();
@@ -84,7 +84,7 @@ namespace Packing.Gameplay
             }
             else
             {
-               BoosterLogic(item);
+                BoosterLogic(item);
             }
             if (order.Count is 0)
             {
@@ -98,6 +98,10 @@ namespace Packing.Gameplay
             switch (item.booster)
             {
                 case Boosters.Magnet:
+                    if (!_tutorialController.OnMagnetScreenOverlay)
+                    {
+                        _tutorialController.StopMagnetTutorial();
+                    }
                     item.gameObject.SetActive(false);
                     EventSystem.Magnet();
                     break;

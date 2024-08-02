@@ -120,7 +120,7 @@ namespace Packing.Gameplay
                 _orderCards[i].gameObject.SetActive(true);
                 yield return new WaitForSeconds(.05f);
             }
-            if (!tutorialTriggered && !_tutorialController.IsTutorial)
+            if (!tutorialTriggered && !_tutorialController.IsIntroTutorial)
             {
                 tutorialTriggered = true;
                 _tutorialController.CheckLevelForSpecificTutorialActivation();

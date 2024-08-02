@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
   - time: 80
-    isBot: 1
+    isBot: 0
     difficulty: 1
     goals:
     - item: {fileID: 1147709927825424020, guid: 6d8553848a33a5e4fbd33512c531f996, type: 3}
@@ -32,7 +32,10 @@ MonoBehaviour:
     - item: {fileID: -754274895659646229, guid: d41e0eadcba873d44a573b81762592e8, type: 3}
       count: 1
       goal: 1
-    optionals: []
+    optionals:
+    - item: {fileID: -7478894419552846118, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
+      count: 1
+      goal: 0
     orderData:
       Orders:
       - orderInfo: 25000000130000002d0000001a0000004b000000

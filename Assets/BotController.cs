@@ -63,7 +63,7 @@ public class BotController : MonoBehaviour
 
     private void Update()
     {
-        if (start && !_tutorialController.IsTutorial)
+        if (start && !_tutorialController.IsRobotTutorial)
         {
             CheckGoalIfLessThenLimit();
 
@@ -145,7 +145,7 @@ public class BotController : MonoBehaviour
                                     StoreItem(goals[counter]);
 
                                     // Trigger the tutorial if it hasn't been triggered yet
-                                    if (!tutorialTriggered && !_tutorialController.IsTutorial)
+                                    if (!tutorialTriggered && !_tutorialController.IsRobotTutorial)
                                     {
                                         tutorialTriggered = true;
                                         _tutorialController.CheckLevelForSpecificTutorialActivation();
@@ -267,7 +267,7 @@ public class BotController : MonoBehaviour
                         if (counter < 0) counter = 0;
                         if (itemsEaten < 0) itemsEaten = 0;
                         start = true;
-                        if (_tutorialController.IsTutorial)
+                        if (_tutorialController.IsRobotTutorial)
                         {
                             _tutorialController.StopRobotTutorial();
                         }

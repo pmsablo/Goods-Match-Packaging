@@ -74,7 +74,7 @@ public class ItemController : MonoBehaviour
 
     private void OnFingerDown(LeanFinger finger)
     {
-        if (tutorialController.OnIntroScreenOverlay) return;
+        if (tutorialController.OnIntroScreenOverlay || tutorialController.OnMagnetScreenOverlay || tutorialController.OnTimerScreenOverlay) return;
         if (GameStates.gameStates != State.Play) return;
         {
             isDragging = false;
@@ -88,7 +88,10 @@ public class ItemController : MonoBehaviour
             if (hit.collider.TryGetComponent(out SelectableItem item))
             {
                 if (item.notAvailable) return;
-                if (tutorialController.IsTutorial && !tutorialController.OnIntroScreenOverlay)
+                if ((tutorialController.IsIntroTutorial || tutorialController.IsMagnetTutorial || tutorialController.IsTimerTutorial) 
+                    && !tutorialController.OnIntroScreenOverlay 
+                    && !tutorialController.OnMagnetScreenOverlay
+                    && !tutorialController.OnTimerScreenOverlay)
                 {
                     // tutorialController.MoveHandToNextItem();
                     tutorialController.OnItemSelected(item);
@@ -129,7 +132,7 @@ public class ItemController : MonoBehaviour
         pickedItemRb.AddForce(throwForce, ForceMode.Impulse);
         pickedItemRb = null;
         Item = null;
-        // if (!itemThrown && tutorialController.IsTutorial) 
+        // if (!itemThrown && tutorialController.IsIntroTutorial) 
         // {
         //     tutorialController.MoveHandToNextItem();
         // }

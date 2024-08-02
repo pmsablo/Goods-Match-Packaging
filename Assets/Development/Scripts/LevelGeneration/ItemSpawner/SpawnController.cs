@@ -20,6 +20,7 @@ namespace Packing.LevelGeneration
        // [SerializeField] Moves _moves;
         [SerializeField] private BotController _bot;
         private List<SelectableItem> _goalItems;
+        private List<SelectableItem> _optionalItems;
         private List<Item> _goalItemsList;
         
         public UserLevelData currentUserdata;
@@ -28,6 +29,7 @@ namespace Packing.LevelGeneration
         private void Start()
         {
             _goalItems = new List<SelectableItem>();
+            _optionalItems = new List<SelectableItem>();
             _goalItemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
@@ -70,10 +72,10 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
-            // if (currentUserdata.isBot)
-            // {
-            //     IgniteBot();
-            // }
+            if (currentUserdata.isBot)
+            {
+                IgniteBot();
+            }
             _orderSystem.LoadLevel(currentUserdata.orderData);
             Invoke(nameof(OffCollider),4);
         }
@@ -96,13 +98,16 @@ namespace Packing.LevelGeneration
                 {
                     _goalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
                 }
+                else
+                {
+                    _optionalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
+                }
             }
         }
 
         [Button]
         public void IgniteBot()
         {
-           
             _bot.StartRobot(_goalItemsList);
         }
 
@@ -126,6 +131,11 @@ namespace Packing.LevelGeneration
         public List<SelectableItem> GetCurrentGoalsList()
         {
             return _goalItems;
+        }
+
+        public List<SelectableItem> GetCurrentOptionalsList()
+        {
+            return _optionalItems;
         }
 
         public SelectableItem GetGoalItem(int index)
