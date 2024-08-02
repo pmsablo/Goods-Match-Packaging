@@ -111,7 +111,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &-1789781144286104423
@@ -132,6 +132,8 @@ MonoBehaviour:
   type: 91
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &-4883940922774817913
 MonoBehaviour:
   m_ObjectHideFlags: 0

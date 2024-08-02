@@ -9,66 +9,83 @@ using UnityEngine.UI;
 
 public class LevelProgression : MonoBehaviour
 {
-    public List<ProgressionElement> roomItems;
-    public List<ItemType> collectedItems;
-    public float scaleDelay = .1f;
-    public float moveSpeed = .3f;
-    public bool dataFinish;
-    Vector3 pos;
-    public Transform spwanPoint;
+    [BoxGroup("References"), SerializeField] List<ProgressionElement> roomItems;
+    [BoxGroup("References"), SerializeField] List<ItemType> collectedItems;
+    [BoxGroup("References"), SerializeField] SupportingItemsData _supportingItemsData;
+    [BoxGroup("References"), SerializeField] Transform spwanPoint;
     [BoxGroup("References"), SerializeField] ProgressionButton button;
-    public Material whiteMaterial;
-    public float _buttonExecutionDelay = 0.25f;
-    [BoxGroup("References"), SerializeField]   ProgressionFill _fill;
-    [BoxGroup("References"), SerializeField]   ProgressionFill _mainfill;
-    public bool isButtonHeld = false;
-    public float timer = 0f;
-    public int counter;
-    public int target;
-    public int maintarget;
-    public int buttonCount;
-    public SupportingItemsData _supportingItemsData;
-    ProgressionElement currentThrownItem;
-    public Walls leftWall;
-    
-    private void Start()
+    [BoxGroup("References"), SerializeField] Material whiteMaterial;
+    [BoxGroup("References"), SerializeField] ProgressionFill _fill;
+    [BoxGroup("References"), SerializeField] ProgressionFill _mainfill;
+    [BoxGroup("References/Values"), SerializeField] float scaleDelay = .1f;
+    [BoxGroup("References/Values"), SerializeField] float moveSpeed = .3f;
+    [BoxGroup("References/Values"), SerializeField] bool dataFinish;
+    [BoxGroup("References/Values"), SerializeField] float _buttonExecutionDelay = 0.25f;
+    [BoxGroup("References/Values"), SerializeField] float timer = 0f;
+    [BoxGroup("References/Values"), SerializeField] int id;
+     int _buttonCount;
+     Vector3 pos;
+     ProgressionElement currentThrownItem;
+     bool isButtonHeld = false;
+     int _mainTarget;
+     int _counter;
+     int _target;
+    void Start()
     {
         Init();
     }
 
-    private void Init()
+    public void Init()
     {
-        button.progression = this;
-        var room = SaveData.Instance.currentRoomData;
-        collectedItems = SaveData.Instance.collectedData;
-        maintarget = roomItems.Count;
-        if (room.Count > 0)
+        if (id==SaveData.Instance.currentProgressionLevel)
         {
-            foreach (var data in room)
+            button.progression = this;
+            var room = SaveData.Instance.currentRoomData;
+            collectedItems = SaveData.Instance.collectedData;
+            _mainTarget = roomItems.Count;
+            if (room.Count > 0)
             {
-                var item = roomItems.Find(item => item.type == data);
-                roomItems.Remove(item);
-                item.renderer.material = item.orignalMaterial;
-                item.OnSelection();
+                foreach (var data in room)
+                {
+                    var item = roomItems.Find(item => item.type == data);
+                    roomItems.Remove(item);
+                    item.renderer.material = item.orignalMaterial;
+                    item.OnSelection();
+                
+                }
+            }
+            _counter = 0;
+            _target = collectedItems.Count;
+            _buttonCount = collectedItems.Count;
+            _fill.Progression_WithoutText(_counter,_target);
+            _fill.ButtonText(_buttonCount);
+            _mainfill.Progression(room.Count,_mainTarget);
+            SaveData.Instance.collectedData = collectedItems;
+            SaveSystem.SaveProgress();
+            if (collectedItems.Count is 0)
+            {
+                ProgressionCanvas.Instance.LoadMainPanel();
+            }
+            else
+            {
+                ProgressionCanvas.Instance.LoadProgressionPanel();
+            }
+        }
+        else if (id > SaveData.Instance.currentProgressionLevel)
+        {
+            foreach (var data in roomItems)
+            {
+               
+                data.renderer.material = data.orignalMaterial;
+                data.OnSelection();
                 
             }
         }
-        counter = 0;
-        target = collectedItems.Count;
-        buttonCount = collectedItems.Count;
-        _fill.Progression_WithoutText(counter,target);
-        _fill.ButtonText(buttonCount);
-        _mainfill.Progression(room.Count,maintarget);
-        SaveData.Instance.collectedData = collectedItems;
-        SaveSystem.SaveProgress();
-        if (collectedItems.Count is 0)
-        {
-            ProgressionCanvas.Instance.LoadMainPanel();
-        }
         else
         {
-            ProgressionCanvas.Instance.LoadProgressionPanel();
+            print("Lock");
         }
+       
     }
    
     private void Update()
@@ -123,11 +140,11 @@ public class LevelProgression : MonoBehaviour
         collectedItems.RemoveAt(0);
       
         SaveData.Instance.collectedData=collectedItems;
-        counter++;
-        buttonCount--;
-        _fill.Progression_WithoutText(counter,target);
-        _fill.ButtonText(buttonCount);
-        _mainfill.Progression( SaveData.Instance.currentRoomData.Count,maintarget);
+        _counter++;
+        _buttonCount--;
+        _fill.Progression_WithoutText(_counter,_target);
+        _fill.ButtonText(_buttonCount);
+        _mainfill.Progression( SaveData.Instance.currentRoomData.Count,_mainTarget);
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
@@ -225,12 +242,4 @@ public class SupportingItemsData
         public Material updatedSupportingItemMaterial;
         public List<ItemType> roomItemsList;
     }
-}
-
-[Serializable]
-public class Walls
-{
-    public Renderer WallRenderer;
-    public Material wallMat;
-    public List<ItemType> need;
 }

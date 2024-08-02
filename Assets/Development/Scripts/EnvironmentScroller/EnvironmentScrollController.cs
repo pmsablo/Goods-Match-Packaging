@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using Save_System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,8 @@ namespace Packing.UI.WorldScroller
         [SerializeField] private Button _leftButton;
         [SerializeField] private Button _rightButton;
         [SerializeField] private float _movementTime;
-
+        // public List<string> enviormentName;
+        // public TextMeshProUGUI enviormentNameText;
         private bool _isScrolling = false;
         private int _currentIndex = 0;
         private int _tempMaterialIndex = 0;
@@ -23,6 +25,8 @@ namespace Packing.UI.WorldScroller
         private void Start()
         {
             UpdateButtonStates();
+            
+            ScrollToObject(SaveData.Instance.currentProgressionLevel,_movementTime); //SaveData.Instance.currentLevel;
         }
 
         private void OnEnable()
@@ -49,6 +53,33 @@ namespace Packing.UI.WorldScroller
         private void ScrollRight()
         {
             ScrollObjects(1, _movementTime);
+        }
+        private void ScrollToObject(int targetIndex, float delay)
+        {
+            if (_isScrolling) return;
+
+            if (targetIndex < 0 || targetIndex >= _objectsToScroll.Count) return;
+
+            // Calculate the direction and number of steps
+            int direction = targetIndex > _currentIndex ? 1 : -1;
+            int steps = Mathf.Abs(targetIndex - _currentIndex);
+           
+            // Update the temporary material index based on direction and steps
+            _tempMaterialIndex += direction * steps;
+            _tempMaterialIndex = Mathf.Clamp(_tempMaterialIndex, 0, backgroundMaterials.Count - 1); // Ensure it's within bounds
+            backgroundImage.material = backgroundMaterials[_tempMaterialIndex];
+
+            // Set the new current index
+            _currentIndex = targetIndex;
+            _isScrolling = true;
+            UpdateButtonStates();
+
+            // Scroll all objects
+            for (var index = 0; index < _objectsToScroll.Count; index++)
+            {
+                var targetPosition = _objectsToScroll[index].transform.position + Vector3.left * direction * _scrollDistance * steps;
+                _objectsToScroll[index].transform.DOMove(targetPosition, delay).OnComplete(OnScrollComplete).SetEase(Ease.InOutSine);
+            }
         }
 
         private void ScrollObjects(int direction, float delay)

@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 4158647048559276000}
   - component: {fileID: -54404555390648235}
   - component: {fileID: 5926362973112456758}
+  - component: {fileID: 5201890222233676654}
+  - component: {fileID: -8849490387211837038}
   m_Layer: 3
   m_Name: Lego Block
   m_TagString: Untagged
@@ -99,8 +101,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!64 &5926362973112456758
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -123,3 +129,42 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7828227931587619263, guid: 4873b1ff8b87bb0448efe1a5dcb6219c, type: 3}
+--- !u!54 &5201890222233676654
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2501335099622395445}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &-8849490387211837038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2501335099622395445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

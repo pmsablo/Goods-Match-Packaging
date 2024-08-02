@@ -28,9 +28,9 @@ public class GameTimer : MonoBehaviour
 
     private void Update()
     {
-        var isTutorialRunning = !_tutorialController.IsIntroTutorial || !_tutorialController.IsMagnetTutorial ||
-                         !_tutorialController.IsRobotTutorial || !_tutorialController.IsTimerTutorial;
-        if (isTimerRunning && isTutorialRunning)
+        if (GameStates.gameStates != State.Play)return;
+       
+        if (isTimerRunning)
         {
             if (timeRemaining > 0)
             {
@@ -84,6 +84,7 @@ public class GameTimer : MonoBehaviour
     {
         isTimerRunning = false;
         GameStates.gameStates = State.Pause;
+        timerText.text = string.Format("{0:00}:{1:00}", 0, 0);
         UIController.Instance.GameFail();
         // levelFailPanel.SetActive(true); // Show level fail panel
         // Add any additional logic for level fail here

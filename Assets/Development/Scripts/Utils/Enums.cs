@@ -1,6 +1,6 @@
 namespace Packing.Utils
 {
-    public enum ItemType
+    public  enum ItemType
     {
         Airplane,
         AngryBird,
@@ -125,7 +125,14 @@ namespace Packing.Utils
         Shelf2,
        Ground,
        SkyBluePaint,
-       Wall
+       Wall,
+       Clock,
+       LetterT,
+       LetterO,
+       LetterY,
+       LetterS,
+       LetterH,
+       LetterP,
     }
     
     public enum LayerOrders
@@ -149,6 +156,7 @@ namespace Packing.Utils
     {
         None,
         Magnet,
-        Fan
+        Hint,
+        Time
     }
 }

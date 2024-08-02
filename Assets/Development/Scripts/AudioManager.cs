@@ -96,4 +96,19 @@ public class AudioManager : MonoBehaviour
     {
         Source.PlayOneShot(Clips[index],volunme);
     }
+
+    void OnDisable()
+    {
+      SaveSystem.SaveProgress();  
+    }
+
+    void OnApplicationQuit()
+    {
+        SaveSystem.SaveProgress();  
+    }
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        SaveSystem.SaveProgress();  
+    }
 }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9155882298987721936}
   - component: {fileID: -754274895659646229}
   - component: {fileID: 6949689968523881321}
-  - component: {fileID: 2804604632562493256}
+  - component: {fileID: 1311688544396594838}
   m_Layer: 3
   m_Name: Blue Cup
   m_TagString: Untagged
@@ -30,13 +30,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8713903193903840752}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09121085, y: -0.09033815, z: 0.00830886, w: 0.9916908}
-  m_LocalPosition: {x: -9.579696, y: 19.031538, z: -23.97055}
+  m_LocalRotation: {x: 0.0027817264, y: -0.0907191, z: 0.00025339943, w: 0.9958726}
+  m_LocalPosition: {x: -9.49, y: 19.38, z: -23.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 10.51, y: -10.41, z: 0}
+  m_LocalEulerAnglesHint: {x: 0.32, y: -10.41, z: 0}
 --- !u!33 &4902744271972002031
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -105,6 +105,8 @@ MonoBehaviour:
   type: 19
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &-754274895659646229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,8 +146,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!64 &2804604632562493256
-MeshCollider:
+--- !u!65 &1311688544396594838
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,7 +164,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4473261912763739324, guid: 59f673cbe4796c841a2697af15c5cfd3, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 4.439254, y: 3.2776444, z: 3.4703367}
+  m_Center: {x: -0.51563215, y: 0.0000009535938, z: 0.000001904768}

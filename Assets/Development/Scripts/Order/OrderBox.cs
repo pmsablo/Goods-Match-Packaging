@@ -7,6 +7,7 @@ using DG.Tweening;
 using Packing.LevelGeneration;
 using Packing.Tutorial;
 using Packing.Utils;
+using Save_System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -14,6 +15,7 @@ namespace Packing.Gameplay
 {
     public class OrderBox : MonoBehaviour
     {
+        
         public List<OrderItem> order;
         public float throwForce = 10f;
         public float angle = 45f;
@@ -36,6 +38,7 @@ namespace Packing.Gameplay
         public bool LevelComplete;
         public IOrderHandler orderController;
         public BotController bot;
+        public List<Collider> colliders;
         [SerializeField] private TutorialController _tutorialController;
         private bool tutorialTriggered = false;
         
@@ -88,6 +91,11 @@ namespace Packing.Gameplay
             }
             if (order.Count is 0)
             {
+                if (!SaveData.Instance.firstTime)
+                {
+                    SaveData.Instance.firstTime = true;
+                }
+                EventSystem.OnStopMagnet();
                 GameStates.gameStates = State.Pause;
                 Invoke(nameof(OrderComplete), .5f);
             }
@@ -105,7 +113,11 @@ namespace Packing.Gameplay
                     item.gameObject.SetActive(false);
                     EventSystem.Magnet();
                     break;
-                case Boosters.Fan:
+                case Boosters.Time:
+                    item.gameObject.SetActive(false);
+                    EventSystem.OnTime();
+                    break;
+                case Boosters.Hint:
                     break;
                 case Boosters.None:
                     StartCoroutine(ThrowItems(item));
@@ -115,12 +127,12 @@ namespace Packing.Gameplay
         
         private void OrderComplete()
         {
+            foreach (var collider in colliders)collider.enabled=false;
+            
             bot.ResetRobot();
             orderController.HideOrder();
             LevelComplete= orderController.VerifyOrder();
             Animator.OrderComplete();
-           // leftSide.DOLocalRotate(new Vector3(40, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
-            //rightSide.DOLocalRotate(new Vector3(30, 0, 0), .3f).SetRelative().SetEase(Ease.Linear);
             StartCoroutine(MoveLeft());
         }
 
@@ -234,10 +246,7 @@ namespace Packing.Gameplay
 
         private void ResetBox()
         {
-            var leftRot = leftSide.localRotation;
-            var rightRot = rightSide.localRotation;
-          //  leftSide.DOLocalRotate(new Vector3(-140, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-            //rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+            foreach (var collider in colliders)collider.enabled=true;
             Animator.OrderReset();
             transform.position = startPos;
             orderController.CallOrder();

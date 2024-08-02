@@ -105,6 +105,8 @@ MonoBehaviour:
   type: 70
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!54 &6786257264338155098
 Rigidbody:
   m_ObjectHideFlags: 0

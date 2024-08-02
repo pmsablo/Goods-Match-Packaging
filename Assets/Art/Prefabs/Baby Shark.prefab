@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8973226843095223800}
   - component: {fileID: -708468967069727266}
   - component: {fileID: 8729490038041092204}
+  - component: {fileID: 7943330524923711880}
   m_Layer: 3
   m_Name: Baby Shark
   m_TagString: Untagged
@@ -103,6 +104,9 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 0}
   type: 4
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!64 &-708468967069727266
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -152,3 +156,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7943330524923711880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7111137573383204355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

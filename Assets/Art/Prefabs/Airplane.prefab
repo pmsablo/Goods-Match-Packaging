@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3135337162855696504}
   - component: {fileID: 8105076757928561603}
   - component: {fileID: 8007339387737803122}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Airplane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,6 +153,9 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 0}
   type: 0
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &8007339387737803122
 MonoBehaviour:
   m_ObjectHideFlags: 0

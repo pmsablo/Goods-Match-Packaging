@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using DG.Tweening;
 using Packing.Gameplay;
 using Packing.Utils;
 using Save_System;
@@ -10,39 +12,38 @@ namespace Packing.LevelGeneration
 {
     public class SpawnController : MonoBehaviour
     {
-        [SerializeField] private LevelsData _levelsData;
+        [SerializeField] private List<LevelsData> _levels;
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
-        [SerializeField] private OrderSystem _orderSystem;
-        [SerializeField] private GameObject colliders;
-        [SerializeField] private TextMeshProUGUI _levelText;
-        [SerializeField] private GameTimer _timer;
-       // [SerializeField] Moves _moves;
-        [SerializeField] private BotController _bot;
-        private List<SelectableItem> _goalItems;
-        private List<SelectableItem> _optionalItems;
-        private List<Item> _goalItemsList;
-        
+        [SerializeField] OrderSystem _orderSystem;
+        [SerializeField] GameObject colliders;
+        [SerializeField] TextMeshProUGUI _levelText;
+        [SerializeField] GameTimer _timer;
+        [SerializeField] EarthQuake _earthQuake;
+        [SerializeField] BotController _bot;
+        [SerializeField] GameObject _fan;
+        private List<Item> _itemsList;
+        public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
-        public ProgressionManager progressionManager;
-        
+        public List<SelectableItem> boosters;
+        LevelsData _levelsData;
         private void Start()
         {
-            _goalItems = new List<SelectableItem>();
-            _optionalItems = new List<SelectableItem>();
-            _goalItemsList = new List<Item>();
+            _levelsData = _levels[SaveData.Instance.currentProgressionLevel];
+            _itemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
-            if (SaveData.Instance.collectedData.Count>0)
-            {
-                progressionManager.gameObject.SetActive(true);
-                progressionManager.LoadOldLoadData(true);
-                UIController.Instance.LoadProgressionScene();
-            }
-            else
-            {
-                Play();
-            }
+            Play();
+            // if (SaveData.Instance.collectedData.Count>0)
+            // {
+            //     progressionManager.gameObject.SetActive(true);
+            //     progressionManager.LoadOldLoadData(true);
+            //     UIController.Instance.LoadProgressionScene();
+            // }
+            // else
+            // {
+            //     Play();
+            // }
         }
 
         [Button]
@@ -72,45 +73,87 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
+            SpawnBoosterItem();
             if (currentUserdata.isBot)
             {
                 IgniteBot();
             }
             _orderSystem.LoadLevel(currentUserdata.orderData);
+           if (currentUserdata.isEarthquake)
+           {
+               _earthQuake.LoadData(_itemsList);
+           }
+           if (currentUserdata.isFan)
+           {
+               _fan.SetActive(true);
+           }
             Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()
         {
             colliders.SetActive(false);
+            
+           
         }
         
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
-            var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
-            for (int index = 0; index < itemData.count; index++)
+           // foreach (var layer in itemData.layers)
             {
-                var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
-                itemObject.transform.SetParent(_itemsParent);
-                itemData.goal = isGoal;
-                _goalItemsList.Add(itemObject);
-                if (isGoal)
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+                for (int index = 0; index < itemData.count; index++)
                 {
-                    _goalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
+                    var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                    itemObject.transform.SetParent(_itemsParent);
+                    itemData.goal = isGoal;
+                    _itemsList.Add(itemObject);
+                    if (isGoal)
+                    {
+                        _goalItemsList.Add(itemObject);
+                    }
                 }
-                else
-                {
-                    _optionalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
-                }
+
+               
             }
+        } 
+        private void SpawnBoosterItem()
+        {
+            if (SaveData.Instance.isMagnet>0)
+            {
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+                for (int index = 0; index <  SaveData.Instance.isMagnet; index++)
+                {
+                    var itemObject = Instantiate(_levelsData.magnetBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                    itemObject.transform.SetParent(_itemsParent);
+                    boosters.Add(itemObject);
+                    SaveData.Instance.isMagnet --;
+                }
+               
+            }
+            if (SaveData.Instance.isTime>0)
+            {
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+                for (int index = 0; index < SaveData.Instance.isTime; index++)
+                {
+                    var itemObject = Instantiate(_levelsData.timeBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                    itemObject.transform.SetParent(_itemsParent);
+                    boosters.Add(itemObject);
+                    SaveData.Instance.isTime --;
+                }
+               
+            }
+            
         }
 
         [Button]
         public void IgniteBot()
         {
             _bot.StartRobot(_goalItemsList);
+            _bot.StartRobo(_goalItemsList);
         }
 
+        
         private SpawnPoints GetSpawnPoints(LayerOrders layerOrder)
         {
             switch (layerOrder)

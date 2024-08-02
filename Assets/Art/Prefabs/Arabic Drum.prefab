@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -7474270837216876499}
   - component: {fileID: -5968103895192555200}
   - component: {fileID: -4141441823844161257}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Arabic Drum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,6 +153,9 @@ MonoBehaviour:
   customRotation: {x: 0, y: 0, z: 0}
   type: 2
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &-4141441823844161257
 MonoBehaviour:
   m_ObjectHideFlags: 0

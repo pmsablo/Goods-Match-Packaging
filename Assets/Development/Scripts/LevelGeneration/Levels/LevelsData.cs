@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Packing.Gameplay;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -9,5 +10,9 @@ namespace Packing.LevelGeneration
     {
         [TableList(ShowIndexLabels = true)]
         public List<UserLevelData> data = new List<UserLevelData>();
+
+        public SelectableItem magnetBoosters;
+        public SelectableItem timeBoosters;
+        //public ItemData magnetBoosters;
     }
 }

@@ -34,11 +34,13 @@ public class MagnetEffect : MonoBehaviour
     void OnEnable()
     {
         EventSystem._magnet += OnMagnet;
+        EventSystem._stopMagnet += StopMagnet;
     }
 
     void OnDisable()
     {
         EventSystem._magnet -= OnMagnet;
+        EventSystem._stopMagnet -= StopMagnet;
     }
     
 
@@ -88,12 +90,27 @@ public class MagnetEffect : MonoBehaviour
         magnetCollider.SetActive(false);
         counterCanvas.SetActive(false);
         magnet.SetActive(false);
-       // left.DOLocalRotate(new Vector3(140,0,0), .2f).SetRelative().SetEase(Ease.Linear);
-        //right.DOLocalRotate(new Vector3(140,0,0), .2f).SetRelative().SetEase(Ease.Linear);
         animator.OnMagnetOFF();
         isMagnet = false;
         right.DOLocalRotate(startRightRot, .2f).SetEase(Ease.Linear);
         coroutine = null;
+    }
+
+    public void StopMagnet()
+    {
+        if (coroutine!=null)
+        {
+            StopCoroutine(coroutine);
+            simpleCollider.SetActive(true);
+            magnetCollider.SetActive(false);
+            counterCanvas.SetActive(false);
+            magnet.SetActive(false);
+            animator.OnMagnetOFF();
+            isMagnet = false;
+            right.DOLocalRotate(startRightRot, .2f).SetEase(Ease.Linear);
+            coroutine = null;
+        }
+       
     }
 
 }

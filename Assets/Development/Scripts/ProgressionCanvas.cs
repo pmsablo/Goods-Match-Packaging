@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DefaultNamespace;
 using DG.Tweening;
+using Save_System;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -16,6 +17,8 @@ public class ProgressionCanvas : MonoBehaviour
     [BoxGroup("Reference"),SerializeField] GameObject _sideButtons;
     [BoxGroup("Reference"),SerializeField] GameObject _fill;
     [BoxGroup("Reference"),SerializeField] TextMeshProUGUI _cash;
+    [BoxGroup("Reference"),SerializeField] TextMeshProUGUI _level;
+    [BoxGroup("Reference"),SerializeField] Booster _boosterPanel;
  
     public static ProgressionCanvas Instance;
 
@@ -27,6 +30,7 @@ public class ProgressionCanvas : MonoBehaviour
     void Start()
     {
         _cash.SetText(GameEconomy.GameCash.ToString());
+        _level.SetText($"Level { SaveData.Instance.currentLevel+1}");
     }
 
     public void LoadProgressionPanel()

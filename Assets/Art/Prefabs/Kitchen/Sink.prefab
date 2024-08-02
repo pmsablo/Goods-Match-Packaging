@@ -132,6 +132,8 @@ MonoBehaviour:
   type: 102
   isSelected: 0
   booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &531983321822880490
 MonoBehaviour:
   m_ObjectHideFlags: 0
