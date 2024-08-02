@@ -22936,6 +22936,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7581582824683164330, guid: 972176673f14b416f9d324c9400ffcca, type: 3}
   m_PrefabInstance: {fileID: 1386416617}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &1386416619 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 7194540682521735984, guid: 972176673f14b416f9d324c9400ffcca, type: 3}
+  m_PrefabInstance: {fileID: 1386416617}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1386814207
 GameObject:
   m_ObjectHideFlags: 0
@@ -54671,6 +54676,10 @@ MonoBehaviour:
   dropDelay: 1
   LevelComplete: 0
   bot: {fileID: 5250220281192136765}
+  colliders:
+  - {fileID: 9084263586689343603}
+  - {fileID: 1053021968}
+  - {fileID: 1386416619}
 --- !u!135 &9084263586689343607
 SphereCollider:
   m_ObjectHideFlags: 0

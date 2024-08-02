@@ -14,6 +14,7 @@ namespace Packing.Gameplay
 {
     public class OrderBox : MonoBehaviour
     {
+        
         public List<OrderItem> order;
         public float throwForce = 10f;
         public float angle = 45f;
@@ -36,6 +37,7 @@ namespace Packing.Gameplay
         public bool LevelComplete;
         public IOrderHandler orderController;
         public BotController bot;
+        public List<Collider> colliders;
         private void Awake()
         {
             Instance = this;
@@ -113,6 +115,8 @@ namespace Packing.Gameplay
         }
         private void OrderComplete()
         {
+            foreach (var collider in colliders)collider.enabled=false;
+            
             bot.ResetRobot();
             orderController.HideOrder();
             LevelComplete= orderController.VerifyOrder();
@@ -233,10 +237,7 @@ namespace Packing.Gameplay
 
         private void ResetBox()
         {
-            var leftRot = leftSide.localRotation;
-            var rightRot = rightSide.localRotation;
-          //  leftSide.DOLocalRotate(new Vector3(-140, leftRot.y, leftRot.z), .3f).SetEase(Ease.Linear);
-            //rightSide.DOLocalRotate(new Vector3(-30, rightRot.y, rightRot.z), .3f).SetEase(Ease.Linear);
+            foreach (var collider in colliders)collider.enabled=true;
             Animator.OrderReset();
             transform.position = startPos;
             orderController.CallOrder();
