@@ -68,18 +68,18 @@ namespace Packing.Tutorial
         public void CheckLevelForSpecificTutorialActivation()
         {
             var currentLevel = SaveData.Instance.currentLevel;
-            switch (currentLevel)
+            switch (currentLevel) // Adjust level number for each tutorial below:
             {
-                case 100:
+                case 0:
                     Invoke(nameof(StartIntroTutorial), _handAppearanceDelay);
                     break;
-                case 10:
+                case 1:
                     Invoke(nameof(StartRobotTutorial), _handAppearanceDelay);
                     break;
-                case 0:
+                case 2:
                     Invoke(nameof(StartMagnetTutorial), _handAppearanceDelay);
                     break;
-                case 1:
+                case 3:
                     Invoke(nameof(StartTimerTutorial), _handAppearanceDelay);
                     break;
             }
@@ -213,7 +213,7 @@ namespace Packing.Tutorial
         private void GetItemAndMoveMask()
         {
             var optionalItemsList = _spawnController.GetCurrentOptionalsList();
-            _item = optionalItemsList[0];
+            _item = optionalItemsList[0]; // this only works fine if there is only one optional item in the level data
             var itemScreenPosition = _mainCamera.WorldToScreenPoint(_item.gameObject.transform.position);
             _overlayMask.position = itemScreenPosition;
             _screenOverlay.gameObject.SetActive(true);
