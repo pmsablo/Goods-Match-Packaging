@@ -85,6 +85,7 @@ namespace Packing.Gameplay
                 {
                     SaveData.Instance.firstTime = true;
                 }
+                EventSystem.OnStopMagnet();
                 GameStates.gameStates = State.Pause;
                 Invoke(nameof(OrderComplete), .5f);
               
@@ -98,6 +99,10 @@ namespace Packing.Gameplay
                 case Boosters.Magnet:
                     item.gameObject.SetActive(false);
                     EventSystem.Magnet();
+                    break;
+                case Boosters.Time:
+                    item.gameObject.SetActive(false);
+                    EventSystem.OnTime();
                     break;
                 case Boosters.Hint:
                     break;

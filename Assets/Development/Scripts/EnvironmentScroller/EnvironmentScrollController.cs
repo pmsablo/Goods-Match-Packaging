@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using Save_System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,8 @@ namespace Packing.UI.WorldScroller
         [SerializeField] private Button _leftButton;
         [SerializeField] private Button _rightButton;
         [SerializeField] private float _movementTime;
-
+        // public List<string> enviormentName;
+        // public TextMeshProUGUI enviormentNameText;
         private bool _isScrolling = false;
         private int _currentIndex = 0;
         private int _tempMaterialIndex = 0;
@@ -24,7 +26,7 @@ namespace Packing.UI.WorldScroller
         {
             UpdateButtonStates();
             
-            ScrollToObject(SaveData.Instance.currentProgressionLevel,_movementTime); //SaveData.Instance.currentLevel;
+            ScrollToObject(SaveData.Instance.currentProgressionLevel-1,_movementTime); //SaveData.Instance.currentLevel;
         }
 
         private void OnEnable()
@@ -61,7 +63,7 @@ namespace Packing.UI.WorldScroller
             // Calculate the direction and number of steps
             int direction = targetIndex > _currentIndex ? 1 : -1;
             int steps = Mathf.Abs(targetIndex - _currentIndex);
-
+           
             // Update the temporary material index based on direction and steps
             _tempMaterialIndex += direction * steps;
             _tempMaterialIndex = Mathf.Clamp(_tempMaterialIndex, 0, backgroundMaterials.Count - 1); // Ensure it's within bounds

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Development.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -10,6 +11,17 @@ public class TimerController : MonoBehaviour
     IEnumerator coroutine;
     public float freezeTime;
     public float _freezeTime;
+
+    void OnEnable()
+    {
+        EventSystem._time += AddExtraTime;
+    }
+
+    void OnDisable()
+    {
+        EventSystem._time -= AddExtraTime;
+    }
+
     void Start()
     {
         StartTimer();

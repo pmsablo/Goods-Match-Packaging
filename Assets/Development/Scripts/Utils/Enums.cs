@@ -126,7 +126,13 @@ namespace Packing.Utils
        Ground,
        SkyBluePaint,
        Wall,
-       Clock
+       Clock,
+       LetterT,
+       LetterO,
+       LetterY,
+       LetterS,
+       LetterH,
+       LetterP,
     }
     
     public enum LayerOrders

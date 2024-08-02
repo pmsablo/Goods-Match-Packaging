@@ -4,6 +4,7 @@ using DG.Tweening;
 using Packing.Utils;
 using Save_System;
 using Sirenix.OdinInspector;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,7 @@ public class LevelProgression : MonoBehaviour
     public float scaleDelay = .1f;
     public float moveSpeed = .3f;
     public bool dataFinish;
+   
     Vector3 pos;
     public Transform spwanPoint;
     [BoxGroup("References"), SerializeField] ProgressionButton button;
