@@ -18305,7 +18305,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff5c2f9fd34694e1dafbf7ad8a59e4e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _levelsData: {fileID: 11400000, guid: 7092a71be85e54297ad3f3717e3d8c7e, type: 2}
+  _levels:
+  - {fileID: 11400000, guid: 7092a71be85e54297ad3f3717e3d8c7e, type: 2}
+  - {fileID: 11400000, guid: c95573568d09547d08df9d9d63e1ca96, type: 2}
   _itemsParent: {fileID: 531694665}
   _spawnLayersManager: {fileID: 1908215007}
   _orderSystem: {fileID: 1841964066}
@@ -18325,7 +18327,7 @@ MonoBehaviour:
     optionals: []
     orderData:
       Orders: []
-  progressionManager: {fileID: 503969333}
+  boosters: []
 --- !u!1 &1051700141
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace Packing.LevelGeneration
 {
     public class SpawnController : MonoBehaviour
     {
-        [SerializeField] private LevelsData _levelsData;
+        [SerializeField] private List<LevelsData> _levels;
         [SerializeField] private Transform _itemsParent;
         [SerializeField] private SpawnLayersManager _spawnLayersManager;
         [SerializeField] OrderSystem _orderSystem;
@@ -26,10 +26,10 @@ namespace Packing.LevelGeneration
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public List<SelectableItem> boosters;
-       
+        LevelsData _levelsData;
         private void Start()
         {
-           
+            _levelsData = _levels[SaveData.Instance.currentProgressionLevel];
             _itemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");

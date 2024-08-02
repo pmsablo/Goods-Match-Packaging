@@ -26,7 +26,7 @@ namespace Packing.UI.WorldScroller
         {
             UpdateButtonStates();
             
-            ScrollToObject(SaveData.Instance.currentProgressionLevel-1,_movementTime); //SaveData.Instance.currentLevel;
+            ScrollToObject(SaveData.Instance.currentProgressionLevel,_movementTime); //SaveData.Instance.currentLevel;
         }
 
         private void OnEnable()
