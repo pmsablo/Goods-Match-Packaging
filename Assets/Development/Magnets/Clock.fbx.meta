@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Clock_Tex
+    second: {fileID: 2100000, guid: 61ec20c4c0d934d89aa8f39d7a64cfe1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Glass
     second: {fileID: 2100000, guid: 979f8c23cc5eb49b093c52034e62a1e5, type: 2}
   - first:

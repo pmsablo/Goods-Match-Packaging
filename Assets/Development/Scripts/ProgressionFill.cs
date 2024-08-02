@@ -15,7 +15,7 @@ public class ProgressionFill : MonoBehaviour
         _targetText.text = $"{target-1}";
         if (_fill.fillAmount is 0)
         {
-            SaveData.Instance.currentLevel++;
+            SaveData.Instance.currentProgressionLevel++;
         }
     } 
     public void Progression_WithoutText(float currentValue,float target)

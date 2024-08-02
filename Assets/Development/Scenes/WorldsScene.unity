@@ -2598,7 +2598,7 @@ GameObject:
   - component: {fileID: 485831132}
   - component: {fileID: 485831131}
   m_Layer: 8
-  m_Name: Setting
+  m_Name: Cross
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2667,7 +2667,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 140001313}
+      - m_Target: {fileID: 50410564}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
