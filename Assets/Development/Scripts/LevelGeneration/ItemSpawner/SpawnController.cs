@@ -19,13 +19,13 @@ namespace Packing.LevelGeneration
         [SerializeField] GameObject colliders;
         [SerializeField] TextMeshProUGUI _levelText;
         [SerializeField] GameTimer _timer;
-       [SerializeField] EarthQuake _earthQuake;
+        [SerializeField] EarthQuake _earthQuake;
         [SerializeField] BotController _bot;
         [SerializeField] GameObject _fan;
         private List<Item> _itemsList;
         public List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
-       
+        public List<SelectableItem> boosters;
        
         private void Start()
         {
@@ -73,6 +73,7 @@ namespace Packing.LevelGeneration
             {
                 SpawnItem(itemData, false);
             }
+            SpawnBoosterItem();
             if (currentUserdata.isBot)
             {
                 IgniteBot();
@@ -111,6 +112,34 @@ namespace Packing.LevelGeneration
 
                
             }
+        } 
+        private void SpawnBoosterItem()
+        {
+            if (SaveData.Instance.isMagnet>0)
+            {
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+                for (int index = 0; index <  SaveData.Instance.isMagnet; index++)
+                {
+                    var itemObject = Instantiate(_levelsData.magnetBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                    itemObject.transform.SetParent(_itemsParent);
+                    boosters.Add(itemObject);
+                    SaveData.Instance.isMagnet --;
+                }
+               
+            }
+            if (SaveData.Instance.isTime>0)
+            {
+                var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
+                for (int index = 0; index < SaveData.Instance.isTime; index++)
+                {
+                    var itemObject = Instantiate(_levelsData.timeBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
+                    itemObject.transform.SetParent(_itemsParent);
+                    boosters.Add(itemObject);
+                    SaveData.Instance.isTime --;
+                }
+               
+            }
+            
         }
 
         [Button]

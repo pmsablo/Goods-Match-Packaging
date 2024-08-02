@@ -125,7 +125,8 @@ namespace Packing.Utils
         Shelf2,
        Ground,
        SkyBluePaint,
-       Wall
+       Wall,
+       Clock
     }
     
     public enum LayerOrders
@@ -149,6 +150,7 @@ namespace Packing.Utils
     {
         None,
         Magnet,
-        Fan
+        Hint,
+        Time
     }
 }

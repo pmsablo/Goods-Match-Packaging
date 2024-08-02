@@ -278,7 +278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26415092, g: 0.26415092, b: 0.26415092, a: 0.22745098}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.8235294}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -312,6 +312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 88942581}
+  - component: {fileID: 88942582}
   m_Layer: 5
   m_Name: BoosterPanel
   m_TagString: Untagged
@@ -339,6 +340,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &88942582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88942580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba3531af0be04e4b87328c48812bbe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  magnetBooster:
+    button: {fileID: 900331428}
+    unlock: {fileID: 21300000, guid: 1449ccdd66b9e4c9cbb3547787f646c1, type: 3}
+    locked: {fileID: 21300000, guid: 7f44fb6dd76104c36bbff24b6b033dfd, type: 3}
+  timeBooster:
+    button: {fileID: 639517346}
+    unlock: {fileID: 21300000, guid: 1449ccdd66b9e4c9cbb3547787f646c1, type: 3}
+    locked: {fileID: 21300000, guid: 7f44fb6dd76104c36bbff24b6b033dfd, type: 3}
 --- !u!1 &96854126
 GameObject:
   m_ObjectHideFlags: 0
@@ -3478,7 +3499,7 @@ GameObject:
   - component: {fileID: 639517347}
   - component: {fileID: 639517346}
   m_Layer: 8
-  m_Name: Music
+  m_Name: Timer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3500,7 +3521,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 404.5, y: -234.5}
+  m_AnchoredPosition: {x: 404.49997, y: -234.5}
   m_SizeDelta: {x: 189, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &639517346
@@ -3546,7 +3567,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 639517347}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 88942582}
+        m_TargetAssemblyTypeName: Booster, Assembly-CSharp
+        m_MethodName: TimeBooster
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &639517347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4513,7 +4546,7 @@ GameObject:
   - component: {fileID: 900331429}
   - component: {fileID: 900331428}
   m_Layer: 8
-  m_Name: SFX
+  m_Name: Magnet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4581,7 +4614,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 900331429}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 88942582}
+        m_TargetAssemblyTypeName: Booster, Assembly-CSharp
+        m_MethodName: MagnetBooster
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &900331429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4745,6 +4790,8 @@ MonoBehaviour:
   _sideButtons: {fileID: 1695614544}
   _fill: {fileID: 1469333549}
   _cash: {fileID: 953106180}
+  _level: {fileID: 381813019}
+  _boosterPanel: {fileID: 88942582}
 --- !u!1 &919991118
 GameObject:
   m_ObjectHideFlags: 0
@@ -6279,7 +6326,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 140001313}
+      - m_Target: {fileID: 50410564}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -6289,7 +6336,19 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 917620086}
+        m_TargetAssemblyTypeName: ProgressionCanvas, Assembly-CSharp
+        m_MethodName: LoadGamePlayScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1175107031
 MonoBehaviour:
@@ -8605,7 +8664,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Save
+  m_text: PLay
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a4c9207b47ba34036a9a54aea1578f4e, type: 2}
   m_sharedMaterial: {fileID: 293749738325458894, guid: a4c9207b47ba34036a9a54aea1578f4e, type: 2}
@@ -9032,17 +9091,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 917620086}
-        m_TargetAssemblyTypeName: ProgressionCanvas, Assembly-CSharp
-        m_MethodName: LoadGamePlayScene
-        m_Mode: 1
+      - m_Target: {fileID: 50410564}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1915042461
 MonoBehaviour:

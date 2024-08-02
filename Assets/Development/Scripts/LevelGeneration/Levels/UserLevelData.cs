@@ -16,6 +16,7 @@ namespace Packing.LevelGeneration
        [FoldoutGroup("LevelData")]public LayerOrders difficulty;
        [FoldoutGroup("LevelData")] public List<ItemData> goals = new List<ItemData>();
        [FoldoutGroup("LevelData")] public List<ItemData> optionals = new List<ItemData>();
+      
        [FoldoutGroup("LevelData")] public Order orderData;
     }
 }

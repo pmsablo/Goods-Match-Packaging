@@ -99,7 +99,7 @@ namespace Packing.Gameplay
                     item.gameObject.SetActive(false);
                     EventSystem.Magnet();
                     break;
-                case Boosters.Fan:
+                case Boosters.Hint:
                     break;
                 case Boosters.None:
                     StartCoroutine(ThrowItems(item));
