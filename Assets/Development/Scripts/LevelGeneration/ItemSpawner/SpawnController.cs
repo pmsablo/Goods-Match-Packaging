@@ -79,6 +79,10 @@ namespace Packing.LevelGeneration
                 IgniteBot();
             }
            _orderSystem.LoadLevel(currentUserdata.orderData);
+           if (currentUserdata.isEarthquake)
+           {
+               
+           }
            _earthQuake.LoadData(_itemsList);
            if (currentUserdata.isFan)
            {

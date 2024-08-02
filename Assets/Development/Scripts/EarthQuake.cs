@@ -6,6 +6,8 @@ using Packing.LevelGeneration;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 public class EarthQuake : MonoBehaviour
 {
@@ -14,7 +16,8 @@ public class EarthQuake : MonoBehaviour
  
   [BoxGroup("Reference"),SerializeField]  float delay = 1;
   [BoxGroup("Reference"),SerializeField]  float force = 1500;
-  [BoxGroup("Reference"),SerializeField]  GameObject UI ;
+ [BoxGroup("Reference"),SerializeField]  Image Warning ;
+  [BoxGroup("Reference"),SerializeField]  RectTransform UI ;
   [BoxGroup("Reference"),SerializeField]  TextMeshProUGUI countDownText ;
   
   public void LoadData(List<Item> data)
@@ -24,6 +27,8 @@ public class EarthQuake : MonoBehaviour
             var item = obj.GetComponent<SelectableItem>();
             allData.Add(item);
         }
+        Invoke(nameof(StartEarthQuake),
+            30);
     }
     
     [Button]
@@ -35,15 +40,18 @@ public class EarthQuake : MonoBehaviour
     IEnumerator Earthquake()
     {
         int counter = 4;
-        UI.SetActive(true);
+        UI.DOAnchorPosX(50,.2f);
+        Warning.gameObject.SetActive(true);
         while (counter>1)
         {
             counter--;
+            Warning.DOFade(0,.4f).SetEase(Ease.Linear).SetLoops(2,LoopType.Yoyo);
             countDownText.transform.DOScale(1.4f, .4f).SetEase(Ease.Linear).SetLoops(2,LoopType.Yoyo);
             countDownText.SetText(counter.ToString());
             yield return new WaitForSeconds(1);
         }
-        UI.SetActive(false);
+        UI.DOAnchorPosX(287,.2f);
+        Warning.gameObject.SetActive(false);
         yield return new WaitForSeconds(.2f);
         for (int i = 0; i < 10; i++)
         {

@@ -9426,23 +9426,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomItems: []
   collectedItems: 
-  scaleDelay: 0.1
-  moveSpeed: 0.3
-  dataFinish: 0
+  _supportingItemsData:
+    supportingItemsList: []
   spwanPoint: {fileID: 0}
   button: {fileID: 0}
   whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
-  _buttonExecutionDelay: 0.25
   _fill: {fileID: 0}
   _mainfill: {fileID: 0}
-  isButtonHeld: 0
+  scaleDelay: 0.1
+  moveSpeed: 0.3
+  dataFinish: 0
+  _buttonExecutionDelay: 0.25
   timer: 0
-  counter: 0
-  target: 0
-  maintarget: 0
-  buttonCount: 0
-  _supportingItemsData:
-    supportingItemsList: []
   id: 1
 --- !u!23 &2002877550 stripped
 MeshRenderer:
@@ -13219,23 +13214,18 @@ MonoBehaviour:
   - {fileID: 2053583974089912236}
   - {fileID: 2053583973322594535}
   collectedItems: 
-  scaleDelay: 0.1
-  moveSpeed: 0.3
-  dataFinish: 0
+  _supportingItemsData:
+    supportingItemsList: []
   spwanPoint: {fileID: 0}
   button: {fileID: 0}
   whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
-  _buttonExecutionDelay: 0.25
   _fill: {fileID: 0}
   _mainfill: {fileID: 0}
-  isButtonHeld: 0
+  scaleDelay: 0.1
+  moveSpeed: 0.3
+  dataFinish: 0
+  _buttonExecutionDelay: 0.25
   timer: 0
-  counter: 0
-  target: 0
-  maintarget: 0
-  buttonCount: 0
-  _supportingItemsData:
-    supportingItemsList: []
   id: 0
 --- !u!1001 &2053583972681770487
 PrefabInstance:

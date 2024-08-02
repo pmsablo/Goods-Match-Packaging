@@ -21,6 +21,8 @@ namespace Save_System
         public int haptic;
         public int sfx;
         public int music;
+
+       // public bool get;
         //===================================================
         // PROPERTIES
         //===================================================
