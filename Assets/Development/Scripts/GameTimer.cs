@@ -28,9 +28,10 @@ public class GameTimer : MonoBehaviour
 
     private void Update()
     {
-        if (GameStates.gameStates != State.Play)return;
-       
-        if (isTimerRunning)
+        if (GameStates.gameStates != State.Play) return;
+        var isTutorialRunning = _tutorialController.IsIntroTutorial || _tutorialController.IsMagnetTutorial ||
+                                _tutorialController.IsRobotTutorial || _tutorialController.IsTimerTutorial;
+        if (isTimerRunning && !isTutorialRunning)
         {
             if (timeRemaining > 0)
             {

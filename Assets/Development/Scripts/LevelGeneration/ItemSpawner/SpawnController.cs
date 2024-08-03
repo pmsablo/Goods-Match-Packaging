@@ -22,15 +22,18 @@ namespace Packing.LevelGeneration
         [SerializeField] EarthQuake _earthQuake;
         [SerializeField] BotController _bot;
         [SerializeField] GameObject _fan;
-        private List<Item> _itemsList;
-        public List<Item> _goalItemsList;
+        private List<SelectableItem> _goalItems;
+        private List<SelectableItem> _optionalItems;
+        private List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public List<SelectableItem> boosters;
         LevelsData _levelsData;
         private void Start()
         {
             _levelsData = _levels[SaveData.Instance.currentProgressionLevel];
-            _itemsList = new List<Item>();
+            _goalItems = new List<SelectableItem>();
+            _optionalItems = new List<SelectableItem>();
+            _goalItemsList = new List<Item>();
             var levelNumber = SaveData.Instance.currentLevel;
             _levelText.SetText($"{levelNumber+1}");
             Play();
@@ -81,7 +84,7 @@ namespace Packing.LevelGeneration
             _orderSystem.LoadLevel(currentUserdata.orderData);
            if (currentUserdata.isEarthquake)
            {
-               _earthQuake.LoadData(_itemsList);
+               _earthQuake.LoadData(_goalItemsList);
            }
            if (currentUserdata.isFan)
            {
@@ -107,10 +110,14 @@ namespace Packing.LevelGeneration
                     var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
                     itemObject.transform.SetParent(_itemsParent);
                     itemData.goal = isGoal;
-                    _itemsList.Add(itemObject);
+                    _goalItemsList.Add(itemObject);
                     if (isGoal)
                     {
-                        _goalItemsList.Add(itemObject);
+                        _goalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
+                    }
+                    else
+                    {
+                        _optionalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
                     }
                 }
 
@@ -150,7 +157,6 @@ namespace Packing.LevelGeneration
         public void IgniteBot()
         {
             _bot.StartRobot(_goalItemsList);
-            _bot.StartRobo(_goalItemsList);
         }
 
         

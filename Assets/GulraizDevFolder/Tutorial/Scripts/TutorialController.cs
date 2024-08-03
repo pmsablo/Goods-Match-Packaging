@@ -213,7 +213,7 @@ namespace Packing.Tutorial
         private void GetItemAndMoveMask()
         {
             var optionalItemsList = _spawnController.GetCurrentOptionalsList();
-            _item = optionalItemsList[0]; // this only works fine if there is only one optional item in the level data
+            _item = optionalItemsList[0]; // this only works fine if there is only one optional item in the current level data
             var itemScreenPosition = _mainCamera.WorldToScreenPoint(_item.gameObject.transform.position);
             _overlayMask.position = itemScreenPosition;
             _screenOverlay.gameObject.SetActive(true);
@@ -232,7 +232,6 @@ namespace Packing.Tutorial
             if (IsMagnetTutorial)
             {
                 OnMagnetScreenOverlay = false;
-                
             } 
             else if (IsTimerTutorial)
             {
@@ -290,7 +289,7 @@ namespace Packing.Tutorial
             EnableHandIcon();
             _handMoveAnimation?.Kill();
             _handMoveAnimation = _handIcon
-                .DOMove(new Vector3(cartonBox.position.x + _cartonBoxOffset, cartonBox.position.y - _cartonBoxOffset), 1.9f)
+                .DOMove(new Vector3(cartonBox.position.x + _cartonBoxOffset, cartonBox.position.y - _cartonBoxOffset), 1.8f)
                 .SetLoops(-1, LoopType.Restart)
                 .SetEase(Ease.InOutSine);
         }
