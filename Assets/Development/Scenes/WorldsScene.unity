@@ -1474,7 +1474,7 @@ PrefabInstance:
       objectReference: {fileID: 1790287626}
     - target: {fileID: 2040905739737330203, guid: 514b86e583f7d4d058b91834a156032d, type: 3}
       propertyPath: roomItems.Array.size
-      value: 77
+      value: 76
       objectReference: {fileID: 0}
     - target: {fileID: 2040905739737330203, guid: 514b86e583f7d4d058b91834a156032d, type: 3}
       propertyPath: extraItems.Array.size
@@ -2112,6 +2112,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 383520352}
   m_CullTransparentMesh: 1
+--- !u!114 &394027380 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2040905739737330203, guid: 514b86e583f7d4d058b91834a156032d, type: 3}
+  m_PrefabInstance: {fileID: 369742355}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00deb3dc3e6ff476d9f77f23193b059a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &406757149
 GameObject:
   m_ObjectHideFlags: 0
@@ -3787,7 +3798,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2053583972424768905}
-  - {fileID: 1998701185}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 30, z: 0}
 --- !u!1 &658945468
@@ -9326,9 +9336,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _objectsToScroll:
-  - {fileID: 2072305300}
-  - {fileID: 647222418}
-  - {fileID: 770357773}
+  - worldName: Kitchen
+    gameObject: {fileID: 2072305301}
+    progression: {fileID: 394027380}
+    totalObjects: 0
+  - worldName: ToyShop
+    gameObject: {fileID: 647222419}
+    progression: {fileID: 2053583972424768906}
+    totalObjects: 0
+  - worldName: 
+    gameObject: {fileID: 770357774}
+    progression: {fileID: 0}
+    totalObjects: 0
   backgroundMaterials:
   - {fileID: 2100000, guid: a0353fb5afcec4e4280370696ff6fd10, type: 2}
   - {fileID: 2100000, guid: b2a6e757d5792414f9185cdfa24302a2, type: 2}
@@ -9343,11 +9362,8 @@ MonoBehaviour:
   _leftButton: {fileID: 1028804304}
   _rightButton: {fileID: 1728058590}
   _movementTime: 0.5
---- !u!1 &1986653143 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3667930946425909733, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-  m_PrefabInstance: {fileID: 1998701184}
-  m_PrefabAsset: {fileID: 0}
+  _mainfill: {fileID: 371213554}
+  enviormentNameText: {fileID: 1272853192}
 --- !u!1 &1994791921
 GameObject:
   m_ObjectHideFlags: 0
@@ -9482,103 +9498,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1994791921}
   m_CullTransparentMesh: 1
---- !u!1001 &1998701184
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 647222419}
-    m_Modifications:
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909733, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_Name
-      value: Toys shop white
-      objectReference: {fileID: 0}
-    - target: {fileID: 3667930946425909733, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3667930946425909733, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1998701186}
-  m_SourcePrefab: {fileID: 100100000, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
---- !u!4 &1998701185 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3667930946425909732, guid: c2af848226bba42a2ad7d99b959d81ad, type: 3}
-  m_PrefabInstance: {fileID: 1998701184}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1998701186
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1986653143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00deb3dc3e6ff476d9f77f23193b059a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  roomItems: []
-  collectedItems: 
-  _supportingItemsData:
-    supportingItemsList: []
-  spwanPoint: {fileID: 0}
-  button: {fileID: 0}
-  whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
-  _fill: {fileID: 0}
-  _mainfill: {fileID: 371213554}
-  scaleDelay: 0.1
-  moveSpeed: 0.3
-  dataFinish: 0
-  _buttonExecutionDelay: 0.25
-  timer: 0
-  id: 1
-  extraItems: []
 --- !u!23 &2002877550 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2260406600718624828, guid: 514b86e583f7d4d058b91834a156032d, type: 3}
@@ -13237,7 +13156,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2053583972424768905
 Transform:
   m_ObjectHideFlags: 0
@@ -13357,10 +13276,10 @@ MonoBehaviour:
   _supportingItemsData:
     supportingItemsList: []
   spwanPoint: {fileID: 0}
-  button: {fileID: 0}
+  button: {fileID: 935990785}
   whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
-  _fill: {fileID: 0}
-  _mainfill: {fileID: 0}
+  _fill: {fileID: 1236998287}
+  _mainfill: {fileID: 371213554}
   scaleDelay: 0.1
   moveSpeed: 0.3
   dataFinish: 0
@@ -13368,6 +13287,7 @@ MonoBehaviour:
   timer: 0
   id: 1
   extraItems: []
+  worldComplete: 0
 --- !u!1001 &2053583972681770487
 PrefabInstance:
   m_ObjectHideFlags: 0

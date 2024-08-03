@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using DG.Tweening;
 using Packing.Utils;
 using Save_System;
@@ -34,17 +35,24 @@ public class LevelProgression : MonoBehaviour
      public bool worldComplete;
     void Start()
     {
-       // Init();
+        if (SaveData.Instance.currentProgressionLevel is 0)
+        {
+            Init();
+        }
+        //Init();
     }
 
-    public void Init()
+    public  void Init()
     {
+        
         if (id==SaveData.Instance.currentProgressionLevel)
         {
+           
             button.progression = this;
             var room = SaveData.Instance.currentRoomData;
             collectedItems = SaveData.Instance.collectedData;
             _mainTarget = roomItems.Count;
+           
             if (room.Count > 0)
             {
                 foreach (var data in room)
