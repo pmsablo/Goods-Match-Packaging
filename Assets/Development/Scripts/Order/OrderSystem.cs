@@ -87,8 +87,6 @@ namespace Packing.Gameplay
                 _orderCards[i].Init(_currentSubOrder.orderInfo[i]);
                 _orderBox.order.Add(_orderCards[i]);
             }
-            
-           
         }
 
         public bool VerifyOrder()
@@ -105,8 +103,8 @@ namespace Packing.Gameplay
 
             return levelDone;
         }
-
-       
+        
+         [Button]
         public void LevelComplete()
         {
             GameStates.gameStates = State.LevelComplete;

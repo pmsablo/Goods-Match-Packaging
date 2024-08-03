@@ -12,6 +12,7 @@ namespace Save_System
         //===================================================
         public int currentLevel;
         public int currentProgressionLevel;
+        public int level;
         public List<ItemType> currentRoomData=new();
         public List<ItemType> collectedData=new();
         private static SaveData _instance = null;
@@ -59,6 +60,7 @@ namespace Save_System
             sfx = data.sfx;
             haptic = data.haptic;
            firstTime = data.firstTime;
+           level = data.level;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

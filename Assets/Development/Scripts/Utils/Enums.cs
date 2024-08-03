@@ -133,6 +133,7 @@ namespace Packing.Utils
        LetterS,
        LetterH,
        LetterP,
+       Fridge
     }
     
     public enum LayerOrders

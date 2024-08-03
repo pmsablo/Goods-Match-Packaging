@@ -29,9 +29,10 @@ namespace Packing.LevelGeneration
         LevelsData _levelsData;
         private void Start()
         {
+          
             _levelsData = _levels[SaveData.Instance.currentProgressionLevel];
             _itemsList = new List<Item>();
-            var levelNumber = SaveData.Instance.currentLevel;
+            var levelNumber = SaveData.Instance.level;
             _levelText.SetText($"{levelNumber+1}");
             Play();
             // if (SaveData.Instance.collectedData.Count>0)

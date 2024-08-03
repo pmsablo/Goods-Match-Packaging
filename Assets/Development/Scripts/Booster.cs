@@ -12,11 +12,11 @@ public class Booster : MonoBehaviour
     {
         magnetBooster.button.image.sprite = magnetBooster.locked;
         timeBooster.button.image.sprite = timeBooster.locked;
-        if (SaveData.Instance.currentLevel>=2)
+        if (SaveData.Instance.level>=2)
         {
             magnetBooster.button.image.sprite = magnetBooster.unlock;
         }
-        if (SaveData.Instance.currentLevel >= 7)
+        if (SaveData.Instance.level >= 7)
         {
             timeBooster.button.image.sprite = timeBooster.unlock;
         }

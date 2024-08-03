@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Save_System;
@@ -127,4 +128,11 @@ namespace Packing.UI.WorldScroller
             // play sound FX here
         }
     }
+}
+[Serializable]
+public class Worlds
+{
+    public string worldName;
+    public GameObject gameObject;
+   public int totalObjects;
 }
