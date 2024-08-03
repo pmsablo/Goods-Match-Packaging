@@ -34,10 +34,10 @@ public class LevelProgression : MonoBehaviour
      public bool worldComplete;
     void Start()
     {
-        Init();
+       // Init();
     }
 
-    private void Init()
+    public void Init()
     {
         if (id==SaveData.Instance.currentProgressionLevel)
         {
