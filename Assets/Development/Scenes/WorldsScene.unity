@@ -359,7 +359,7 @@ MonoBehaviour:
     locked: {fileID: 21300000, guid: 7f44fb6dd76104c36bbff24b6b033dfd, type: 3}
     grayUnlocked: {fileID: 21300000, guid: a8ca3b380af1943838b0d7ca97514528, type: 3}
     price: 100
-    priceObject: {fileID: 90331054}
+    priceButton: {fileID: 90331056}
     Text: {fileID: 2139121372}
   timeBooster:
     button: {fileID: 639517346}
@@ -367,7 +367,7 @@ MonoBehaviour:
     locked: {fileID: 21300000, guid: 7f44fb6dd76104c36bbff24b6b033dfd, type: 3}
     grayUnlocked: {fileID: 21300000, guid: 235c34e4abb984001bc1046930df10fe, type: 3}
     price: 100
-    priceObject: {fileID: 1889907242}
+    priceButton: {fileID: 1889907244}
     Text: {fileID: 1713147265}
   mainTexxt: {fileID: 953106180}
 --- !u!1 &90331054
@@ -4003,7 +4003,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -5163,7 +5163,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:

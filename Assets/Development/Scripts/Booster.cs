@@ -2,7 +2,9 @@ using System;
 using DefaultNamespace;
 using Save_System;
 using TMPro;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Booster : MonoBehaviour
@@ -26,17 +28,12 @@ public class Booster : MonoBehaviour
             }
             else
             {
-                magnetBooster.priceObject.SetActive(true);
+                magnetBooster.priceButton.gameObject.SetActive(true);
+                magnetBooster.button.image.sprite = magnetBooster.grayUnlocked;
+                magnetBooster.button.interactable = false;
+                magnetBooster.priceButton.onClick.AddListener(BuyMagnetBooster);
                 magnetBooster.Text.text = magnetBooster.price.ToString();
-                if (GameEconomy.GameCash.ToInt()>=magnetBooster.price)
-                {
-                    magnetBooster.button.image.sprite = magnetBooster.unlock;
-                }
-                else
-                {
-                    magnetBooster.button.image.sprite = magnetBooster.grayUnlocked;
-                    magnetBooster.button.interactable = false;
-                }
+                magnetBooster.priceButton.interactable = GameEconomy.GameCash.ToInt()>=magnetBooster.price;
             }
            
         }
@@ -49,17 +46,12 @@ public class Booster : MonoBehaviour
             }  
             else
             {
-                timeBooster.priceObject.SetActive(true);
-                timeBooster.Text.text = timeBooster.price.ToString();
-                if (GameEconomy.GameCash.ToInt()>=timeBooster.price)
-                {
-                    timeBooster.button.image.sprite = timeBooster.unlock;
-                }
-                else
-                {
-                    timeBooster.button.image.sprite = timeBooster.grayUnlocked;
-                    timeBooster.button.interactable = false;
-                }
+                timeBooster.priceButton.onClick.AddListener(BuyTimeBooster);
+                 timeBooster.priceButton.gameObject.SetActive(true);
+                          timeBooster.button.image.sprite = timeBooster.grayUnlocked;
+                                timeBooster.button.interactable = false;
+                                timeBooster.Text.text = timeBooster.price.ToString();
+                                timeBooster.priceButton.interactable = GameEconomy.GameCash.ToInt()>=timeBooster.price;
             }
            
         }
@@ -68,27 +60,34 @@ public class Booster : MonoBehaviour
 
     public void MagnetBooster()
     {
+        SaveData.Instance.isMagnet = true;
+        magnetBooster.button.image.sprite = magnetBooster.grayUnlocked; 
+    }
+
+    public void BuyMagnetBooster()
+    {
         if (GameEconomy.GameCash.ToInt()>=magnetBooster.price)
         {
-            SaveData.Instance.isMagnet = true;
-            magnetBooster.button.image.sprite = magnetBooster.grayUnlocked; 
-            magnetBooster.button.interactable=false;
-            magnetBooster.priceObject.SetActive(false);
-            GameEconomy.SubtractCash(timeBooster.price,mainTexxt);
+            magnetBooster.button.image.sprite = magnetBooster.unlock; 
+            magnetBooster.button.interactable=true;
+            magnetBooster.priceButton.gameObject.SetActive(false);
         }
-       
     } 
-    
-    public void TimeBooster()
+    public void BuyTimeBooster()
     {
         if (GameEconomy.GameCash.ToInt()>=timeBooster.price)
         {
-            SaveData.Instance.isTime = true;
-            timeBooster.button.image.sprite = timeBooster.grayUnlocked; 
-            timeBooster.button.interactable=false;
-            timeBooster.priceObject.SetActive(false);
+            
+            timeBooster.button.image.sprite = timeBooster.unlock; 
+            timeBooster.button.interactable=true;
+            timeBooster.priceButton.gameObject.SetActive(false);
             GameEconomy.SubtractCash(timeBooster.price,mainTexxt);
         }
+    }
+    public void TimeBooster()
+    {
+        SaveData.Instance.isMagnet = true;
+        magnetBooster.button.image.sprite = magnetBooster.grayUnlocked; 
     }
 }
 
@@ -100,6 +99,6 @@ public class BoosterButton
     public Sprite locked;
     public Sprite grayUnlocked;
     public int price;
-    public GameObject priceObject;
+     public Button priceButton;
     public TextMeshProUGUI Text;
 }
