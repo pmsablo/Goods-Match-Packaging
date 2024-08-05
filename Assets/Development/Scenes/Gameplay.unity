@@ -3971,7 +3971,7 @@ MonoBehaviour:
   maxZ: 193
   minZ: 168
   t: -7
-  tutorialController: {fileID: 0}
+  tutorialController: {fileID: 1980310802436307372}
 --- !u!4 &197433783
 Transform:
   m_ObjectHideFlags: 0
@@ -25256,7 +25256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcea73c6e1335429b9e6931753e22146, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _tutorialController: {fileID: 0}
+  _tutorialController: {fileID: 1980310802436307372}
   timeRemaining: 10
   timerText: {fileID: 1165701033}
 --- !u!4 &1445909941
@@ -35009,7 +35009,7 @@ MonoBehaviour:
   currentSubLevelText: {fileID: 480461830}
   totalSubLevelText: {fileID: 766415437}
   _goalUI: {fileID: 701981356}
-  _tutorialController: {fileID: 0}
+  _tutorialController: {fileID: 1980310802436307372}
   SubLevelNumber: 0
 --- !u!1 &1846189725 stripped
 GameObject:
@@ -45634,6 +45634,9 @@ MonoBehaviour:
   _robotScreenTexts: {fileID: 546347242}
   _magnetTutorialTexts: {fileID: 320128223}
   _timerTutorialTexts: {fileID: 496500020}
+  OnIntroScreenOverlay: 0
+  OnMagnetScreenOverlay: 0
+  OnTimerScreenOverlay: 0
 --- !u!1 &2092967310765292387
 GameObject:
   m_ObjectHideFlags: 0
