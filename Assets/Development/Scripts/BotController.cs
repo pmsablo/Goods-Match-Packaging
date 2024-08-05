@@ -3,6 +3,7 @@ using DG.Tweening;
 using Packing.Gameplay;
 using Packing.LevelGeneration;
 using Packing.Tutorial;
+using Save_System;
 using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -145,10 +146,10 @@ public class BotController : MonoBehaviour
                                     StoreItem(goals[counter]);
 
                                     // Trigger the tutorial if it hasn't been triggered yet
-                                    if (!tutorialTriggered && !_tutorialController.IsRobotTutorial)
+                                    if (!tutorialTriggered && !_tutorialController.IsRobotTutorial && SaveData.Instance.currentLevel == 1)
                                     {
                                         tutorialTriggered = true;
-                                        _tutorialController.CheckLevelForSpecificTutorialActivation();
+                                        _tutorialController.StartRobotTutorial();
                                     }
                                 });
                             allTweens.Add(jumpTween);

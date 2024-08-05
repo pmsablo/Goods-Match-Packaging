@@ -796,6 +796,21 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
+  - m_Index: 61
+    m_Metrics:
+      m_Width: 55.40625
+      m_Height: 63.984375
+      m_HorizontalBearingX: 0.09375
+      m_HorizontalBearingY: 63.984375
+      m_HorizontalAdvance: 55.640625
+    m_GlyphRect:
+      m_X: 169
+      m_Y: 314
+      m_Width: 56
+      m_Height: 64
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
   m_CharacterTable:
   - m_ElementType: 1
     m_Unicode: 8230
@@ -968,6 +983,10 @@ MonoBehaviour:
   - m_ElementType: 1
     m_Unicode: 73
     m_GlyphIndex: 45
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 89
+    m_GlyphIndex: 61
     m_Scale: 1
   m_AtlasTextures:
   - {fileID: 28204114720316640}
@@ -1143,6 +1162,10 @@ MonoBehaviour:
     m_Y: 0
     m_Width: 33
     m_Height: 83
+  - m_X: 159
+    m_Y: 304
+    m_Width: 75
+    m_Height: 83
   m_FreeGlyphRects:
   - m_X: 76
     m_Y: 29
@@ -1184,18 +1207,6 @@ MonoBehaviour:
     m_Y: 200
     m_Width: 24
     m_Height: 53
-  - m_X: 159
-    m_Y: 253
-    m_Width: 22
-    m_Height: 770
-  - m_X: 0
-    m_Y: 354
-    m_Width: 1023
-    m_Height: 669
-  - m_X: 63
-    m_Y: 337
-    m_Width: 960
-    m_Height: 686
   - m_X: 35
     m_Y: 268
     m_Width: 61
@@ -1260,14 +1271,6 @@ MonoBehaviour:
     m_Y: 219
     m_Width: 20
     m_Height: 17
-  - m_X: 159
-    m_Y: 319
-    m_Width: 864
-    m_Height: 704
-  - m_X: 159
-    m_Y: 304
-    m_Width: 87
-    m_Height: 719
   - m_X: 331
     m_Y: 169
     m_Width: 71
@@ -1288,6 +1291,30 @@ MonoBehaviour:
     m_Y: 0
     m_Width: 15
     m_Height: 1023
+  - m_X: 159
+    m_Y: 253
+    m_Width: 22
+    m_Height: 51
+  - m_X: 0
+    m_Y: 387
+    m_Width: 1023
+    m_Height: 636
+  - m_X: 0
+    m_Y: 354
+    m_Width: 159
+    m_Height: 669
+  - m_X: 63
+    m_Y: 337
+    m_Width: 96
+    m_Height: 686
+  - m_X: 234
+    m_Y: 319
+    m_Width: 789
+    m_Height: 704
+  - m_X: 234
+    m_Y: 304
+    m_Width: 12
+    m_Height: 719
   m_fontInfo:
     Name: Roboto
     PointSize: 146

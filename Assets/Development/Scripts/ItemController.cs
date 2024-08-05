@@ -27,6 +27,7 @@ public class ItemController : MonoBehaviour
     public float maxZ, minZ;
     public float t;
     [SerializeField] private TutorialController tutorialController;
+    [SerializeField] private OrderBox _orderBox;
     private bool itemThrown = false;
 
     private void Start()
@@ -132,9 +133,9 @@ public class ItemController : MonoBehaviour
         pickedItemRb.AddForce(throwForce, ForceMode.Impulse);
         pickedItemRb = null;
         Item = null;
-        // if (!itemThrown && tutorialController.IsIntroTutorial) 
-        // {
-        //     tutorialController.MoveHandToNextItem();
-        // }
+        if (!_orderBox.thrownInBox && tutorialController.IsIntroTutorial)
+        {
+            Invoke(nameof(tutorialController.MoveHandToNextItem), 1.2f);
+        }
     }
 }

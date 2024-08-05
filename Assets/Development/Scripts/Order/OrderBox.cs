@@ -41,6 +41,7 @@ namespace Packing.Gameplay
         public List<Collider> colliders;
         [SerializeField] private TutorialController _tutorialController;
         private bool tutorialTriggered = false;
+        public bool thrownInBox = false;
         
         private void Awake()
         {
@@ -77,6 +78,7 @@ namespace Packing.Gameplay
             var foundItem = order.Find(type => type.ItemType == item.type);
             if (foundItem)
             {
+                thrownInBox = true;
                 if (!tutorialTriggered && _tutorialController.IsIntroTutorial)
                 {
                     tutorialTriggered = true;
