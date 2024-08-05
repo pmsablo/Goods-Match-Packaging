@@ -1,9 +1,7 @@
-using System.Collections;
 using Packing.Tutorial;
 using Packing.Utils;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GameTimer : MonoBehaviour
 {
