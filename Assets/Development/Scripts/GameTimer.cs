@@ -1,17 +1,17 @@
-using System.Collections;
+using Packing.Tutorial;
 using Packing.Utils;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GameTimer : MonoBehaviour
 {
+    [SerializeField] private TutorialController _tutorialController;
     public float timeRemaining = 60f; // Total time for the level in seconds
     public TextMeshProUGUI timerText; // Reference to the UI Text to display the timer
    // public GameObject levelFailPanel; // Reference to the Level Fail panel
     private bool isTimerRunning = false;
 
-    void Start()
+    private void Start()
     {
         //levelFailPanel.SetActive(false); // Ensure level fail panel is hidden at start
         UpdateTimerText();
@@ -24,11 +24,12 @@ public class GameTimer : MonoBehaviour
         isTimerRunning = true;
     }
 
-    void Update()
+    private void Update()
     {
-        if (GameStates.gameStates != State.Play)return;
-       
-        if (isTimerRunning)
+        if (GameStates.gameStates != State.Play) return;
+        var isTutorialRunning = _tutorialController.IsIntroTutorial || _tutorialController.IsMagnetTutorial ||
+                                _tutorialController.IsRobotTutorial || _tutorialController.IsTimerTutorial;
+        if (isTimerRunning && !isTutorialRunning)
         {
             if (timeRemaining > 0)
             {

@@ -115,7 +115,7 @@ public class LevelProgression : MonoBehaviour
        
     }
    
-    void Update()
+    private void Update()
     {
         if (isButtonHeld)
         {

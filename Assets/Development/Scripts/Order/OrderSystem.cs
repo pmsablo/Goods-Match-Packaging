@@ -1,10 +1,8 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using Development.Scripts;
 using DG.Tweening;
+using Packing.Tutorial;
 using Packing.Utils;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 
@@ -12,31 +10,31 @@ namespace Packing.Gameplay
 {
     public class OrderSystem : MonoBehaviour, IOrderHandler
     {
-        
         [SerializeField] private List<OrderItem> _orderCards;
         [SerializeField] private OrderBox _orderBox;
         [SerializeField] private Order _currentOrder;
         [SerializeField] private OrderInfo _currentSubOrder;
-        [SerializeField] ProgressionManager _progression;
-        [SerializeField] TextMeshProUGUI currentSubLevelText;
-        [SerializeField] TextMeshProUGUI totalSubLevelText;
-        [SerializeField] RectTransform _goalUI;
-      
+        [SerializeField] private ProgressionManager _progression;
+        [SerializeField] private TextMeshProUGUI currentSubLevelText;
+        [SerializeField] private TextMeshProUGUI totalSubLevelText;
+        [SerializeField] private RectTransform _goalUI;
+        [SerializeField] private TutorialController _tutorialController;
+        private bool tutorialTriggered = false;
+        
         public int SubLevelNumber;
+
         private void Start()
         {
-            
             _orderBox.orderController = this;
         }
-        
+
         public void CallOrder()
         {
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 print("No OrderLeft");
                 LevelComplete();
-               
-              return;
+                return;
             }
             else
             {
@@ -49,7 +47,7 @@ namespace Packing.Gameplay
         {
             foreach (var order in _orderCards)
             {
-               order.RestOrderItem();
+                order.RestOrderItem();
             }
         }
 
@@ -57,26 +55,23 @@ namespace Packing.Gameplay
         {
             _currentOrder = _order;
             SetSublevel();
-          //  _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
+            //  _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
             _orderBox.InitBox();
         }
 
         private void SetSublevel()
         {
-            
-            if (  SubLevelNumber>=_currentOrder.Orders.Count)
+            if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 Debug.LogError("complete");
             }
             else
             {
                 _currentSubOrder = _currentOrder.Orders[SubLevelNumber];
-              
                 ReadyBox();
             }
-            currentSubLevelText.SetText($"{SubLevelNumber+1}");
+            currentSubLevelText.SetText($"{SubLevelNumber + 1}");
             totalSubLevelText.SetText($"{_currentOrder.Orders.Count}");
-            
         }
 
         private void ReadyBox()
@@ -91,20 +86,16 @@ namespace Packing.Gameplay
 
         public bool VerifyOrder()
         {
-            bool levelDone = false;
+            var levelDone = false;
             SubLevelNumber++;
             _goalUI.DOAnchorPosY(170, .4f).SetEase(Ease.OutQuint);
             if (SubLevelNumber >= _currentOrder.Orders.Count)
             {
                 levelDone = true;
-              
             }
-           
-
             return levelDone;
         }
         
-         [Button]
         public void LevelComplete()
         {
             GameStates.gameStates = State.LevelComplete;
@@ -114,12 +105,11 @@ namespace Packing.Gameplay
             {
                 _progression.AddCollectedItems(orderInfo);
             }
-           // _progression.AddCollectedItems(_currentSubOrder);
+            // _progression.AddCollectedItems(_currentSubOrder);
             foreach (var order in _orderCards)
             {
-                  order.RestOrderItem();
+                order.RestOrderItem();
             }
-           
             Debug.LogError("Order Finish");
         }
 
@@ -130,6 +120,11 @@ namespace Packing.Gameplay
                 _orderCards[i].gameObject.SetActive(true);
                 yield return new WaitForSeconds(.05f);
             }
+            if (!tutorialTriggered && !_tutorialController.IsIntroTutorial)
+            {
+                tutorialTriggered = true;
+                _tutorialController.CheckLevelForSpecificTutorialActivation();
+            }
             GameStates.gameStates = State.Play;
         }
 
@@ -138,7 +133,5 @@ namespace Packing.Gameplay
             StartCoroutine(ShowItems());
             _goalUI.DOAnchorPosY(0, .4f).SetEase(Ease.OutQuint);
         }
-        
     }
-    
 }

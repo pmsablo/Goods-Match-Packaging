@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/GulraizDevFolder/Tutorial.meta
+guid: de224e343c5e64c0fa7a7e3c0e24d9a4
+========
 guid: 821ce0f2a7d2c49c8b3d333a952e55eb
+>>>>>>>> 644bb410fa09924c4febc69038b95e56aa426be4:Assets/Art/Environments/Garage/Prefabs.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

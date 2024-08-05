@@ -1,7 +1,5 @@
-using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
-using DG.Tweening;
 using Packing.Gameplay;
 using Packing.Utils;
 using Save_System;
@@ -22,8 +20,9 @@ namespace Packing.LevelGeneration
         [SerializeField] EarthQuake _earthQuake;
         [SerializeField] BotController _bot;
         [SerializeField] GameObject _fan;
-        private List<Item> _itemsList;
-        public List<Item> _goalItemsList;
+        private List<SelectableItem> _goalItems;
+        private List<SelectableItem> _optionalItems;
+        private List<Item> _goalItemsList;
         public UserLevelData currentUserdata;
         public List<SelectableItem> boosters;
         LevelsData _levelsData;
@@ -31,7 +30,9 @@ namespace Packing.LevelGeneration
         {
           
             _levelsData = _levels[SaveData.Instance.currentProgressionLevel];
-            _itemsList = new List<Item>();
+            _goalItems = new List<SelectableItem>();
+            _optionalItems = new List<SelectableItem>();
+            _goalItemsList = new List<Item>();
             var levelNumber = SaveData.Instance.level;
             _levelText.SetText($"{levelNumber+1}");
             Play();
@@ -82,7 +83,7 @@ namespace Packing.LevelGeneration
             _orderSystem.LoadLevel(currentUserdata.orderData);
            if (currentUserdata.isEarthquake)
            {
-               _earthQuake.LoadData(_itemsList);
+               _earthQuake.LoadData(_goalItemsList);
            }
            if (currentUserdata.isFan)
            {
@@ -97,6 +98,7 @@ namespace Packing.LevelGeneration
             
            
         }
+        
         private void SpawnItem(ItemData itemData, bool isGoal)
         {
            // foreach (var layer in itemData.layers)
@@ -107,10 +109,14 @@ namespace Packing.LevelGeneration
                     var itemObject = Instantiate(itemData.item, spawnPoints.GetRandomPosition(), Quaternion.identity);
                     itemObject.transform.SetParent(_itemsParent);
                     itemData.goal = isGoal;
-                    _itemsList.Add(itemObject);
+                    _goalItemsList.Add(itemObject);
                     if (isGoal)
                     {
-                        _goalItemsList.Add(itemObject);
+                        _goalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
+                    }
+                    else
+                    {
+                        _optionalItems.Add(itemObject.gameObject.GetComponent<SelectableItem>());
                     }
                 }
 
@@ -149,7 +155,7 @@ namespace Packing.LevelGeneration
         [Button]
         public void IgniteBot()
         {
-            _bot.StartRobo(_goalItemsList);
+            _bot.StartRobot(_goalItemsList);
         }
 
         
@@ -170,9 +176,24 @@ namespace Packing.LevelGeneration
             }
         }
 
+        public List<SelectableItem> GetCurrentGoalsList()
+        {
+            return _goalItems;
+        }
+
+        public List<SelectableItem> GetCurrentOptionalsList()
+        {
+            return _optionalItems;
+        }
+
+        public SelectableItem GetGoalItem(int index)
+        {
+            return _goalItems[index];
+        }
+
         public List<Item> GetAllItemsList()
         {
-            return _itemsList;
+            return _goalItemsList;
         }
     }
 }

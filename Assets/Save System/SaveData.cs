@@ -18,7 +18,9 @@ namespace Save_System
         private static SaveData _instance = null;
         public bool firstTime;
         public int isMagnet;
+        public bool isMagnetAvailable;
         public int isTime;
+        public bool isTimeBoosterAvailable;
         public int haptic;
         public int sfx;
         public int music;
@@ -60,6 +62,8 @@ namespace Save_System
             sfx = data.sfx;
             haptic = data.haptic;
            firstTime = data.firstTime;
+           isMagnetAvailable = data.isMagnetAvailable;
+           isTimeBoosterAvailable = data.isTimeBoosterAvailable;
            level = data.level;
         }//CopyConstructor() end
 
