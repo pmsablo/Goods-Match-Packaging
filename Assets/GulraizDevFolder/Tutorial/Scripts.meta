@@ -1,7 +1,12 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/GulraizDevFolder/Tutorial/Scripts.meta
 guid: c3392398c3eb445e386bacce7801df64
 folderAsset: yes
 DefaultImporter:
+========
+guid: 07a1df86174e849bfad4f7a93c499d68
+PrefabImporter:
+>>>>>>>> 644bb410fa09924c4febc69038b95e56aa426be4:Assets/Art/Environments/Garage/Prefabs/Adjustable wranch blue.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

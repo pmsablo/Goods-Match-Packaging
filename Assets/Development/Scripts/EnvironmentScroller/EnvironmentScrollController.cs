@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Save_System;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,15 +11,15 @@ namespace Packing.UI.WorldScroller
 {
     public class EnvironmentScrollController : MonoBehaviour
     {
-        [SerializeField] private List<GameObject> _objectsToScroll;
-        [SerializeField] private List<Material> backgroundMaterials;
-        [SerializeField] private MeshRenderer backgroundImage;
-        [SerializeField] private float _scrollDistance = 50.0f;
-        [SerializeField] private Button _leftButton;
-        [SerializeField] private Button _rightButton;
-        [SerializeField] private float _movementTime;
-        // public List<string> enviormentName;
-        // public TextMeshProUGUI enviormentNameText;
+        [BoxGroup("References"), SerializeField] List<Worlds> _objectsToScroll;
+        [BoxGroup("References"), SerializeField] List<Material> backgroundMaterials;
+        [BoxGroup("References"), SerializeField] MeshRenderer backgroundImage;
+        [BoxGroup("References"), SerializeField] float _scrollDistance = 50.0f;
+        [BoxGroup("References"), SerializeField] Button _leftButton;
+        [BoxGroup("References"), SerializeField]  Button _rightButton;
+        [BoxGroup("References"), SerializeField]  float _movementTime;
+        [BoxGroup("References"), SerializeField] ProgressionFill _mainfill;
+        [BoxGroup("References"), SerializeField] TextMeshProUGUI enviormentNameText;
         private bool _isScrolling = false;
         private int _currentIndex = 0;
         private int _tempMaterialIndex = 0;
@@ -77,8 +79,18 @@ namespace Packing.UI.WorldScroller
             // Scroll all objects
             for (var index = 0; index < _objectsToScroll.Count; index++)
             {
-                var targetPosition = _objectsToScroll[index].transform.position + Vector3.left * direction * _scrollDistance * steps;
-                _objectsToScroll[index].transform.DOMove(targetPosition, delay).OnComplete(OnScrollComplete).SetEase(Ease.InOutSine);
+                var targetPosition = _objectsToScroll[index].gameObject.position + Vector3.left * direction * _scrollDistance * steps;
+                enviormentNameText.text = _objectsToScroll[_currentIndex].worldName;
+                if (SaveData.Instance.currentProgressionLevel>0)
+                {
+                    _objectsToScroll[_currentIndex].progression.Init();
+                }
+                    // _objectsToScroll[_currentIndex].progression.Init(0);
+                _objectsToScroll[index].gameObject.transform.DOMove(targetPosition, delay).OnComplete((() =>
+                    {
+                        OnScrollComplete();
+                    }))
+                    .SetEase(Ease.InOutSine);
             }
         }
 
@@ -103,8 +115,17 @@ namespace Packing.UI.WorldScroller
 
                 for (var index = 0; index < _objectsToScroll.Count; index++)
                 {
-                    var targetPosition = _objectsToScroll[index].transform.position + Vector3.left * direction * _scrollDistance;
-                    _objectsToScroll[index].transform.DOMove(targetPosition, delay).OnComplete(OnScrollComplete).SetEase(Ease.InOutSine);
+                    var targetPosition = _objectsToScroll[index].gameObject.position + Vector3.left * direction * _scrollDistance;
+                    enviormentNameText.text = _objectsToScroll[_currentIndex].worldName;
+                    if (SaveData.Instance.currentProgressionLevel>0)
+                    {
+                        _objectsToScroll[_currentIndex].progression.Init();
+                    }
+                   
+                    _objectsToScroll[index].gameObject.transform.DOMove(targetPosition, delay).OnComplete((() =>
+                    {
+                        OnScrollComplete();
+                    })).SetEase(Ease.InOutSine);
                 }
             }
         }
@@ -112,12 +133,26 @@ namespace Packing.UI.WorldScroller
         private void OnScrollComplete()
         {
             _isScrolling = false;
+           
             UpdateButtonStates();
         }
 
         private void UpdateButtonStates()
         {
-            ProgressionCanvas.Instance.HandleFill(_currentIndex == SaveData.Instance.currentProgressionLevel);
+            if (SaveData.Instance.currentProgressionLevel>=_currentIndex)
+            {
+                ProgressionCanvas.Instance.HandleFill(true);
+                // if (_currentIndex<SaveData.Instance.currentProgressionLevel)
+                // {
+                //     _mainfill.ShowFull(_objectsToScroll[_currentIndex].totalObjects);
+                // }
+                //
+            }
+            else
+            {
+                ProgressionCanvas.Instance.HandleFill(_currentIndex == SaveData.Instance.currentProgressionLevel);
+ 
+            }
             _leftButton.gameObject.SetActive(_currentIndex > 0);
             _rightButton.gameObject.SetActive(_currentIndex < _objectsToScroll.Count - 1);
         }
@@ -127,4 +162,12 @@ namespace Packing.UI.WorldScroller
             // play sound FX here
         }
     }
+}
+[Serializable]
+public class Worlds
+{
+    public string worldName;
+    public Transform gameObject;
+    public LevelProgression progression;
+    public int totalObjects;
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using DG.Tweening;
 using Packing.Utils;
 using Save_System;
@@ -23,6 +24,7 @@ public class LevelProgression : MonoBehaviour
     [BoxGroup("References/Values"), SerializeField] float _buttonExecutionDelay = 0.25f;
     [BoxGroup("References/Values"), SerializeField] float timer = 0f;
     [BoxGroup("References/Values"), SerializeField] int id;
+    [BoxGroup("References/Values"), SerializeField] List<ProgressionElement> extraItems;
      int _buttonCount;
      Vector3 pos;
      ProgressionElement currentThrownItem;
@@ -30,19 +32,27 @@ public class LevelProgression : MonoBehaviour
      int _mainTarget;
      int _counter;
      int _target;
+     public bool worldComplete;
     void Start()
     {
-        Init();
+        if (SaveData.Instance.currentProgressionLevel is 0)
+        {
+            Init();
+        }
+        //Init();
     }
 
-    public void Init()
+    public  void Init()
     {
+        
         if (id==SaveData.Instance.currentProgressionLevel)
         {
+           
             button.progression = this;
             var room = SaveData.Instance.currentRoomData;
             collectedItems = SaveData.Instance.collectedData;
             _mainTarget = roomItems.Count;
+           
             if (room.Count > 0)
             {
                 foreach (var data in room)
@@ -62,6 +72,7 @@ public class LevelProgression : MonoBehaviour
             _mainfill.Progression(room.Count,_mainTarget);
             SaveData.Instance.collectedData = collectedItems;
             SaveSystem.SaveProgress();
+            print("asdas");
             if (collectedItems.Count is 0)
             {
                 ProgressionCanvas.Instance.LoadMainPanel();
@@ -71,7 +82,7 @@ public class LevelProgression : MonoBehaviour
                 ProgressionCanvas.Instance.LoadProgressionPanel();
             }
         }
-        else if (id > SaveData.Instance.currentProgressionLevel)
+        else if (SaveData.Instance.currentProgressionLevel >id )
         {
             foreach (var data in roomItems)
             {
@@ -79,6 +90,22 @@ public class LevelProgression : MonoBehaviour
                 data.renderer.material = data.orignalMaterial;
                 data.OnSelection();
                 
+            } 
+            foreach (var data in extraItems)
+            {
+               
+                data.renderer.material = data.orignalMaterial;
+                data.OnSelection();
+                
+            }
+            _mainfill.ShowFull(roomItems.Count);
+            if (collectedItems.Count is 0)
+            {
+                ProgressionCanvas.Instance.LoadMainPanel();
+            }
+            else
+            {
+                ProgressionCanvas.Instance.LoadProgressionPanel();
             }
         }
         else
@@ -138,13 +165,12 @@ public class LevelProgression : MonoBehaviour
         SaveData.Instance.currentRoomData.Add(item.type);
         roomItems.Remove(item);
         collectedItems.RemoveAt(0);
-      
         SaveData.Instance.collectedData=collectedItems;
         _counter++;
         _buttonCount--;
         _fill.Progression_WithoutText(_counter,_target);
         _fill.ButtonText(_buttonCount);
-        _mainfill.Progression( SaveData.Instance.currentRoomData.Count,_mainTarget);
+      worldComplete=_mainfill.Progression( SaveData.Instance.currentRoomData.Count,_mainTarget);
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
@@ -169,7 +195,16 @@ public class LevelProgression : MonoBehaviour
                 dataFinish = false;
                 StopThrowing();
                 SaveData.Instance.currentLevel++;
-                SaveSystem.SaveProgress();
+                SaveData.Instance.level++;
+                if (worldComplete)
+                {
+                    SaveData.Instance.currentProgressionLevel++;
+                    SaveData.Instance.currentLevel = 0;
+                    SaveSystem.SaveProgress();
+                    SaveData.Instance.currentRoomData.Clear();
+                    SaveData.Instance.collectedData.Clear();
+                    worldComplete = false;
+                }
                 ProgressionCanvas.Instance.LoadMainPanel();
                 AudioManager.instance.Win();
             }

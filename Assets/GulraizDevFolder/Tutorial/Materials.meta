@@ -1,7 +1,12 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/GulraizDevFolder/Tutorial/Materials.meta
 guid: 8a7b320e325674d4b9da8cdd6fe31dcc
 folderAsset: yes
 DefaultImporter:
+========
+guid: a8ae2d07a47a8455aa1464ed42f0d4b3
+PrefabImporter:
+>>>>>>>> 644bb410fa09924c4febc69038b95e56aa426be4:Assets/Art Side/Prefabs/Kitchen/Green Bucket.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

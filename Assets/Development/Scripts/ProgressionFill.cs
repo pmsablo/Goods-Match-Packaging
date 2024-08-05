@@ -8,15 +8,29 @@ public class ProgressionFill : MonoBehaviour
     [SerializeField] UnityEngine.UI.Image _fill;
     [SerializeField] TMPro.TextMeshProUGUI _currentText;
     [SerializeField] TMPro.TextMeshProUGUI _targetText;
-    public void Progression(float currentValue,float target)
+    public bool Progression(float currentValue,float target)
     {
+        bool worldComplete = false;
         _fill.fillAmount = MapValue(currentValue, 0, target, 0, 1);
+        if (currentValue>=target)
+        {
+            currentValue = target - 1;
+        }
         _currentText.text = $"{currentValue}";
         _targetText.text = $"{target-1}";
         if (_fill.fillAmount is 1)
         {
-            SaveData.Instance.currentProgressionLevel++;
+            worldComplete = true;
         }
+
+        return worldComplete;
+    } 
+    public void ShowFull(float target)
+    {
+        _fill.fillAmount = 1;
+        _currentText.text = $"{target}";
+        _targetText.text = $"{target}";
+       
     } 
     public void Progression_WithoutText(float currentValue,float target)
     {
