@@ -17,9 +17,9 @@ namespace Save_System
         public List<ItemType> collectedData=new();
         private static SaveData _instance = null;
         public bool firstTime;
-        public int isMagnet;
+        public bool isMagnet;
         public bool isMagnetAvailable;
-        public int isTime;
+        public bool isTime;
         public bool isTimeBoosterAvailable;
         public int haptic;
         public int sfx;

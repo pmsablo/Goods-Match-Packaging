@@ -205,11 +205,12 @@ public class LevelProgression : MonoBehaviour
                     SaveData.Instance.collectedData.Clear();
                     worldComplete = false;
                 }
+                SaveSystem.SaveProgress();
                 ProgressionCanvas.Instance.LoadMainPanel();
                 AudioManager.instance.Win();
             }
         });
-        SaveSystem.SaveProgress();
+       
     }
 
  

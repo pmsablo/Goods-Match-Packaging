@@ -125,27 +125,27 @@ namespace Packing.LevelGeneration
         } 
         private void SpawnBoosterItem()
         {
-            if (SaveData.Instance.isMagnet>0)
+            if (SaveData.Instance.isMagnet)
             {
                 var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
-                for (int index = 0; index <  SaveData.Instance.isMagnet; index++)
+                for (int index = 0; index <  1; index++)
                 {
                     var itemObject = Instantiate(_levelsData.magnetBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
                     itemObject.transform.SetParent(_itemsParent);
                     boosters.Add(itemObject);
-                    SaveData.Instance.isMagnet --;
+                    SaveData.Instance.isMagnet =false;
                 }
                
             }
-            if (SaveData.Instance.isTime>0)
+            if (SaveData.Instance.isTime)
             {
                 var spawnPoints = GetSpawnPoints(currentUserdata.difficulty);
-                for (int index = 0; index < SaveData.Instance.isTime; index++)
+                for (int index = 0; index < 1; index++)
                 {
                     var itemObject = Instantiate(_levelsData.timeBoosters, spawnPoints.GetRandomPosition(), Quaternion.identity);
                     itemObject.transform.SetParent(_itemsParent);
                     boosters.Add(itemObject);
-                    SaveData.Instance.isTime --;
+                    SaveData.Instance.isTime =false;
                 }
                
             }

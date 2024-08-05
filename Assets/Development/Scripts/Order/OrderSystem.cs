@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
@@ -26,6 +27,14 @@ namespace Packing.Gameplay
         private void Start()
         {
             _orderBox.orderController = this;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+               LevelComplete();
+            }
         }
 
         public void CallOrder()
