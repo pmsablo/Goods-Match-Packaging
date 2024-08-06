@@ -18,7 +18,7 @@ public class Booster : MonoBehaviour
     {
         magnetBooster.button.image.sprite = magnetBooster.locked;
         timeBooster.button.image.sprite = timeBooster.locked;
-        mainTexxt.text = GameEconomy.GameCash.ToString();
+        GameEconomy.ShowCash(mainTexxt);
         if (SaveData.Instance.level >= 2)
         {
             if (SaveData.Instance.level == 2)

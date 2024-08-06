@@ -77,7 +77,7 @@ namespace Packing.Tutorial
             var currentLevel = SaveData.Instance.currentLevel;
             switch (currentLevel) // Adjust level number for each tutorial below:
             {
-                case 0:
+                case 0 when SaveData.Instance.level == currentLevel:
                     Invoke(nameof(StartIntroTutorial), _handAppearanceDelay);
                     break;
                 // case 200:
