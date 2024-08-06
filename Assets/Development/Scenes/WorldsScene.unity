@@ -9850,7 +9850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6617132486152631615, guid: 79a7f5f9be0504b6394c0157878bc065, type: 3}
       propertyPath: _supportingItemsData.supportingItemsList.Array.data[5].supportingItemType
-      value: 210
+      value: 123
       objectReference: {fileID: 0}
     - target: {fileID: 6617132486152631615, guid: 79a7f5f9be0504b6394c0157878bc065, type: 3}
       propertyPath: _supportingItemsData.supportingItemsList.Array.data[6].supportingItemType
