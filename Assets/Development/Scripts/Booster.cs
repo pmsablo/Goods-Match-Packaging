@@ -14,10 +14,12 @@ public class Booster : MonoBehaviour
     private bool isMagnetAvailable = true;
     private bool isTimeBoosterAvailable = true;
     public TextMeshProUGUI mainTexxt;
+    public GameObject magnetHand;
     public void Start()
     {
         magnetBooster.button.image.sprite = magnetBooster.locked;
         timeBooster.button.image.sprite = timeBooster.locked;
+        
         GameEconomy.ShowCash(mainTexxt);
         if (SaveData.Instance.level >= 2)
         {
@@ -25,9 +27,11 @@ public class Booster : MonoBehaviour
             {
                 SaveData.Instance.isMagnetAvailable = true;
                 magnetBooster.button.image.sprite = magnetBooster.unlock;
+                magnetHand.SetActive(true);
             }
             else
             {
+                
                 magnetBooster.priceButton.gameObject.SetActive(true);
                 magnetBooster.button.image.sprite = magnetBooster.grayUnlocked;
                 magnetBooster.button.interactable = false;

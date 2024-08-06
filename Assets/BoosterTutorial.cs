@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class BoosterTutorial : MonoBehaviour
 {
- 
+    public GameObject magnetHand;
     void Start()
     {
         
     }
 
-   
-    void Update()
-    {
-        
-    }
 }
