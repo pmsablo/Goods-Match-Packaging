@@ -347,7 +347,7 @@ MonoBehaviour:
     isEarthquake: 0
     difficulty: 0
     goals:
-    - item: {fileID: -7760628167644483651, guid: 6cfaffd1e32dd4e4691eaf6c0b339586, type: 3}
+    - item: {fileID: 4267817379102498177, guid: 6cfaffd1e32dd4e4691eaf6c0b339586, type: 3}
       count: 1
       goal: 0
     - item: {fileID: -1227715975766627573, guid: 1a590792f059345c29771fd19df581f5, type: 3}
