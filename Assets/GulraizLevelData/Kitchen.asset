@@ -39,7 +39,7 @@ MonoBehaviour:
       Orders:
       - orderInfo: 25000000130000002d0000001a0000004b000000
   - time: 120
-    isBot: 1
+    isBot: 0
     isFan: 0
     isEarthquake: 0
     difficulty: 1
@@ -163,7 +163,7 @@ MonoBehaviour:
       - orderInfo: 2b000000120000001e0000005300000011000000
       - orderInfo: 4d000000180000001b00000052000000
   - time: 150
-    isBot: 1
+    isBot: 0
     isFan: 0
     isEarthquake: 0
     difficulty: 1
@@ -329,7 +329,7 @@ MonoBehaviour:
       - orderInfo: 1d00000044000000090000006f00000034000000
       - orderInfo: 300000003b00000073000000
   - time: 300
-    isBot: 0
+    isBot: 1
     isFan: 0
     isEarthquake: 0
     difficulty: 1
@@ -361,7 +361,7 @@ MonoBehaviour:
     - item: {fileID: -5213755944965607107, guid: 31be4482125b7ab4ba606644087a3c81, type: 3}
       count: 3
       goal: 1
-    - item: {fileID: -3859232016064737251, guid: 92135e70c2978e54587b7713aacf0290, type: 3}
+    - item: {fileID: -3859232016064737251, guid: a770702292c3747cbb63a69df1091bf2, type: 3}
       count: 3
       goal: 1
     - item: {fileID: 3562660542929448037, guid: bd027ee953982834fb31202841ac5132, type: 3}

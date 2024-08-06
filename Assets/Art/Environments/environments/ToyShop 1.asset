@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
   - time: 75
-    isBot: 0
+    isBot: 1
     isFan: 0
     isEarthquake: 0
     difficulty: 1
@@ -347,7 +347,7 @@ MonoBehaviour:
       goal: 1
     - item: {fileID: 2491810840531021765, guid: 7a16db1ab04f54e0f87eca1ceac1365f, type: 3}
       count: 1
-      goal: 0
+      goal: 1
     optionals:
     - item: {fileID: 4021417120713969230, guid: b46aeb4440ad8364185f33997747c5e6, type: 3}
       count: 4

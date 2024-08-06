@@ -57,7 +57,7 @@ public class TimerController : MonoBehaviour
     void Start()
     {
         purchaseButton.onClick.AddListener(PurchasePanel);
-        if (SaveData.Instance.level >=0)
+        if (SaveData.Instance.level >=7)
         {
             freezeButton.image.sprite = freezeUi;
             if (!SaveData.Instance.firstTimeFreeze)

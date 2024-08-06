@@ -146,7 +146,7 @@ public class BotController : MonoBehaviour
                                     StoreItem(goals[counter]);
 
                                     // Trigger the tutorial if it hasn't been triggered yet
-                                    if (!tutorialTriggered && !_tutorialController.IsRobotTutorial && SaveData.Instance.currentLevel == 1)
+                                    if (!tutorialTriggered && !_tutorialController.IsRobotTutorial && SaveData.Instance.currentLevel == 4)
                                     {
                                         tutorialTriggered = true;
                                         _tutorialController.StartRobotTutorial();
