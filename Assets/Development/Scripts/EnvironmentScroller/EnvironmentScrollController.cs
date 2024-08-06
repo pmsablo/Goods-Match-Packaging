@@ -83,7 +83,8 @@ namespace Packing.UI.WorldScroller
                 enviormentNameText.text = _objectsToScroll[_currentIndex].worldName;
                 if (SaveData.Instance.currentProgressionLevel>0)
                 {
-                    _objectsToScroll[_currentIndex].progression.Init();
+                    Debug.LogError("pp"+_currentIndex);
+                    _objectsToScroll[_currentIndex].progression.LoadFill();
                 }
                     // _objectsToScroll[_currentIndex].progression.Init(0);
                 _objectsToScroll[index].gameObject.transform.DOMove(targetPosition, delay).OnComplete((() =>
@@ -117,11 +118,15 @@ namespace Packing.UI.WorldScroller
                 {
                     var targetPosition = _objectsToScroll[index].gameObject.position + Vector3.left * direction * _scrollDistance;
                     enviormentNameText.text = _objectsToScroll[_currentIndex].worldName;
+                    // if (SaveData.Instance.currentProgressionLevel>0)
+                    // {
+                    //     _objectsToScroll[_currentIndex].progression.Init();
+                    // }
                     if (SaveData.Instance.currentProgressionLevel>0)
                     {
-                        _objectsToScroll[_currentIndex].progression.Init();
+                        Debug.LogError("pp"+_currentIndex);
+                        _objectsToScroll[_currentIndex].progression.LoadFill();
                     }
-                   
                     _objectsToScroll[index].gameObject.transform.DOMove(targetPosition, delay).OnComplete((() =>
                     {
                         OnScrollComplete();
@@ -133,8 +138,9 @@ namespace Packing.UI.WorldScroller
         private void OnScrollComplete()
         {
             _isScrolling = false;
-           
             UpdateButtonStates();
+           
+           
         }
 
         private void UpdateButtonStates()

@@ -363,7 +363,7 @@ MonoBehaviour:
     Text: {fileID: 2139121372}
   timeBooster:
     button: {fileID: 639517346}
-    unlock: {fileID: 21300000, guid: 1449ccdd66b9e4c9cbb3547787f646c1, type: 3}
+    unlock: {fileID: 21300000, guid: 8856ece4eae4d41468ca6b4d677ed6b3, type: 3}
     locked: {fileID: 21300000, guid: 7f44fb6dd76104c36bbff24b6b033dfd, type: 3}
     grayUnlocked: {fileID: 21300000, guid: 235c34e4abb984001bc1046930df10fe, type: 3}
     price: 100
@@ -19169,7 +19169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1d72bae1b084493b2c37cf92fd56d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 33
+  type: 32
   renderer: {fileID: 846217270104005197}
   orignalMaterial: {fileID: 2100000, guid: 3c46288dfa8bd4b40adf2289f2194758, type: 2}
   paint: []

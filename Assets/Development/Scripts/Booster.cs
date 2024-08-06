@@ -61,7 +61,8 @@ public class Booster : MonoBehaviour
     public void MagnetBooster()
     {
         SaveData.Instance.isMagnet = true;
-        magnetBooster.button.image.sprite = magnetBooster.grayUnlocked; 
+        magnetBooster.button.image.sprite = magnetBooster.grayUnlocked;
+        magnetBooster.button.interactable = false;
     }
 
     public void BuyMagnetBooster()
@@ -86,8 +87,9 @@ public class Booster : MonoBehaviour
     }
     public void TimeBooster()
     {
-        SaveData.Instance.isMagnet = true;
-        magnetBooster.button.image.sprite = magnetBooster.grayUnlocked; 
+        SaveData.Instance.isTime = true;
+        timeBooster.button.image.sprite = timeBooster.grayUnlocked;
+        timeBooster.button.interactable = false;
     }
 }
 

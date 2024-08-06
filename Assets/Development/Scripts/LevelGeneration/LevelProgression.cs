@@ -32,10 +32,11 @@ public class LevelProgression : MonoBehaviour
      int _mainTarget;
      int _counter;
      int _target;
+     private int roomCount;
      public bool worldComplete;
     void Start()
     {
-        if (SaveData.Instance.currentProgressionLevel is 0)
+        //if (SaveData.Instance.currentProgressionLevel is 0)
         {
             Init();
         }
@@ -57,7 +58,7 @@ public class LevelProgression : MonoBehaviour
             {
                 foreach (var data in room)
                 {
-                    var item = roomItems.Find(item => item.type == data);
+                    var item = roomItems.Find(_item => _item.type == data);
                     roomItems.Remove(item);
                     item.renderer.material = item.orignalMaterial;
                     item.OnSelection();
@@ -99,14 +100,7 @@ public class LevelProgression : MonoBehaviour
                 
             }
             _mainfill.ShowFull(roomItems.Count);
-            if (collectedItems.Count is 0)
-            {
-                ProgressionCanvas.Instance.LoadMainPanel();
-            }
-            else
-            {
-                ProgressionCanvas.Instance.LoadProgressionPanel();
-            }
+           
         }
         else
         {
@@ -114,7 +108,23 @@ public class LevelProgression : MonoBehaviour
         }
        
     }
-   
+
+    public void LoadFill()
+    {
+        if(SaveData.Instance.currentProgressionLevel ==id)
+        {
+            _mainfill.Progression(SaveData.Instance.currentRoomData.Count,_mainTarget);
+        }
+        else if (SaveData.Instance.currentProgressionLevel > id)
+        {
+            _mainfill.ShowFull(roomItems.Count);
+        }
+        else
+        {
+            print("Lock");
+        }
+        
+    }
     private void Update()
     {
         if (isButtonHeld)
