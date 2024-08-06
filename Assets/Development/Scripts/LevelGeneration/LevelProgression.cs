@@ -57,11 +57,14 @@ public class LevelProgression : MonoBehaviour
                 foreach (var data in room)
                 {
                     var item = roomItems.Find(_item => _item.type == data);
+                   
                     roomItems.Remove(item);
                     if ( item && item.orignalMaterial &&  item.renderer)
                     {
+                        UpdateMaterialOnItemsFilled(item.type);
                         item.renderer.material = item.orignalMaterial;
                          item.OnSelection();
+                         
                     }
                     else
                     {
@@ -206,7 +209,7 @@ public class LevelProgression : MonoBehaviour
             item.renderer.material = item.orignalMaterial;
             item.OnSelection();
             spwanItem.gameObject.SetActive(false);
-            UpdateMaterialOnItemsFilled();
+            UpdateMaterialOnItemsFilled(currentThrownItem.type);
             if (dataFinish)
             {
                 collectedItems.Clear();
@@ -244,14 +247,14 @@ public class LevelProgression : MonoBehaviour
         }
       
     }
-    private void UpdateMaterialOnItemsFilled()
+    private void UpdateMaterialOnItemsFilled(ItemType type)
     {
         Debug.Log("UpdateMaterialOnItemsFilled() method called!");
         foreach (var supportingItemData in _supportingItemsData.supportingItemsList)
         {
-            if (supportingItemData.roomItemsList.Contains(currentThrownItem.type))
+            if (supportingItemData.roomItemsList.Contains(type))
             {
-                supportingItemData.roomItemsList.Remove(currentThrownItem.type);
+                supportingItemData.roomItemsList.Remove(type);
                 if (supportingItemData.roomItemsList.Count == 0)
                 {
                     supportingItemData.supportingItemElement.SetMaterial(supportingItemData.updatedSupportingItemMaterial);

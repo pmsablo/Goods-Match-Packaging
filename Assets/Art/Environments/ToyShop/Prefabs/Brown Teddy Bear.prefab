@@ -150,9 +150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
-  customRotation: {x: 0, y: 0, z: 0}
+  customRotation: {x: -25, y: 90, z: 0}
   type: 71
   isSelected: 0
+  booster: 0
+  startScale: {x: 0, y: 0, z: 0}
+  notAvailable: 0
 --- !u!114 &4223835372106360458
 MonoBehaviour:
   m_ObjectHideFlags: 0

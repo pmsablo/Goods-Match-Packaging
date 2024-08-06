@@ -101,7 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 0}
   collider: {fileID: 0}
-  customRotation: {x: 25, y: 90, z: 0}
+  customRotation: {x: -25, y: 90, z: 0}
   type: 34
   isSelected: 0
   booster: 0
