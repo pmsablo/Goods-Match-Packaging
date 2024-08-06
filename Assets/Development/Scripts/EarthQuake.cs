@@ -28,7 +28,7 @@ public class EarthQuake : MonoBehaviour
             allData.Add(item);
         }
         Invoke(nameof(StartEarthQuake),
-            30);
+            10);
     }
     
     [Button]
