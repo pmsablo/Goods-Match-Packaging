@@ -289,12 +289,6 @@ MonoBehaviour:
     - item: {fileID: 8206169807903836459, guid: 101322864109c104f91b6d1c5cb8a8e1, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: 7364132418105536875, guid: 7e95bc5799a173c48b307a56951f68a7, type: 3}
-      count: 1
-      goal: 1
-    - item: {fileID: -809609313940568873, guid: a91d6de27b611274fa855e310690ecd4, type: 3}
-      count: 1
-      goal: 1
     optionals:
     - item: {fileID: 1036695947744303248, guid: 3900cc8a684f54249894cfb0a152d3e7, type: 3}
       count: 4
@@ -311,22 +305,19 @@ MonoBehaviour:
     - item: {fileID: 8796475183756771698, guid: 9690bc74c326e23409648cde0adeb714, type: 3}
       count: 4
       goal: 0
-    - item: {fileID: -4697399843529917861, guid: f10b9f3830a1a4ce9b47a3af2d17f44f, type: 3}
+    - item: {fileID: 3704550047279621707, guid: c1071023909828445a4a603fa32a0371, type: 3}
       count: 3
       goal: 0
-    - item: {fileID: 779251957814046310, guid: 8d2920d53d6da9f42a5abbb9f07c4c51, type: 3}
+    - item: {fileID: 2185409607629248757, guid: e68c98da9788b8b479328bbb2f35eb3f, type: 3}
       count: 2
       goal: 0
-    - item: {fileID: -4629385716582253528, guid: ab150c7d343f9d541a826bd17e470c25, type: 3}
-      count: 2
-      goal: 0
-    - item: {fileID: -754274895659646229, guid: d41e0eadcba873d44a573b81762592e8, type: 3}
+    - item: {fileID: 9110391645735970981, guid: 1b45510f83d441540a046c4bd26c26d1, type: 3}
       count: 2
       goal: 0
     orderData:
       Orders:
-      - orderInfo: 01000000230000004000000084000000
-      - orderInfo: 0a000000480000003f0000006c0000006b000000
+      - orderInfo: 010000002300000040000000
+      - orderInfo: 0a000000480000003f000000
   - time: 300
     isBot: 0
     isFan: 0
@@ -382,6 +373,6 @@ MonoBehaviour:
     orderData:
       Orders:
       - orderInfo: 6c000000d3000000d40000006b0000006c000000
-      - orderInfo: 840000006b0000006c000000690000006b000000
+      - orderInfo: 840000006b0000006c0000006b000000
   magnetBoosters: {fileID: -6779567300161942727, guid: 326ca1df7a4305345828802aebd1714f, type: 3}
   timeBoosters: {fileID: 4803275909857973371, guid: 8acb4202f4db344979ef4c04ea978ad4, type: 3}
