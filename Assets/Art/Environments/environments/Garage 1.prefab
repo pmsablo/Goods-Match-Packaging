@@ -96,7 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1d72bae1b084493b2c37cf92fd56d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 217
+  type: 215
   renderer: {fileID: 2942813001052040884}
   orignalMaterial: {fileID: 2100000, guid: c64b3e09293aeb5479ad66cddefd3351, type: 2}
   paint: []
@@ -1301,7 +1301,7 @@ Transform:
   m_GameObject: {fileID: 1113306848998603342}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.5, y: 15.54, z: -13.8}
+  m_LocalPosition: {x: -8.18, y: 15.54, z: -14.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2933,7 +2933,7 @@ Transform:
   m_GameObject: {fileID: 3502480398426657268}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.5, y: 15.24, z: -13.8}
+  m_LocalPosition: {x: -9.3, y: 14.86, z: -14.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3377,7 +3377,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fc62ed5bae5cb43c3a191831935c87c4, type: 2}
+  - {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3411,7 +3411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1d72bae1b084493b2c37cf92fd56d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 218
+  type: 216
   renderer: {fileID: 9118230120099445796}
   orignalMaterial: {fileID: 2100000, guid: c64b3e09293aeb5479ad66cddefd3351, type: 2}
   paint: []
@@ -4608,26 +4608,26 @@ MonoBehaviour:
       supportingItemElement: {fileID: 373419085345708463}
       updatedSupportingItemMaterial: {fileID: 2100000, guid: c64b3e09293aeb5479ad66cddefd3351, type: 2}
       roomItemsList: b3000000b4000000b2000000b1000000
-    - supportingItemType: 217
+    - supportingItemType: 215
       supportingItemElement: {fileID: 1731663875480606952}
       updatedSupportingItemMaterial: {fileID: 2100000, guid: c64b3e09293aeb5479ad66cddefd3351, type: 2}
       roomItemsList: bd000000be000000bf000000c2000000bc000000bb000000b7000000b9000000b6000000b8000000b5000000ba000000
-    - supportingItemType: 218
+    - supportingItemType: 216
       supportingItemElement: {fileID: 69062904423566884}
       updatedSupportingItemMaterial: {fileID: 2100000, guid: c64b3e09293aeb5479ad66cddefd3351, type: 2}
       roomItemsList: 87000000860000008500000088000000cf000000890000008a0000008b0000008d0000009000000091000000920000008f0000008e0000009f000000a00000009e000000a100000098000000d00000009a0000009d0000009c0000009b0000009300000097000000940000009500000096000000a4000000a3000000a6000000a2000000a5000000
     - supportingItemType: 212
       supportingItemElement: {fileID: 4990396889537002923}
       updatedSupportingItemMaterial: {fileID: -1627570620497145581, guid: 398b2a39c732249f8a53b47f4f80f16c, type: 3}
-      roomItemsList: db000000dc0000006b0000006c000000
+      roomItemsList: 3a000000d60000006b0000006c000000
     - supportingItemType: 213
       supportingItemElement: {fileID: 2218861575406254638}
       updatedSupportingItemMaterial: {fileID: -1627570620497145581, guid: 398b2a39c732249f8a53b47f4f80f16c, type: 3}
-      roomItemsList: db000000dc0000006b0000006c000000
+      roomItemsList: d5000000d60000006b0000006c000000
     - supportingItemType: 121
       supportingItemElement: {fileID: 6400813676313771496}
       updatedSupportingItemMaterial: {fileID: -1627570620497145581, guid: 398b2a39c732249f8a53b47f4f80f16c, type: 3}
-      roomItemsList: 6b0000006c000000d7000000
+      roomItemsList: 6b0000006c000000d4000000
   spwanPoint: {fileID: 0}
   button: {fileID: 0}
   whiteMaterial: {fileID: 2100000, guid: 3443dfca9006f4aa9ba59d8a1f4b7b44, type: 2}
@@ -4639,7 +4639,10 @@ MonoBehaviour:
   _buttonExecutionDelay: 0.25
   timer: 0
   id: 2
-  extraItems: []
+  extraItems:
+  - {fileID: 2218861575406254638}
+  - {fileID: 4990396889537002923}
+  - {fileID: 6400813676313771496}
   worldComplete: 0
 --- !u!1 &5185067023664633210
 GameObject:
