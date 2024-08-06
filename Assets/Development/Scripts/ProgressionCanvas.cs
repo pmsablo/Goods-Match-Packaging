@@ -30,9 +30,13 @@ public class ProgressionCanvas : MonoBehaviour
     void Start()
     {
         _cash.SetText(GameEconomy.GameCash.ToString());
-        _level.SetText($"Level { SaveData.Instance.level+1}");
+        
     }
 
+    public void LoadLevel()
+    {
+        _level.SetText($"Level { SaveData.Instance.level+1}");
+    }
     public void LoadProgressionPanel()
     {
         _sideButtons.SetActive(false);

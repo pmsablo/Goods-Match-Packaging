@@ -25,6 +25,7 @@ namespace Save_System
         public int sfx;
         public int music;
 
+        public int UITutorial;
        // public bool get;
         //===================================================
         // PROPERTIES
@@ -65,6 +66,7 @@ namespace Save_System
            isMagnetAvailable = data.isMagnetAvailable;
            isTimeBoosterAvailable = data.isTimeBoosterAvailable;
            level = data.level;
+           UITutorial = data.UITutorial;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);
