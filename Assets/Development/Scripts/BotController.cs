@@ -179,6 +179,7 @@ public class BotController : MonoBehaviour
         {
             goals.Add(item.GetComponent<SelectableItem>());
         }
+        ShuffleList(goals);
         gameObject.SetActive(true);
         deltaTime = delay;
         startPos = transform.position;
@@ -191,7 +192,19 @@ public class BotController : MonoBehaviour
         });
         allTweens.Add(moveTween);
     }
-
+    void ShuffleList(List<SelectableItem> list)
+    {
+        System.Random rng = new System.Random();
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = rng.Next(n + 1);
+            SelectableItem value = list[k];
+            list[k] = list[n];
+            list[n] = value;
+        }
+    }
     public void ResetRobot()
     {
         if (target)

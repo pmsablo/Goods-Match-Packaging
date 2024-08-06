@@ -33,6 +33,7 @@
     <explicitExcludes>
       <Path>.git</Path>
       <Path>.idea</Path>
+      <Path>GoodsPackaging_BurstDebugInformation_DoNotShip</Path>
       <Path>Logs</Path>
       <Path>Packing-Merge-Prototype_BurstDebugInformation_DoNotShip</Path>
       <Path>Temp</Path>

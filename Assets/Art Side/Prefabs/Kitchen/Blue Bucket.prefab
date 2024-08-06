@@ -31,8 +31,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 5, y: 5, z: 5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7993585361323097825}
   m_Father: {fileID: 0}
@@ -66,7 +66,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -2766246112926053746, guid: 8091862381393154592c24629c70b03d, type: 3}
+  m_Mesh: {fileID: -944563635335726766, guid: bf246662258874476b24da5248edb069, type: 3}
 --- !u!54 &9100301832364970321
 Rigidbody:
   m_ObjectHideFlags: 0
