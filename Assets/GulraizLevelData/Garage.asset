@@ -157,8 +157,8 @@ MonoBehaviour:
       - orderInfo: c7000000c5000000a9000000
   - time: 150
     isBot: 0
-    isFan: 0
-    isEarthquake: 1
+    isFan: 1
+    isEarthquake: 0
     difficulty: 0
     goals:
     - item: {fileID: 830886639296040689, guid: 9176ebf8aff9f45708dfacbb59338948, type: 3}
@@ -231,9 +231,9 @@ MonoBehaviour:
       - orderInfo: ae000000b4000000b5000000
       - orderInfo: b0000000ce000000a5000000cf000000
       - orderInfo: b20000009c00000095000000
-  - time: 180
-    isBot: 0
-    isFan: 1
+  - time: 200
+    isBot: 1
+    isFan: 0
     isEarthquake: 0
     difficulty: 0
     goals:
@@ -307,9 +307,9 @@ MonoBehaviour:
       - orderInfo: a300000090000000a1000000b3000000
       - orderInfo: 910000008800000092000000
       - orderInfo: 8e0000008f00000096000000
-  - time: 200
+  - time: 250
     isBot: 0
-    isFan: 0
+    isFan: 1
     isEarthquake: 0
     difficulty: 0
     goals:
@@ -386,7 +386,7 @@ MonoBehaviour:
       - orderInfo: a4000000970000009d0000008b000000
       - orderInfo: 9b00000089000000a00000008a000000
       - orderInfo: 9e000000d0000000b4000000
-  - time: 250
+  - time: 300
     isBot: 0
     isFan: 0
     isEarthquake: 0
