@@ -24,8 +24,8 @@ namespace Save_System
         public int haptic;
         public int sfx;
         public int music;
-
-        public int UITutorial;
+        public bool firstTimeFreeze;
+        public int freezeBooster;
        // public bool get;
         //===================================================
         // PROPERTIES
@@ -66,7 +66,8 @@ namespace Save_System
            isMagnetAvailable = data.isMagnetAvailable;
            isTimeBoosterAvailable = data.isTimeBoosterAvailable;
            level = data.level;
-           UITutorial = data.UITutorial;
+           freezeBooster = data.freezeBooster;
+           firstTimeFreeze = data.firstTimeFreeze;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

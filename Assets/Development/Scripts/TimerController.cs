@@ -1,8 +1,13 @@
 using System;
 using System.Collections;
+using DefaultNamespace;
 using Development.Scripts;
+using Helpers;
+using Save_System;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TimerController : MonoBehaviour
 {
@@ -11,7 +16,13 @@ public class TimerController : MonoBehaviour
     IEnumerator coroutine;
     public float freezeTime;
     public float _freezeTime;
-
+    public GameObject counterObject;
+    public TextMeshProUGUI counterText;
+    public TextMeshProUGUI levelText;
+    public Button purchaseButton;
+    public Button freezeButton;
+    public Sprite freezeUi;
+    public GameObject purchasePanel;
     void OnEnable()
     {
         EventSystem._time += AddExtraTime;
@@ -22,8 +33,50 @@ public class TimerController : MonoBehaviour
         EventSystem._time -= AddExtraTime;
     }
 
+    public void PurchasePanel()
+    {
+        levelText.text = $"Level {SaveData.Instance.level + 1}";
+        purchasePanel.SetActive(true);
+        
+    }
+
+    public void BuyBooster()
+    {
+        if (GameEconomy.GameCash.ToInt()>=10)
+        {
+            GameEconomy.GameCash -= new Money(100);
+            UIController.Instance.UpdateCash();
+            SaveData.Instance.freezeBooster += 1;
+            freezeButton.interactable = true;
+            counterObject.SetActive(true);
+            counterText.text = SaveData.Instance.freezeBooster.ToString();
+            purchaseButton.gameObject.SetActive(false);
+        }
+        SaveSystem.SaveProgress();
+    }
     void Start()
     {
+        purchaseButton.onClick.AddListener(PurchasePanel);
+        if (SaveData.Instance.level >=0)
+        {
+            freezeButton.image.sprite = freezeUi;
+            if (!SaveData.Instance.firstTimeFreeze)
+            {
+                SaveData.Instance.firstTimeFreeze = true;
+                SaveData.Instance.freezeBooster = 3;
+            }
+            if (SaveData.Instance.freezeBooster>0)
+            {
+                freezeButton.interactable = true;
+                counterObject.SetActive(true);
+                counterText.text = SaveData.Instance.freezeBooster.ToString();
+            }
+            else
+            {
+                purchaseButton.gameObject.SetActive(true);
+            }
+            SaveSystem.SaveProgress();
+        }
         StartTimer();
     }
 
@@ -50,12 +103,26 @@ public class TimerController : MonoBehaviour
     [Button]
     public void Freeze()
     {
-        _freezeTime += freezeTime;
-        if (coroutine is null)
+        if (SaveData.Instance.freezeBooster>0)
         {
-            coroutine = FreezeLogic();
-            StartCoroutine(coroutine);
+            _freezeTime += freezeTime;
+            if (coroutine is null)
+            {
+                coroutine = FreezeLogic();
+                StartCoroutine(coroutine);
+            }
+
+            SaveData.Instance.freezeBooster--;
+            counterText.text = SaveData.Instance.freezeBooster.ToString();
+            SaveSystem.SaveProgress();
+            freezeButton.interactable = false;
+            if (SaveData.Instance.freezeBooster <= 0)
+            {
+                counterObject.SetActive(false);
+                purchaseButton.gameObject.SetActive(true);
+            }
         }
+       
     }
 
     IEnumerator FreezeLogic()
@@ -72,6 +139,10 @@ public class TimerController : MonoBehaviour
         _freezeEffect.SetActive(false);
         ResumeTimer();
         coroutine = null;
+        if (SaveData.Instance.freezeBooster>0)
+        {
+            freezeButton.interactable = true;
+        }
     }
 
     // public void Freeze()
