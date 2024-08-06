@@ -27,6 +27,7 @@ public class Booster : MonoBehaviour
             {
                 SaveData.Instance.isMagnetAvailable = true;
                 magnetBooster.button.image.sprite = magnetBooster.unlock;
+                magnetBooster.off.SetActive(false);
                 magnetHand.SetActive(true);
             }
             else
@@ -47,6 +48,7 @@ public class Booster : MonoBehaviour
             {
                 SaveData.Instance.isMagnetAvailable = true;
                 timeBooster.button.image.sprite = timeBooster.unlock;
+                timeBooster.off.SetActive(false);
             }  
             else
             {
@@ -107,4 +109,6 @@ public class BoosterButton
     public int price;
      public Button priceButton;
     public TextMeshProUGUI Text;
+    public GameObject off;
+
 }

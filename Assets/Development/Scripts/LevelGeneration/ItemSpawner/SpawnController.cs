@@ -85,18 +85,17 @@ namespace Packing.LevelGeneration
            {
                _earthQuake.LoadData(_goalItemsList);
            }
-           if (currentUserdata.isFan)
-           {
-               _fan.SetActive(true);
-           }
+          
             Invoke(nameof(OffCollider),4);
         }
 
         public void OffCollider()
         {
             colliders.SetActive(false);
-            
-           
+            if (currentUserdata.isFan)
+            {
+                _fan.SetActive(true);
+            }
         }
         
         private void SpawnItem(ItemData itemData, bool isGoal)

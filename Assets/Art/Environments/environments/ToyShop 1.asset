@@ -114,7 +114,7 @@ MonoBehaviour:
       - orderInfo: 200000002e000000210000004c000000
   - time: 150
     isBot: 0
-    isFan: 0
+    isFan: 1
     isEarthquake: 0
     difficulty: 1
     goals:
@@ -194,8 +194,8 @@ MonoBehaviour:
       - orderInfo: 26000000450000007d0000007e0000007f000000
       - orderInfo: 80000000810000007e000000820000000c00000000000000
   - time: 150
-    isBot: 1
-    isFan: 0
+    isBot: 0
+    isFan: 1
     isEarthquake: 0
     difficulty: 1
     goals:
@@ -266,7 +266,7 @@ MonoBehaviour:
       - orderInfo: 3a000000500000000600000016000000
       - orderInfo: 410000003d0000002f000000
   - time: 200
-    isBot: 1
+    isBot: 0
     isFan: 0
     isEarthquake: 0
     difficulty: 1

@@ -23,6 +23,7 @@ public class TimerController : MonoBehaviour
     public Button freezeButton;
     public Sprite freezeUi;
     public GameObject purchasePanel;
+    public GameObject lvlText;
     void OnEnable()
     {
         EventSystem._time += AddExtraTime;
@@ -57,9 +58,10 @@ public class TimerController : MonoBehaviour
     void Start()
     {
         purchaseButton.onClick.AddListener(PurchasePanel);
-        if (SaveData.Instance.level >=7)
+        if (SaveData.Instance.level >=6)
         {
             freezeButton.image.sprite = freezeUi;
+            lvlText.SetActive(false);
             if (!SaveData.Instance.firstTimeFreeze)
             {
                 SaveData.Instance.firstTimeFreeze = true;
