@@ -10588,6 +10588,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1790287626}
     - target: {fileID: 752414370909318144, guid: 2ed8dd57c60be4c4ea35456aa113ec6f, type: 3}
+      propertyPath: extraItems.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 752414370909318144, guid: 2ed8dd57c60be4c4ea35456aa113ec6f, type: 3}
       propertyPath: _supportingItemsData.supportingItemsList.Array.data[2].supportingItemType
       value: 104
       objectReference: {fileID: 0}

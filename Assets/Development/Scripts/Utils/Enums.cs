@@ -217,6 +217,8 @@ namespace Packing.Utils
       GrayPaint,
       RedPaint,
       LightBluePaint,
+        ComputerTable,
+        ToolkitBoard,
     }
     
     public enum LayerOrders
