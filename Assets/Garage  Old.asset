@@ -76,46 +76,46 @@ MonoBehaviour:
     isEarthquake: 0
     difficulty: 0
     goals:
-    - item: {fileID: -5102982994245680738, guid: 3f76a2fcfd7e643cb9b5685c7e1a6596, type: 3}
+    - item: {fileID: 782339910236108115, guid: 758dfb07f88c64030915e3ebcbedd03e, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: 6560115407989913973, guid: 240dacdbb07e44c088b1a4d3ef783f53, type: 3}
+    - item: {fileID: -1741804295778501497, guid: 8743f315183b4464c93cb1befd3c1948, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -149316058691822956, guid: 5e2fb565d95a647f5a02001a0c66ee74, type: 3}
+    - item: {fileID: 4701668516247263963, guid: 746fc9d85811e4e46b84e07016690f6c, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -6680759441314330929, guid: ba2434a52671449509c7563975452d9b, type: 3}
+    - item: {fileID: 6386076037844266464, guid: c3b44013a94474b04b76f15dff4d2b3e, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: 2114154909482969263, guid: bc49aae6aa8164adcb511f974e3c8379, type: 3}
+    - item: {fileID: -6623100106584643677, guid: 59d29e21fc75142309def8383685e8fc, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -6747670310582570418, guid: cab80c22c4e78465398aa636dee5c802, type: 3}
+    - item: {fileID: 4327140387555523941, guid: c37aaf187398d43a48c69ceb37e51a58, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: 8145326035129973078, guid: 813d08c5b9d6243449d103cbf928e96f, type: 3}
+    - item: {fileID: -6360375610788348884, guid: 2e62e23d0c9fd49a8a132e2bde878383, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -4543161946843042869, guid: 71a8ea41c0a2646dea926dcdb5f00fad, type: 3}
+    - item: {fileID: -8796795509160581989, guid: b8e9c582585bf4af09dc3f5647e8ddb5, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -8946652745187182287, guid: 52f29022a27df44a1ba3f43fe6497d9b, type: 3}
+    - item: {fileID: 1079684684566517553, guid: 93b5460e431e9422c869d278baa4c322, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -9067584330671018254, guid: 99acf383487834aa7a11a2a3a83758d7, type: 3}
+    - item: {fileID: 5250453059402849215, guid: 7cfe4cf1e22a0465bb4bbfbc714831c1, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: 1006987867538030753, guid: b8ca9d7707f3743fbb76fae7203308a4, type: 3}
+    - item: {fileID: -3164339110904575371, guid: 3687d38aa5fdb4586b59f7c039045f18, type: 3}
       count: 1
       goal: 0
     - item: {fileID: -7977206927202151472, guid: 91555d3b9606d428b9ce41ea7c36f612, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -8497710806046372964, guid: 7e67cfa10178c43e6bb5015a5b06e33b, type: 3}
+    - item: {fileID: -493920987908274557, guid: 50bf6d35f13bf4a7ba0a82b12c8057f3, type: 3}
       count: 1
       goal: 0
-    - item: {fileID: -1573095193961830763, guid: b3679c61cf5864d2f9cb7b59aa834301, type: 3}
+    - item: {fileID: -1305874879422019633, guid: 03d3a9bf1186c45a69626e93bbb9e63d, type: 3}
       count: 1
       goal: 0
     optionals:
