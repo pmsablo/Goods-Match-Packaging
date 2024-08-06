@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -4682754472377096423}
   - component: {fileID: 3687537832556182724}
   - component: {fileID: 6521975130905481822}
+  - component: {fileID: -4447280867378664228}
   m_Layer: 3
   m_Name: Inches Tap
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3185018115955983952, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &-4447280867378664228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9062779103996012552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

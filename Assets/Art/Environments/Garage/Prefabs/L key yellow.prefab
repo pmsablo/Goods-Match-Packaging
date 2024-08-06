@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2734317041243777270}
   - component: {fileID: 3506587706046781508}
   - component: {fileID: 6919905600810618254}
+  - component: {fileID: -8662745984884295430}
   m_Layer: 3
   m_Name: L key yellow
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6194293570770123552, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &-8662745984884295430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2295305623751183537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

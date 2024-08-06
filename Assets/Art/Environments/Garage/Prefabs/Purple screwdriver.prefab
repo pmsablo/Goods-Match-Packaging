@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -8510886111998484887}
   - component: {fileID: -8320157910678440940}
   - component: {fileID: -3515424157373468432}
+  - component: {fileID: 6625139308983474587}
   m_Layer: 3
   m_Name: Purple screwdriver
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1247246347950348418, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &6625139308983474587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5764637498297057752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

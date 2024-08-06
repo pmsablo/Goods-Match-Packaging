@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6775027647502072520}
   - component: {fileID: 7427373123981533600}
   - component: {fileID: -1971344037971094305}
+  - component: {fileID: -5174543299217997943}
   m_Layer: 3
   m_Name: Adjustable wranch silver
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5676397577436783302, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &-5174543299217997943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4942366506057977938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

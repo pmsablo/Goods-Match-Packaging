@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -420300545084569804}
   - component: {fileID: -8637755830571258156}
   - component: {fileID: 5322575014615340190}
+  - component: {fileID: -7628312899453361351}
   m_Layer: 3
   m_Name: screwdriver yellow
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5048374549146534993, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &-7628312899453361351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4393682619577077184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

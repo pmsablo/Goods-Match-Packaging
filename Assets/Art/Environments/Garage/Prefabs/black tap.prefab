@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4894589026332125603}
   - component: {fileID: -6359859523856931646}
   - component: {fileID: 8162898997957122767}
+  - component: {fileID: -6801643741689757537}
   m_Layer: 3
   m_Name: black tap
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7984520213305141397, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &-6801643741689757537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2922893819354952341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

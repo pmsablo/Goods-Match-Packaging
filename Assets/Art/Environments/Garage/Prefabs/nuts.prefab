@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3228993320743591052}
   - component: {fileID: 7187259911811354788}
   - component: {fileID: -504474267037684490}
+  - component: {fileID: 1006987867538030753}
   m_Layer: 3
   m_Name: nuts
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2117424432989225524, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &1006987867538030753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840209237617267989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

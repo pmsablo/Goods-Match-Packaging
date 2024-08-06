@@ -210,7 +210,13 @@ namespace Packing.Utils
       OilDrum,
       DrawersTable,
       BrushYellow,
-      PurplesScrewDriver
+      PurplesScrewDriver,
+      BookShelf,
+      SignBoard,
+      YellowPaint,
+      GrayPaint,
+      RedPaint,
+      LightBluePaint,
     }
     
     public enum LayerOrders

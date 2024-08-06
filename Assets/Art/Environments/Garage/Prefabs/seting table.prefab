@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -5367856237259063435}
   - component: {fileID: -6657588227441719626}
   - component: {fileID: 1810080126642901920}
+  - component: {fileID: 4962685790548007990}
   m_Layer: 3
   m_Name: seting table
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3796183476380902410, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &4962685790548007990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7247444045684514790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7577611302901209373}
   - component: {fileID: -8475744486680267569}
   - component: {fileID: 3549807465176339276}
+  - component: {fileID: 8747444725269403547}
   m_Layer: 3
   m_Name: Drawers Table
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -237283241471947091, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &8747444725269403547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4023805539105891310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 681287222546227234}
   - component: {fileID: -833243706350781310}
   - component: {fileID: 7472728785021330080}
+  - component: {fileID: 4325166665865654847}
   m_Layer: 3
   m_Name: Spanner turquoise
   m_TagString: Untagged
@@ -155,3 +156,15 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1246889612057472757, guid: fde2a63a7ccb6f24eb9c70476ca2511c, type: 3}
+--- !u!114 &4325166665865654847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250095030458668831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b2004b4fdf489280d0915d35d8a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

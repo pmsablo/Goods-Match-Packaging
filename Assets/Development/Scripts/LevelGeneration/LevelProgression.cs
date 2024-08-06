@@ -60,8 +60,18 @@ public class LevelProgression : MonoBehaviour
                 {
                     var item = roomItems.Find(_item => _item.type == data);
                     roomItems.Remove(item);
-                    item.renderer.material = item.orignalMaterial;
-                    item.OnSelection();
+                    if ( item && item.orignalMaterial &&  item.renderer)
+                    {
+                        item.renderer.material = item.orignalMaterial;
+                         item.OnSelection();
+                    }
+                    else
+                    {
+                        
+                        Debug.LogError("not found "+data);
+                    }
+                    
+                   
                 
                 }
             }
