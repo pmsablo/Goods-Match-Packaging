@@ -45,15 +45,13 @@ public class LevelProgression : MonoBehaviour
 
     public  void Init()
     {
-        
+        _mainTarget = roomItems.Count;
         if (id==SaveData.Instance.currentProgressionLevel)
         {
            
             button.progression = this;
             var room = SaveData.Instance.currentRoomData;
             collectedItems = SaveData.Instance.collectedData;
-            _mainTarget = roomItems.Count;
-           
             if (room.Count > 0)
             {
                 foreach (var data in room)
@@ -127,7 +125,7 @@ public class LevelProgression : MonoBehaviour
         }
         else if (SaveData.Instance.currentProgressionLevel > id)
         {
-            _mainfill.ShowFull(roomItems.Count);
+            _mainfill.ShowFull(_mainTarget);
         }
         else
         {

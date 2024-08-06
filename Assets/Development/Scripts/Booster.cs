@@ -32,7 +32,7 @@ public class Booster : MonoBehaviour
             }
             else
             {
-                
+                magnetBooster.off.SetActive(false);
                 magnetBooster.priceButton.gameObject.SetActive(true);
                 magnetBooster.button.image.sprite = magnetBooster.grayUnlocked;
                 magnetBooster.button.interactable = false;
@@ -52,6 +52,7 @@ public class Booster : MonoBehaviour
             }  
             else
             {
+                timeBooster.off.SetActive(false);
                 timeBooster.priceButton.onClick.AddListener(BuyTimeBooster);
                  timeBooster.priceButton.gameObject.SetActive(true);
                           timeBooster.button.image.sprite = timeBooster.grayUnlocked;
