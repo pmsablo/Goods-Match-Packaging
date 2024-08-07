@@ -191,7 +191,7 @@ public class LevelProgression : MonoBehaviour
         _buttonCount--;
         _fill.Progression_WithoutText(_counter,_target);
         _fill.ButtonText(_buttonCount);
-      worldComplete=_mainfill.Progression( SaveData.Instance.currentRoomData.Count,_mainTarget);
+         worldComplete=_mainfill.Progression( SaveData.Instance.currentRoomData.Count,_mainTarget);
         if (collectedItems.Count == 0)
         {
             dataFinish = true;
@@ -227,7 +227,15 @@ public class LevelProgression : MonoBehaviour
                     worldComplete = false;
                 }
                 SaveSystem.SaveProgress();
-                ProgressionCanvas.Instance.LoadMainPanel();
+                if (SaveData.Instance.currentProgressionLevel>2)
+                {
+                    ProgressionCanvas.Instance.EnableSideButtons();
+                }
+                else
+                {
+                    ProgressionCanvas.Instance.LoadMainPanel();
+                }
+               
                 AudioManager.instance.Win();
             }
         });
