@@ -19,7 +19,7 @@ public class ProgressionCanvas : MonoBehaviour
     [BoxGroup("Reference"),SerializeField] TextMeshProUGUI _cash;
     [BoxGroup("Reference"),SerializeField] TextMeshProUGUI _level;
     [BoxGroup("Reference"),SerializeField] Booster _boosterPanel;
- 
+
     public static ProgressionCanvas Instance;
 
     void Awake()
@@ -34,8 +34,14 @@ public class ProgressionCanvas : MonoBehaviour
         {
             EnableSideButtons();
         }
+       
     }
-
+[Button]
+    public void SetWorld(int indexx)
+    {
+        SaveData.Instance.currentProgressionLevel = indexx;
+        SaveSystem.SaveProgress();
+    }
     public void EnableSideButtons()
     {
         _sideButtons.SetActive(true);
