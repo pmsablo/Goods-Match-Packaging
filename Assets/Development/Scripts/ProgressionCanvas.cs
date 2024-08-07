@@ -30,7 +30,15 @@ public class ProgressionCanvas : MonoBehaviour
     void Start()
     {
         _cash.SetText(GameEconomy.GameCash.ToString());
-        
+        if (SaveData.Instance.currentProgressionLevel>2)
+        {
+            EnableSideButtons();
+        }
+    }
+
+    public void EnableSideButtons()
+    {
+        _sideButtons.SetActive(true);
     }
 
     public void LoadLevel()

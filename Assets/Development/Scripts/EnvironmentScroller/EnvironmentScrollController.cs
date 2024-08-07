@@ -28,7 +28,7 @@ namespace Packing.UI.WorldScroller
         {
             UpdateButtonStates();
             
-            ScrollToObject(SaveData.Instance.currentProgressionLevel,_movementTime); //SaveData.Instance.currentLevel;
+            ScrollToObject(SaveData.Instance.currentProgressionLevel>=_objectsToScroll.Count?2:SaveData.Instance.currentProgressionLevel,_movementTime); //SaveData.Instance.currentLevel;
         }
 
         private void OnEnable()
@@ -148,11 +148,6 @@ namespace Packing.UI.WorldScroller
             if (SaveData.Instance.currentProgressionLevel>=_currentIndex)
             {
                 ProgressionCanvas.Instance.HandleFill(true);
-                // if (_currentIndex<SaveData.Instance.currentProgressionLevel)
-                // {
-                //     _mainfill.ShowFull(_objectsToScroll[_currentIndex].totalObjects);
-                // }
-                //
             }
             else
             {

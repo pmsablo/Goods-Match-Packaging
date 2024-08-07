@@ -57,7 +57,7 @@ MonoBehaviour:
       goal: 1
     - item: {fileID: -4649775559489461031, guid: d165bf1d77ee24efe996fc3600b2441b, type: 3}
       count: 1
-      goal: 0
+      goal: 1
     optionals:
     - item: {fileID: 1079684684566517553, guid: 93b5460e431e9422c869d278baa4c322, type: 3}
       count: 3
@@ -129,7 +129,7 @@ MonoBehaviour:
       goal: 1
     - item: {fileID: -1176941952465559700, guid: f627622b736c243878c12e84e6c63230, type: 3}
       count: 1
-      goal: 0
+      goal: 1
     optionals:
     - item: {fileID: 2906984327994102309, guid: 6a0f7ff97582248a08ade1589a002ccb, type: 3}
       count: 3
@@ -278,7 +278,7 @@ MonoBehaviour:
       goal: 1
     - item: {fileID: 4290952345885911969, guid: 60bdeaa7f591d415da7e4a72ff0c79be, type: 3}
       count: 1
-      goal: 0
+      goal: 1
     optionals:
     - item: {fileID: -4649775559489461031, guid: d165bf1d77ee24efe996fc3600b2441b, type: 3}
       count: 3
@@ -355,9 +355,6 @@ MonoBehaviour:
     - item: {fileID: -4852111317640958525, guid: dbf4391b5c52849e0ba0a142fbb81804, type: 3}
       count: 1
       goal: 1
-    - item: {fileID: 6601290415471706462, guid: bb3deee25672c414893c908aabe626f8, type: 3}
-      count: 1
-      goal: 0
     optionals:
     - item: {fileID: 3301653963761840949, guid: 5a9a9f88760554324958587b0bd41386, type: 3}
       count: 4
@@ -385,7 +382,7 @@ MonoBehaviour:
       - orderInfo: 93000000a2000000a600000094000000
       - orderInfo: a4000000970000009d0000008b000000
       - orderInfo: 9b00000089000000a00000008a000000
-      - orderInfo: 9e000000d0000000b4000000
+      - orderInfo: 9e000000d0000000
   - time: 300
     isBot: 0
     isFan: 0
