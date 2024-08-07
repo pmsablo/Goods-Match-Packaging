@@ -182,7 +182,7 @@ namespace Packing.LevelGeneration
 
         public List<SelectableItem> GetCurrentOptionalsList()
         {
-            return _optionalItems;
+            return boosters;
         }
 
         public SelectableItem GetGoalItem(int index)

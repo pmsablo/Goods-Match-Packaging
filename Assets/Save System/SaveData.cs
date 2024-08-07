@@ -26,6 +26,9 @@ namespace Save_System
         public int music;
         public bool firstTimeFreeze;
         public int freezeBooster;
+
+        public int totalMagnetBoosters;
+        public int totalTimeBoosters;
        // public bool get;
         //===================================================
         // PROPERTIES
@@ -68,6 +71,8 @@ namespace Save_System
            level = data.level;
            freezeBooster = data.freezeBooster;
            firstTimeFreeze = data.firstTimeFreeze;
+           totalMagnetBoosters = data.totalMagnetBoosters;
+           totalTimeBoosters = data.totalTimeBoosters;
         }//CopyConstructor() end
 
         public SaveData CreateSaveObject() => new SaveData(_instance);

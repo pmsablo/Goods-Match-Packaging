@@ -1,6 +1,7 @@
 using DG.Tweening;
 using Packing.Gameplay;
 using Packing.LevelGeneration;
+using Packing.Utils;
 using Save_System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -83,12 +84,12 @@ namespace Packing.Tutorial
                 // case 200:
                 //     Invoke(nameof(StartRobotTutorial), _handAppearanceDelay);
                 //     break;
-                // case 300:
-                //     Invoke(nameof(StartMagnetTutorial), _handAppearanceDelay);
-                //     break;
-                // case 400:
-                //     Invoke(nameof(StartTimerTutorial), _handAppearanceDelay);
-                //     break;
+                case 3 when SaveData.Instance.isMagnetAvailable:
+                    Invoke(nameof(StartMagnetTutorial), _handAppearanceDelay);
+                    break;
+                case 3 when  SaveData.Instance.isTimeBoosterAvailable:
+                    Invoke(nameof(StartTimerTutorial), _handAppearanceDelay);
+                    break;
             }
         }
 
@@ -188,8 +189,9 @@ namespace Packing.Tutorial
 
         private void StartMagnetTutorial()
         {
+           
             IsMagnetTutorial = true;
-            GetItemAndMoveMask();
+            GetItemAndMoveMask(Boosters.Magnet);
             OnMagnetScreenOverlay = true;
         }
         
@@ -199,6 +201,7 @@ namespace Packing.Tutorial
             DisableHandIcon();
             _screenOverlay.gameObject.SetActive(false);
             _magnetTutorialTexts.gameObject.SetActive(false);
+            SaveData.Instance.isMagnetAvailable = false;
         }
 
         #endregion
@@ -213,8 +216,9 @@ namespace Packing.Tutorial
         private void StartTimerTutorial()
         {
             IsTimerTutorial = true;
-            GetItemAndMoveMask();
+            GetItemAndMoveMask(Boosters.Time);
             OnTimerScreenOverlay = true;
+           
         }
 
         private void StopTimerTutorial()
@@ -223,14 +227,15 @@ namespace Packing.Tutorial
             DisableHandIcon();
             _screenOverlay.gameObject.SetActive(false);
             _timerTutorialTexts.gameObject.SetActive(false);
+            SaveData.Instance.isTimeBoosterAvailable = false;
         }
 
         #endregion
         
-        private void GetItemAndMoveMask()
+        private void GetItemAndMoveMask(Boosters type)
         {
             var optionalItemsList = _spawnController.GetCurrentOptionalsList();
-            _item = optionalItemsList[0]; // this only works fine if there is only one optional item in the current level data
+            _item = optionalItemsList.Find(item=>item.booster == type); // this only works fine if there is only one optional item in the current level data
             var itemScreenPosition = _mainCamera.WorldToScreenPoint(_item.gameObject.transform.position);
             _overlayMask.position = itemScreenPosition;
             _screenOverlay.gameObject.SetActive(true);

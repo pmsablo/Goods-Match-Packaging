@@ -44,8 +44,7 @@ namespace Packing.Gameplay
             transform.localRotation = Quaternion.identity;
             rigidbody.velocity = Vector3.zero;
             rigidbody.isKinematic = true;
-           // transform.DOScale(.35f, .1f).SetEase(Ease.Linear).SetDelay(.2f);
-           SetCollider(false);
+            SetCollider(false);
             transform.DOMove(box.transform.position, .15f).SetEase(Ease.Flash).OnComplete((() =>
             {
                 if (booster != Boosters.Magnet)
@@ -56,8 +55,6 @@ namespace Packing.Gameplay
                 {
                     box.BoosterLogic(this);
                 }
-                
-               // EventSystem.UpdateMoves();
             }));
             transform.DOScale(.2f, .15f).SetEase(Ease.Flash);
         }
