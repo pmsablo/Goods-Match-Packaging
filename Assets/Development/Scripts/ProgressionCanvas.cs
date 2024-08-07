@@ -45,6 +45,7 @@ public class ProgressionCanvas : MonoBehaviour
     public void EnableSideButtons()
     {
         _sideButtons.SetActive(true);
+        progressionButton.DOAnchorPosY(-226, .4f).SetEase(Ease.Linear);
     }
 
     public void LoadLevel()
