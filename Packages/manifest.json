@@ -5,6 +5,7 @@
     "com.unity.adaptiveperformance": "6.0.0",
     "com.unity.adaptiveperformance.google.android": "6.0.0",
     "com.unity.adaptiveperformance.samsung.android": "5.0.0",
+    "com.unity.ai.assistant": "2.23.0-pre.2",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.collab-proxy": "2.12.4",
     "com.unity.device-simulator.devices": "1.0.1",
