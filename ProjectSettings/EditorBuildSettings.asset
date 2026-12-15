@@ -15,7 +15,9 @@ EditorBuildSettings:
     path: Assets/Development/Scenes/WorldsScene.unity
     guid: da99c6629b3834442b967f8039e62711
   m_configObjects:
+    com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: d816db7a1b2444c9d8afecde6502a08c, type: 2}
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: e11b45f2d6e1d4b90ae3edf6a847f5c4, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 0b438a8e8a7e64b5e85e52396d72a874, type: 2}
     com.unity.adaptiveperformance.samsung.android.provider_settings: {fileID: 11400000, guid: cd06df360d6344c718bafdf3eecf653f, type: 2}
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: eab0bc9bd955a4e1f8a3632d7304af92, type: 2}
+  m_UseUCBPForAssetBundles: 0
