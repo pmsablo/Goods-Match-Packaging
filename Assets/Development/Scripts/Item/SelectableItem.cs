@@ -25,7 +25,7 @@ namespace Packing.Gameplay
             rigidbody.mass = 100;
             rigidbody.interpolation = RigidbodyInterpolation.None;
             collider = GetComponent<Collider>();
-            rigidbody.angularDrag = 4;
+            rigidbody.angularDamping = 4;
             startScale = transform.localScale;
 
         }
@@ -42,7 +42,7 @@ namespace Packing.Gameplay
         {
             
             transform.localRotation = Quaternion.identity;
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             rigidbody.isKinematic = true;
             SetCollider(false);
             transform.DOMove(box.transform.position, .15f).SetEase(Ease.Flash).OnComplete((() =>
@@ -61,7 +61,7 @@ namespace Packing.Gameplay
 
         public void ResetSelectable()
         {
-            rigidbody.velocity = Vector3.zero;
+            rigidbody.linearVelocity = Vector3.zero;
             rigidbody.isKinematic = false;
         }
     }

@@ -16,7 +16,7 @@ public class CheckOutSideItem : MonoBehaviour
         if (other.TryGetComponent(out SelectableItem item))
         {
             item.rigidbody.isKinematic = true;
-            item.rigidbody.velocity = Vector3.zero;
+            item.rigidbody.linearVelocity = Vector3.zero;
 
             // Find the closest point from closestPoints to the item's position
             Transform closestPoint = FindClosestPoint(item.transform, clossestPoints);
@@ -125,7 +125,7 @@ public class CheckOutSideItem : MonoBehaviour
         }
 
         // Stop the item's movement once it reaches the target
-        item.rigidbody.velocity = Vector3.zero;
+        item.rigidbody.linearVelocity = Vector3.zero;
     }
     private Transform FindClosestPoint(Transform itemTransform, List<Transform> points)
     {

@@ -15,7 +15,7 @@ public class BoundaryChecker : MonoBehaviour
             {
                 Vector3 returnPosition = planeCenter.position + Random.insideUnitSphere * planeSize / 2;
                 returnPosition.y = planeCenter.position.y;
-                item.rigidbody.velocity = Vector3.zero;
+                item.rigidbody.linearVelocity = Vector3.zero;
                 item.rigidbody.angularVelocity = Vector3.zero;
                 other.transform.position = returnPosition;
             }
